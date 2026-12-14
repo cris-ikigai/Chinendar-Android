@@ -1,0 +1,5 @@
+instantUtc,zoneId,latitude,longitude,globalMonth,apparentTime,largeHour,expectedText
+2024-10-09T15:43:00Z,America/New_York,40,-74,true,false,true,九月八日巳時七刻四
+2024-10-09T15:43:00Z,Asia/Seoul,40,135,true,false,true,九月八日子時二刻五
+2024-10-09T15:43:00Z,Asia/Shanghai,40,116,true,false,true,九月七日亥時七刻四
+2024-10-09T15:43:00Z,Asia/Shanghai,34.52,108.94,true,true,true,九月七日亥時五刻三

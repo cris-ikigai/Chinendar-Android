@@ -1,0 +1,89 @@
+package org.chinendar.android
+
+// Original palette adapted from Leo Liu's Chinendar iOS/layout.json (GPLv3).
+data class Stop(val position: Int, val rgb: Int)
+
+data class Gradient(val stops: List<Stop>, val loop: Boolean = false) {
+    init {
+        require(stops.size in 2..12 && stops.first().position == 0 && stops.last().position == 100)
+        require(stops.zipWithNext().all { (a,b) -> a.position < b.position })
+    }
+
+    val visible get() = if (loop) stops.dropLast(1) + Stop(100,stops.first().rgb) else stops
+
+    fun change(index: Int, stop: Stop) = copy(stops=stops.toMutableList().apply { set(index,stop) })
+
+    fun insert(): Pair<Gradient,Int> {
+        val i = (1..stops.lastIndex).maxBy { stops[it].position-stops[it-1].position }
+        val left = visible[i-1]
+        val right = visible[i]
+        val position = (left.position+right.position)/2
+        val rgb = (left.rgb and right.rgb) + (((left.rgb xor right.rgb) and 0xfefefe) ushr 1)
+        return copy(stops=stops.toMutableList().apply { add(i,Stop(position,rgb)) }) to i
+    }
+}
+
+private fun gradient(vararg colors: Int) = Gradient(colors.mapIndexed { i,c ->
+    Stop(i*100/colors.lastIndex,c or 0xff000000.toInt())
+},true)
+
+enum class Pigment(val initial: Int) {
+    BACK(0x110F19), CENTER(0x110F19), ACTIVE(0x100E18), INACTIVE(0xFFF4E3),
+    MAJOR(0x100E18), MINOR(0x100E18), EVEN(0xFFF4E3), ODD(0xC2ACCF),
+    HAND(0xFFF4E3), MOON(0xFFF4E3), DARK(0x4B405E), NEW(0x100E18), FULL(0xFFF4E3), TERM(0xFFCB60),
+    LUNAR(0xE7E952), MERCURY(0x0A1E3C), VENUS(0xFFF6FF), MARS(0xD23028),
+    JUPITER(0x3CB45A), SATURN(0xDC985E), MIDNIGHT(0x000000), SUNRISE(0xFFADAA),
+    NOON(0xB1360A), SUNSET(0xD3BC6E), MOONRISE(0xAFB8E6), HIGH_MOON(0x7265E5), MOONSET(0x671E9E)
+}
+
+data class Appearance(
+    val gradients: List<Gradient> = listOf(
+        gradient(0x7A5195,0xBC6090,0xE7686E,0xFFA600,0xEF5675,0x7A5195).let { g ->
+            g.copy(stops=g.stops.zip(listOf(0,13,25,50,75,100)) { s,x -> s.copy(position=x) })
+        },
+        gradient(0xC55886,0xE7686E,0xEF8352,0xE7686E,0xC55886),
+        gradient(0x63528D,0xB05292,0xEF5675,0xB05292,0x63528D),
+        gradient(0xB05292,0xFC8F89,0xB05292),
+        gradient(0xFFF4E3,0xE6AFD7).copy(loop=false)
+    ),
+    val colors: List<Int> = Pigment.entries.map { it.initial or 0xff000000.toInt() },
+    val autoHour: Boolean = true,
+    val shade: Int = 37,
+    val shadow: Int = 0,
+    val geometry: Geometry = Geometry()
+) {
+    init {
+        require(gradients.size==5 && colors.size==Pigment.entries.size)
+        require(shade in 0..100 && shadow in 0..100)
+    }
+    operator fun get(p: Pigment) = colors[p.ordinal]
+    fun encode() = listOf("2",autoHour,shade,shadow,colors.joinToString(","),
+        gradients.joinToString(";") { g ->
+            g.loop.toString()+","+g.stops.joinToString(",") { "${it.position}:${it.rgb}" }
+        },geometry.encode()).joinToString("|")
+
+    companion object {
+        fun decode(raw: String?): Appearance {
+            if (raw==null) return Appearance()
+            return try {
+                val parts = raw.split('|')
+                val geometry = when {
+                    parts.size==6 && parts[0]=="1" -> Geometry()
+                    parts.size==7 && parts[0]=="2" -> Geometry.decode(parts[6])
+                    else -> return Appearance()
+                }
+                val gradients = parts[5].split(';').map { record ->
+                    val fields = record.split(',')
+                    Gradient(fields.drop(1).map {
+                        Stop(it.substringBefore(':').toInt(),it.substringAfter(':').toInt())
+                    },fields.first().toBooleanStrict())
+                }
+                val saved = parts[4].split(',').map(String::toInt)
+                // Themes saved before the sky markers had fourteen colors.
+                val palette = if (saved.size==14) saved + Appearance().colors.drop(14) else saved
+                Appearance(gradients,palette,
+                    parts[1].toBooleanStrict(),parts[2].toInt(),parts[3].toInt(),geometry)
+            } catch (_: IllegalArgumentException) { Appearance() }
+        }
+    }
+}

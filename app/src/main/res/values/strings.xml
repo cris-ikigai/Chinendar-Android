@@ -1,0 +1,135 @@
+<resources>
+    <string name="app_name">Chinendar</string>
+    <string name="settings">Ajustes</string>
+    <string name="now">Ahora</string>
+    <string name="prev">Día anterior</string>
+    <string name="next">Día siguiente</string>
+    <string name="zone">Zona horaria</string>
+    <string name="system">Zona del dispositivo</string>
+    <string name="search">Buscar ciudad o zona</string>
+    <string name="location">Ubicación manual</string>
+    <string name="lat">Latitud</string>
+    <string name="lon">Longitud</string>
+    <string name="invalid">Introduce ambas coordenadas. Latitud de −90 a 90 y longitud de −180 a 180.</string>
+    <string name="apparent">Hora solar aparente</string>
+    <string name="location_hint">Introduce las coordenadas para activar la hora solar.</string>
+    <string name="solar_hint">La esfera sigue el Sol local según la longitud. La hora civil conserva la zona elegida.</string>
+    <string name="global">Mes global</string>
+    <string name="global_hint">Usa el instante exacto de la luna nueva para asignar los términos solares.</string>
+    <string name="large">Horas dobles</string>
+    <string name="large_hint">Divide el día en doce intervalos de dos horas.</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="dial">Mes lunar %1$d%2$s, día %3$d. Hora tradicional %4$s. %5$s</string>
+    <string name="leap"> intercalar</string>
+    <string name="date">Elegir fecha</string>
+    <string name="time">Elegir hora</string>
+    <string name="appearance">Apariencia</string>
+    <string name="restore">Restaurar colores originales</string>
+    <string name="cycle">Degradado circular</string>
+    <string name="follow">Usar colores del día</string>
+    <string name="position">Posición</string>
+    <string name="insert">Añadir color</string>
+    <string name="remove">Eliminar color</string>
+    <string name="shade">Opacidad del tramo pendiente</string>
+    <string name="shadow">Sombra</string>
+    <string name="hex">Color hexadecimal</string>
+    <string name="apply_color">Aplicar</string>
+    <string name="failed">No se han podido guardar los colores. Vuelve a intentarlo.</string>
+    <string name="stop">Color %1$d al %2$d por ciento</string>
+    <string-array name="categories"><item>Anillos</item><item>Colores</item><item>Efectos</item><item>Forma</item></string-array>
+    <string-array name="rings"><item>Año</item><item>Mes</item><item>Día</item><item>Hora</item><item>Texto central</item></string-array>
+    <string-array name="channels"><item>Rojo</item><item>Verde</item><item>Azul</item></string-array>
+    <string-array name="pigments">
+        <item>Fondo de la esfera</item><item>Fondo central</item>
+        <item>Texto del tramo recorrido</item><item>Texto del tramo pendiente</item>
+        <item>Divisiones principales</item><item>Divisiones menores</item>
+        <item>Términos solares pares</item><item>Términos solares impares</item>
+        <item>Indicadores de progreso</item><item>Luna iluminada</item><item>Luna en sombra</item>
+        <item>Luna nueva</item><item>Luna llena</item><item>Marcas solares</item>
+        <item>Luna · Año</item><item>Mercurio</item><item>Venus</item><item>Marte</item><item>Júpiter</item><item>Saturno</item>
+        <item>Medianoche solar</item><item>Amanecer</item><item>Mediodía solar</item><item>Atardecer</item>
+        <item>Salida de la Luna</item><item>Culminación lunar</item><item>Puesta de la Luna</item>
+    </string-array>
+    <string-array name="geometry_sections">
+        <item>Forma y tamaño</item><item>Distribución de anillos</item>
+        <item>Inicio y sentido</item><item>Posición del texto</item>
+    </string-array>
+    <string-array name="tracks">
+        <item>Términos solares</item><item>Año</item><item>Mes</item><item>Día</item><item>Hora</item>
+    </string-array>
+    <string name="width">Ancho</string>
+    <string name="height">Alto</string>
+    <string name="curvature">Curvatura</string>
+    <string name="thickness">Grosor</string>
+    <string name="spacing">Separación</string>
+    <string name="start_at">Inicio del recorrido</string>
+    <string name="reversed">Invertir sentido</string>
+    <string name="center_x">Centro · Horizontal</string>
+    <string name="center_y">Centro · Vertical</string>
+    <string name="label_x">Anillos · Horizontal</string>
+    <string name="label_y">Anillos · Vertical</string>
+    <string name="restore_shape">Restaurar forma original</string>
+    <string name="oval">Óvalo</string>
+    <string name="circle">Círculo</string>
+    <string name="square">Cuadrado</string>
+    <string name="swap">Intercambiar ancho y alto</string>
+    <string name="start_hint">El inicio a 0° está abajo. Cada 90° equivale a un cuarto del contorno.</string>
+    <string name="themes">Temas</string>
+    <string name="my_themes">Mis temas</string>
+    <string name="current_style">Esfera actual</string>
+    <string name="theme_save">Guardar como tema</string>
+    <string name="theme_import">Importar JSON</string>
+    <string name="theme_export">Exportar JSON</string>
+    <string name="theme_name">Nombre del tema</string>
+    <string name="theme_duplicate">Duplicar</string>
+    <string name="theme_rename">Renombrar</string>
+    <string name="theme_update">Reemplazar con la esfera actual</string>
+    <string name="theme_delete">Eliminar</string>
+    <string name="theme_apply">Aplicar</string>
+    <string name="theme_actions">Opciones de %1$s</string>
+    <string name="theme_exists">Ya tienes un tema con este nombre.</string>
+    <string name="theme_empty">Guarda tu diseño actual o importa un archivo JSON de Chinendar.</string>
+    <string name="theme_apple">Original de iOS</string>
+    <string name="theme_builtin">Incluido</string>
+    <string name="theme_saved">Tema guardado</string>
+    <string name="theme_exported">Archivo JSON guardado</string>
+    <string name="theme_removed">Tema eliminado</string>
+    <string name="theme_invalid">No se pudo leer el tema. Elige un JSON de Chinendar de hasta 256 KB.</string>
+    <string name="theme_write_error">No se pudo guardar el archivo.</string>
+    <string name="theme_apply_confirm">Se sustituirá la apariencia actual. Guarda antes los cambios que quieras conservar.</string>
+    <string name="theme_delete_confirm">Se borrará «%1$s» de tu biblioteca. La esfera actual se conservará.</string>
+    <string name="theme_update_confirm">Se sustituirá el diseño guardado en «%1$s» por el que usas ahora.</string>
+    <string name="theme_import_hint">Comprueba la vista previa. Algunos colores y medidas de iOS se adaptan a Android.</string>
+    <string name="theme_back">Volver a la esfera</string>
+    <string name="theme_more">Más opciones</string>
+    <string name="sky">Cielo</string>
+    <string name="sky_open">Ver cielo y horarios</string>
+    <string name="sky_site">Elige una ubicación para ver los horarios del Sol y la Luna.</string>
+    <string name="sky_edit">Configurar ubicación</string>
+    <string name="sky_done">Cerrar</string>
+    <string name="sky_bodies">Anillo del año</string>
+    <string name="sky_times">Anillos del día y la hora</string>
+    <string name="sky_positions">Ascensión recta en horas y minutos. Los colores identifican los puntos de la esfera.</string>
+    <string name="sky_civil">Horas civiles en %1$s. El guion indica que no hay evento en este día.</string>
+    <string name="sky_apparent">En hora solar aparente se omiten los pasos del Sol por el meridiano.</string>
+    <string name="sky_day">Día polar</string>
+    <string name="sky_night">Noche polar</string>
+    <string name="sky_luna">Luna</string>
+    <string name="sky_rise">Amanecer a las %1$s</string>
+    <string name="sky_set">Atardecer a las %1$s</string>
+    <string name="auto_location">Ubicación automática</string>
+    <string name="auto_help">Usa la ubicación del dispositivo para calcular los horarios y la hora solar mientras la app está visible. Desactívala para usar coordenadas manuales.</string>
+    <string name="auto_pending">Pulsa Guardar para usar la ubicación actual.</string>
+    <string name="auto_denied">Falta el permiso de ubicación. Puedes concederlo o volver al modo manual.</string>
+    <string name="auto_off">Activa la ubicación en Android para obtener las coordenadas.</string>
+    <string name="auto_wait">Buscando ubicación…</string>
+    <string name="auto_unavailable">Sin señal de ubicación. Se seguirá intentando mientras la app esté visible.</string>
+    <string name="auto_precise">Ubicación del dispositivo · %1$.4f, %2$.4f</string>
+    <string name="auto_approx">Ubicación aproximada · %1$.2f, %2$.2f</string>
+    <string name="grant_location">Pedir permiso</string>
+    <string name="app_permissions">Permisos de la app</string>
+    <string name="device_location">Activar ubicación</string>
+    <string name="auto_retry">Reintentar</string>
+    <string name="auto_paused">Hora solar en pausa hasta recibir la ubicación.</string>
+</resources>
