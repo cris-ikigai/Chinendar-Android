@@ -21,7 +21,7 @@ class UpcomingTest {
     @Test fun madrid() {
         val dawn=calendar.upcoming(EventGroup.SUN,start)!!
         assertEquals("SUNRISE",dawn.name)
-        assertEquals("08:30",dawn.instant.atZone(zone).toLocalTime().toString().take(5))
+        assertEquals("08:30",dawn.instant.plusSeconds(30).atZone(zone).toLocalTime().toString().take(5))
         assertEquals("冬至",calendar.upcoming(EventGroup.TERMS,start)?.name)
         assertEquals("望",calendar.upcoming(EventGroup.PHASES,start)?.name)
     }

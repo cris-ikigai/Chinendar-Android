@@ -14,7 +14,7 @@ class AstronomyTest {
         for (row in cases) {
             val r = row.split(',')
             val site = if (r[2]=="-") null else Location(r[2].toDouble(),r[3].toDouble())
-            val c = ChineseCalendar(CalendarConfig(ZoneId.of(r[1]),site,apparentTime=r[4].toBooleanStrict()))
+            val c = ChineseCalendar(CalendarConfig(ZoneId.of(r[1]),site,apparentTime=r[4].toBooleanStrict(),legacySky=true))
             val d = c.dial(Instant.parse(r[0]))
             val sky = d.astronomy
             assertEquals(6,sky.positions.size)

@@ -2,6 +2,12 @@
 package chinendar
 
 import java.time.*
+import io.github.cosinekitty.astronomy.Body as Target
+import io.github.cosinekitty.astronomy.Direction
+import io.github.cosinekitty.astronomy.Observer
+import io.github.cosinekitty.astronomy.Time
+import io.github.cosinekitty.astronomy.searchHourAngle
+import io.github.cosinekitty.astronomy.searchRiseSet
 import kotlin.math.*
 
 enum class Body { MOON, MERCURY, VENUS, MARS, JUPITER, SATURN }
@@ -40,6 +46,10 @@ internal class SkyCalculator(private val config: CalendarConfig) {
         val events = mutableMapOf<SkyEvent,Instant>()
         for (event in SkyEvent.entries) {
             if (config.apparentTime && event in listOf(SkyEvent.NOON,SkyEvent.MIDNIGHT)) continue
+            if (!config.legacySky) {
+                horizonEvent(day,site,event)?.let { events[event]=it }
+                continue
+            }
             val seeds = when (event) {
                 SkyEvent.SUNRISE,SkyEvent.NOON,SkyEvent.SUNSET -> listOf(middle)
                 else -> listOf(day.from,day.until)
@@ -61,6 +71,24 @@ internal class SkyCalculator(private val config: CalendarConfig) {
             }
         } else null
         return Day(day.from,day.until,events,polar).also { cached=it }
+    }
+
+    // Search from the actual day boundary, including solar time and DST transitions.
+    private fun horizonEvent(day: Scale, site: Location, event: SkyEvent): Instant? {
+        val observer=Observer(site.latitude,site.longitude,0.0)
+        val start=Time.fromMillisecondsSince1970(day.from.toEpochMilli())
+        val limit=Duration.between(day.from,day.until).toMillis()/86400000.0
+        val body=when(event) {
+            SkyEvent.MOONRISE, SkyEvent.MOONSET, SkyEvent.HIGH_MOON -> Target.Moon
+            else -> Target.Sun
+        }
+        val time=when(event) {
+            SkyEvent.MOONRISE, SkyEvent.SUNRISE -> searchRiseSet(body,observer,Direction.Rise,start,limit)
+            SkyEvent.MOONSET, SkyEvent.SUNSET -> searchRiseSet(body,observer,Direction.Set,start,limit)
+            SkyEvent.MIDNIGHT -> searchHourAngle(body,observer,12.0,start).time
+            SkyEvent.NOON, SkyEvent.HIGH_MOON -> searchHourAngle(body,observer,0.0,start).time
+        } ?: return null
+        return Instant.ofEpochMilli(time.toMillisecondsSince1970()).takeIf(day::inside)
     }
 
     private fun horizon(body: Equatorial) = -body.diameter/2 - 29.0/60/180*PI

@@ -87,3 +87,17 @@ data class Appearance(
         }
     }
 }
+
+// Default light presentation adapted from iOS/layout.json, 2026-12-15.
+internal fun Appearance.daylight():Appearance {
+    val palette=colors.toMutableList()
+    fun set(key:Pigment,color:Int) { palette[key.ordinal]=color or 0xff000000.toInt() }
+    set(Pigment.BACK,0xffffff)
+    set(Pigment.CENTER,0xffffff)
+    set(Pigment.EVEN,0x231e29)
+    set(Pigment.ODD,0x665d6e)
+    set(Pigment.INACTIVE,0x2d2336)
+    set(Pigment.MOON,0xf5c672)
+    set(Pigment.DARK,0x635687)
+    return copy(colors=palette,shade=25,gradients=gradients.dropLast(1)+gradient(0x9764a3,0x8a8fc2).copy(loop=false))
+}

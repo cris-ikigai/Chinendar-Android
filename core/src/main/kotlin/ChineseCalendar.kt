@@ -13,7 +13,8 @@ data class CalendarConfig(
     val location: Location? = null,
     val globalMonth: Boolean = false,
     val apparentTime: Boolean = false,
-    val largeHour: Boolean = false
+    val largeHour: Boolean = false,
+    val legacySky: Boolean = false
 )
 
 data class LunarDate(val month: Int, val day: Int, val leap: Boolean = false)

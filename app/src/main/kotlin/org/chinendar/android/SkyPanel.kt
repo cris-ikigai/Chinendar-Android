@@ -30,7 +30,7 @@ internal val SkyEvent.pigment: Pigment get() = Pigment.valueOf(name)
 
 private fun Screen.timeOf(event: SkyEvent): String {
     val instant = dial.astronomy.times.find { it.event==event }?.instant ?: return "—"
-    val local = instant.atZone(zone)
+    val local = instant.plusSeconds(30).atZone(zone)
     val pattern = if (local.toLocalDate()==dateTime.toLocalDate()) "HH:mm" else "dd/MM HH:mm"
     return local.format(DateTimeFormatter.ofPattern(pattern))
 }
@@ -42,7 +42,7 @@ private fun Dot(color: Int) {
 
 @Composable
 fun SkyButton(s: Screen, style: Appearance, open: ()->Unit) {
-    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=Color(0xFF25212F),
+    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceContainer,
         modifier=Modifier.padding(horizontal=6.dp,vertical=4.dp).fillMaxWidth()) {
         Row(Modifier.padding(horizontal=14.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(8.dp)) {

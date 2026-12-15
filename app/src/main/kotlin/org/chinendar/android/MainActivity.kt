@@ -31,8 +31,8 @@ import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val accent = Color(0xFFFFB49C)
-private val background = Color(0xFF110F19)
+private val accent @Composable get() = MaterialTheme.colorScheme.primary
+private val background @Composable get() = MaterialTheme.colorScheme.background
 
 class MainActivity : ComponentActivity() {
     private val model by viewModels<CalendarModel>()
@@ -44,14 +44,18 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(statusBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge()
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme(primary=accent, background=background,
-                surface=Color(0xFF211E2B),onPrimary=background)) {
+            val night=isSystemInDarkTheme()
+            val colors=if(night) darkColorScheme(primary=Color(0xFFFFB49C),background=Color(0xFF110F19),
+                surface=Color(0xFF211E2B),onPrimary=Color(0xFF110F19))
+            else lightColorScheme(primary=Color(0xFF83427D),background=Color.White,
+                surface=Color.White, surfaceContainer=Color(0xFFF6F2F8))
+            MaterialTheme(colorScheme=colors) {
                 val screen by model.state.collectAsStateWithLifecycle()
                 val style by model.appearance.collectAsStateWithLifecycle()
                 Surface(Modifier.fillMaxSize(),color=background) {
-                    style?.let { theme -> screen?.let { CalendarPage(it,model,theme) } }
+                    style?.let { theme -> screen?.let { CalendarPage(it,model,if(!night && theme==Appearance()) theme.daylight() else theme) } }
                 }
             }
         }
@@ -104,6 +108,7 @@ private fun CalendarPage(s: Screen, model: CalendarModel, style: Appearance) {
                     val context = LocalContext.current
                     TextButton({ EventWidget.pin(context) }) { Text(stringResource(R.string.widget_pin)) }
                 }
+                AboutClassic()
             }
         }
         if (wide) Row(Modifier.fillMaxSize(),verticalAlignment=Alignment.CenterVertically) {
@@ -120,7 +125,7 @@ private fun CalendarPage(s: Screen, model: CalendarModel, style: Appearance) {
 private fun Header(themes: () -> Unit, edit: () -> Unit, open: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start=12.dp),verticalAlignment=Alignment.CenterVertically) {
         Text(stringResource(R.string.app_name),Modifier.weight(1f),fontFamily=FontFamily.Serif,
-            fontSize=30.sp,letterSpacing=(-.7).sp,color=Color(0xFFFFF1E6))
+            fontSize=30.sp,letterSpacing=(-.7).sp,color=MaterialTheme.colorScheme.onBackground)
         TextButton(themes) { Text(stringResource(R.string.themes)) }
         IconButton(onClick=edit) {
             Icon(Icons.Default.Edit,stringResource(R.string.appearance),tint=accent)
@@ -172,11 +177,11 @@ private fun Footer(s: Screen,model: CalendarModel) {
             val time = dt.format(DateTimeFormatter.ofPattern("HH:mm"))
             val timeHint = stringResource(R.string.time)
             Text(time,Modifier.semantics { contentDescription = "$timeHint, $time" },fontSize=26.sp)
-            Text(s.zone.id.replace('_',' '),fontSize=13.sp,color=Color(0xFFC6BCCD))
+            Text(s.zone.id.replace('_',' '),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
         FilledTonalButton({ model.select(null) },enabled=!s.live,
             colors=ButtonDefaults.filledTonalButtonColors(containerColor=accent,contentColor=background,
-                disabledContainerColor=Color(0xFF2C2331),disabledContentColor=accent)) {
+                disabledContainerColor=MaterialTheme.colorScheme.surfaceContainer,disabledContentColor=accent)) {
             if (s.live) Box(Modifier.size(7.dp).background(accent,CircleShape))
             else Icon(Icons.Default.Refresh,null,Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))

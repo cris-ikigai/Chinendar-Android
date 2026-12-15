@@ -116,7 +116,7 @@ class EventWidget : AppWidgetProvider() {
                     setContentDescription(R.id.category,c.getString(R.string.widget_switch,categories[index]))
                     setTextViewText(R.id.event,label)
                     setTextColor(R.id.event,if(Color.luminance(tone)>.24) tone else Color.rgb(255,230,204))
-                    setTextViewText(R.id.when_event,event?.let { dateText(c,now,it.instant,config.zone) }
+                    setTextViewText(R.id.when_event,event?.let { dateText(c,now,if(sky) it.instant.plusSeconds(30) else it.instant,config.zone) }
                         ?: if(missing) c.getString(R.string.widget_open) else config.zone.id)
                     setOnClickPendingIntent(R.id.card,open)
                     setOnClickPendingIntent(R.id.category,PendingIntent.getBroadcast(c,id,switch,PendingIntent.FLAG_IMMUTABLE))
