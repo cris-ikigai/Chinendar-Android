@@ -39,6 +39,7 @@ class ExploreTest {
             assertEquals(24,t.solar.size)
             assertEquals(12,t.animals.size)
             assertEquals(Pigment.entries.size,t.pigments.size)
+            assertEquals("Yuè",planetDetail(0,t).reading())
             for(i in 0..5) assertTrue(planetDetail(i,t).title.isNotBlank())
         }
     }

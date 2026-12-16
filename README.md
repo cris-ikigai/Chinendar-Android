@@ -4,7 +4,7 @@ Adaptación independiente de [Chinendar de Leo Liu](https://github.com/LEOYoon-T
 
 **[Versión clásica 1.0](https://github.com/cris-ikigai/Chinendar-Android/tree/main)** · [Guía de la 2.0](docs/V2/GUIA.md) · [Notas para la revisión](docs/V2/README.md) · [Privacidad](PRIVACIDAD.md) · [GPLv3](LICENSE.txt)
 
-Esta rama contiene el desarrollo de la serie 2.0. La prueba cerrada de Google Play utiliza la 2.0. El código de esta rama incluye también las mejoras de la **2.0.1 en preparación**.
+Esta rama contiene el desarrollo de la serie 2.0. En la **2.0.2** los animales aparecen dentro de discos de color en las fichas y en los Cuatro Pilares. El símbolo de la Luna comparte aro y grosor de trazo con los planetas.
 
 ## Qué cambia respecto a la versión clásica
 

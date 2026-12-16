@@ -100,15 +100,9 @@ internal fun PillarPanel(values:Pillars,style:Appearance,lunar:String,compact:Bo
                         if(path!=null) Canvas(Modifier.padding(vertical=6.dp).size(if(small && !single) 46.dp else 54.dp)) {
                             val canvas=drawContext.canvas.nativeCanvas
                             val factor=size.minDimension/472f
-                            val paint=android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
-                            paint.color=emblem
                             canvas.save()
                             canvas.scale(factor,factor)
-                            paint.style=android.graphics.Paint.Style.STROKE
-                            paint.strokeWidth=EMBLEM_RING
-                            canvas.drawCircle(236f,236f,224.65f,paint)
-                            paint.style=android.graphics.Paint.Style.FILL
-                            canvas.drawPath(path,paint)
+                            drawEmblem(canvas,path,true,emblem,panelStyle[Pigment.BACK],factor)
                             canvas.restore()
                         }
                         else Text((if(LocalVisuals.current.simplified) "鼠牛虎兔龙蛇马羊猴鸡狗猪" else "鼠牛虎兔龍蛇馬羊猴雞狗豬")[pillar.branch].toString(),

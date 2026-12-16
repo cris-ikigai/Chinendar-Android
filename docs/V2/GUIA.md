@@ -58,7 +58,7 @@ En modo claro, las fichas de información toman un tono suave de la paleta de la
 
 **Cambiar al anochecer** controla por separado la paleta de la esfera según el amanecer y la puesta de sol. Puedes mantener el fondo claro y usar otra paleta nocturna para los anillos.
 
-En Temas elige una paleta y guarda. Para personalizarla, toca el lápiz, abre la sección de colores y elige Color de los iconos. El animal o símbolo planetario y su aro comparten color. Puedes recuperar el color automático del tema. El idioma de la interfaz se elige en Ajustes. Los caracteres chinos de la esfera se mantienen.
+En Temas elige una paleta y guarda. Para personalizarla, toca el lápiz, abre la sección de colores y elige Color de los iconos. Desde la 2.0.2, el color que elijas se aplica al disco que rodea a cada animal y al conjunto del símbolo y el aro de la Luna y los planetas. La silueta del animal toma el tono del fondo de la ficha. Puedes recuperar el color automático del tema. El idioma de la interfaz se elige en Ajustes. Los caracteres chinos de la esfera se mantienen.
 
 ## 8. Crear un aviso
 

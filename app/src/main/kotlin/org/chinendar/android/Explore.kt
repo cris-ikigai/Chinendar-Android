@@ -41,7 +41,7 @@ internal fun planetDetail(n: Int,t:DetailText):Detail {
     return Detail(planetSymbols[n],t.pigments[Pigment.MERCURY.ordinal+n-1],
         listOf(t.literalNames[n-1]),12+n)
 }
-internal fun Detail.reading() = if (art in 13..17) planetReadings[art-12] else symbol.substringAfter(" · ")
+internal fun Detail.reading() = if (art in 12..17) planetReadings[art-12] else symbol.substringAfter(" · ")
 
 private val numerals=listOf("初","一","二","三","四","五","六","七","八","九","十")
 internal fun numeral(s:String):Int = when {

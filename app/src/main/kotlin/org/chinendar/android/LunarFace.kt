@@ -126,7 +126,7 @@ internal fun DetailFace(card:Detail,style:Appearance,modifier:Modifier,close:()-
         val assets = androidx.compose.ui.platform.LocalContext.current.assets
         val emblem = remember(assets, card.art) { emblemPath(assets, card.art) }
         Canvas(Modifier.fillMaxSize().semantics {
-            contentDescription=(listOf(card.symbol,card.title) + (if (card.art in 13..17) listOf(card.reading()) else emptyList())+card.lines).joinToString(", ")
+            contentDescription=(listOf(card.symbol,card.title) + (if (card.art in 12..17) listOf(card.reading()) else emptyList())+card.lines).joinToString(", ")
         }.clickable(onClickLabel=stringResource(R.string.theme_back)) { close() }) {
             drawIntoCanvas {
                 val c=it.nativeCanvas

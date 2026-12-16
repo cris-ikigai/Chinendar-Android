@@ -13,6 +13,12 @@ private val planetPaths = listOf(
 
 // Optional local artwork. Builds without licensed paths retain the character fallback.
 internal fun emblemPath(assets: android.content.res.AssetManager, art: Int): Path? {
+    if (art == 12) return Path().apply {
+        addCircle(236f,236f,130f,Path.Direction.CW)
+        addCircle(185f,204f,30f,Path.Direction.CW)
+        addCircle(275f,271f,48f,Path.Direction.CW)
+        transform(Matrix().apply { setRotate(-19f,236f,236f) })
+    }
     if (art in 13..17) {
         return androidx.core.graphics.PathParser.createPathFromPathData(planetPaths[art-13])?.apply {
             // Scale only the path around the emblem center, preserving the stroke width.
@@ -49,7 +55,27 @@ internal fun Appearance.legible(rgb:Int, minimum:Double=4.5, background:Int=this
 internal fun Appearance.cardInk() = legible(if (Color.luminance(this[Pigment.BACK] or Color.BLACK)<.18f)
     0xfffff6e8.toInt() else 0xff191323.toInt())
 internal fun Appearance.detailTint() = legible(gradients[4].visible.last().rgb)
-internal fun Appearance.emblemColor(): Int = iconTint?.let { legible(it,3.0) } ?: detailTint()
+private val discInks = intArrayOf(0x492451,0x153F36,0x253762,0x6A2644,0x563810,0x303846)
+
+internal fun Appearance.emblemColor(): Int {
+    iconTint?.let { return legible(it,3.0) }
+    if (Color.luminance(this[Pigment.BACK]) < .5f) return detailTint()
+    val index = palettes.indexOfFirst { it.gradients == gradients }
+    return legible(discInks.getOrNull(index) ?: gradients.first().visible.first().rgb)
+}
+
+internal fun drawEmblem(canvas:Canvas, path:Path, animal:Boolean, color:Int, paper:Int, scale:Float) {
+    val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color=color
+        style=if(animal) Paint.Style.FILL else Paint.Style.STROKE
+        strokeWidth=max(EMBLEM_RING,1.25f/scale)
+        strokeJoin=Paint.Join.ROUND
+        strokeCap=Paint.Cap.ROUND
+    }
+    canvas.drawCircle(236f,236f,224.65f,paint)
+    if(animal) paint.color=paper else paint.strokeWidth=PLANET_STROKE
+    canvas.drawPath(path,paint)
+}
 
 internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,simple:Boolean, emblem:Path? = null) {
     val u=min(w,h)
@@ -65,19 +91,6 @@ internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,si
     val edge=u*.01f
     c.drawRoundRect(edge,edge,w-edge,h-edge,max(0f,radius-edge),max(0f,radius-edge),p)
     c.translate(w/2,h/2)
-    if(card.art==12) {
-        c.save()
-        c.translate(-.126f*u,-.414f*u)
-        c.scale(.00252f*u,.00252f*u)
-        p.strokeWidth=3.4f
-        p.strokeCap=Paint.Cap.ROUND
-        p.strokeJoin=Paint.Join.ROUND
-        c.rotate(-19f,50f,50f)
-        c.drawCircle(50f,50f,33f,p)
-        c.drawCircle(37f,38f,8f,p)
-        c.drawCircle(60f,59f,12f,p)
-        c.restore()
-    }
     p.style=Paint.Style.FILL
     p.textAlign=Paint.Align.CENTER
     fun line(text:String,y:Float,size:Float,width:Float,color:Int) {
@@ -94,15 +107,7 @@ internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,si
         c.save()
         c.translate(-236f*scale, u*top-236f*scale)
         c.scale(scale,scale)
-        p.style = Paint.Style.STROKE
-        p.color = style.emblemColor()
-        p.strokeWidth = max(EMBLEM_RING,1.25f/scale)
-        c.drawCircle(236f,236f,224.65f,p)
-        p.style = if (animal) Paint.Style.FILL else Paint.Style.STROKE
-        p.strokeWidth = PLANET_STROKE
-        p.strokeJoin = Paint.Join.ROUND
-        p.strokeCap = Paint.Cap.ROUND
-        c.drawPath(emblem,p)
+        drawEmblem(c,emblem,animal,style.emblemColor(),style[Pigment.BACK],scale)
         c.restore()
         p.style = Paint.Style.FILL
         val y = if (animal) -.098f else -.022f

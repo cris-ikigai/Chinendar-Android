@@ -122,7 +122,7 @@ private fun ColorsPanel(style: Appearance, update: (Appearance)->Unit) {
     val labels = stringArrayResource(R.array.pigments)
     Choice(arrayOf(stringResource(R.string.icon_color)) + labels,index) { index=it }
     if (index == 0) {
-        val preview = style.screenPreview()
+        val preview = style.screenPreview().infoCard()
         val rgb = preview.emblemColor()
         val auto = style.iconTint == null
         fun set(color: Int?) = update(style.copy(iconTint=color))
@@ -132,22 +132,16 @@ private fun ColorsPanel(style: Appearance, update: (Appearance)->Unit) {
             val assets = androidx.compose.ui.platform.LocalContext.current.assets
             Row(Modifier.padding(8.dp)) {
                 for (id in listOf(4,16)) {
-                    val path = remember(id) { emblemPath(assets,id)?.asComposePath() }
+                    val path = remember(id) { emblemPath(assets,id) }
                     Canvas(Modifier.size(76.dp)) {
                         val scale = size.width/472f
                         drawContext.canvas.save()
                         drawContext.canvas.scale(scale,scale)
-                        drawCircle(Color(rgb),224.65f,
-                            androidx.compose.ui.geometry.Offset(236f,236f),
-                            style=androidx.compose.ui.graphics.drawscope.Stroke(EMBLEM_RING))
-                        val color = rgb
-                        if (path!=null) drawPath(path,Color(color),style=if(id==4)
-                            androidx.compose.ui.graphics.drawscope.Fill else
-                            androidx.compose.ui.graphics.drawscope.Stroke(PLANET_STROKE,cap=StrokeCap.Round,join=StrokeJoin.Round))
+                        if (path!=null) drawEmblem(drawContext.canvas.nativeCanvas,path,id==4,rgb,preview[Pigment.BACK],scale)
                         else drawContext.canvas.nativeCanvas.drawText("龍",236f,310f,android.graphics.Paint(1).apply {
                             textAlign=android.graphics.Paint.Align.CENTER
                             textSize=224f
-                            this.color=color
+                            this.color=rgb
                         })
                         drawContext.canvas.restore()
                     }
