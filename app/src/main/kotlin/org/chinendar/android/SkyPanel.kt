@@ -28,7 +28,7 @@ internal val Body.pigment: Pigment get() = when (this) {
 }
 internal val SkyEvent.pigment: Pigment get() = Pigment.valueOf(name)
 
-private fun Screen.timeOf(event: SkyEvent): String {
+internal fun Screen.timeOf(event: SkyEvent): String {
     val instant = dial.astronomy.times.find { it.event==event }?.instant ?: return "—"
     val local = instant.plusSeconds(30).atZone(zone)
     val pattern = if (local.toLocalDate()==dateTime.toLocalDate()) "HH:mm" else "dd/MM HH:mm"
@@ -42,7 +42,7 @@ private fun Dot(color: Int) {
 
 @Composable
 fun SkyButton(s: Screen, style: Appearance, open: ()->Unit) {
-    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceContainer,
+    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=Color(0xFF25212F),
         modifier=Modifier.padding(horizontal=6.dp,vertical=4.dp).fillMaxWidth()) {
         Row(Modifier.padding(horizontal=14.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -78,7 +78,7 @@ private fun SkyRow(label: String, value: String, color: Int) {
 }
 
 @Composable
-fun SkyPanel(s: Screen, style: Appearance, close: ()->Unit, location: ()->Unit) {
+fun SkyPanel(s: Screen, style: Appearance, pending:Boolean, failed:Boolean, verify:()->Unit, close: ()->Unit, location: ()->Unit) {
     val sky = s.dial.astronomy
     val labels = stringArrayResource(R.array.pigments)
     val site = s.site
@@ -107,9 +107,23 @@ fun SkyPanel(s: Screen, style: Appearance, close: ()->Unit, location: ()->Unit) 
                         if (apparent && (event==SkyEvent.MIDNIGHT || event==SkyEvent.NOON)) continue
                         SkyRow(labels[event.pigment.ordinal],s.timeOf(event),style[event.pigment])
                     }
+                    val query=s.usnoQuery()
+                    val note=when {
+                        s.official -> stringResource(R.string.usno_ok)
+                        pending -> stringResource(R.string.usno_pending)
+                        failed -> stringResource(R.string.usno_failed)
+                        query==null -> stringResource(R.string.usno_limit)
+                        else -> stringResource(R.string.usno_notice)
+                    }
+                    Text(note,Modifier.padding(top=6.dp),style=MaterialTheme.typography.bodySmall)
+                    if(query!=null && !s.official) TextButton(onClick=verify,enabled=!pending) {
+                        Text(stringResource(R.string.usno_query))
+                    }
                     if (apparent) Text(stringResource(R.string.sky_apparent),style=MaterialTheme.typography.bodySmall)
                 }
                 TextButton(location) { Text(stringResource(R.string.sky_edit)) }
+                HorizontalDivider(Modifier.padding(vertical=8.dp))
+                EclipseList(s)
                 HorizontalDivider(Modifier.padding(vertical=8.dp))
                 Text(stringResource(R.string.sky_bodies),style=MaterialTheme.typography.titleMedium,
                     color=MaterialTheme.colorScheme.primary)
@@ -123,4 +137,21 @@ fun SkyPanel(s: Screen, style: Appearance, close: ()->Unit, location: ()->Unit) 
             }
         },
         confirmButton={ TextButton(close) { Text(stringResource(R.string.sky_done)) } })
+}
+
+@Composable
+private fun EclipseList(s: Screen) {
+    val day = s.dateTime.toLocalDate()
+    val events = androidx.compose.runtime.remember(day,s.zone) { chinendar.Eclipses.from(day,s.zone) }
+    val names = androidx.compose.ui.res.stringArrayResource(R.array.eclipse_names)
+    Text(stringResource(R.string.eclipse_title),style=MaterialTheme.typography.titleMedium,
+        color=MaterialTheme.colorScheme.primary)
+    for (event in events) {
+        val time=event.peak.atZone(s.zone)
+        val index=listOf("ST","SA","SP","SH","LT","LP","LN").indexOf(event.code)
+        Text(names[index],Modifier.padding(top=8.dp),style=MaterialTheme.typography.titleSmall)
+        Text(time.format(DateTimeFormatter.ofPattern("dd/MM/yyyy · HH:mm")))
+    }
+    Text(stringResource(R.string.eclipse_hint)+" · "+s.zone.id,Modifier.padding(top=6.dp),
+        style=MaterialTheme.typography.bodySmall)
 }

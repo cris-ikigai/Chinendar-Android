@@ -1,6 +1,8 @@
 package org.chinendar.android
 
 import android.app.DatePickerDialog
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import android.app.TimePickerDialog
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -27,14 +29,19 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import chinendar.ChineseCalendar
+import chinendar.pillars
 import java.time.*
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import kotlinx.coroutines.launch
 
-private val accent @Composable get() = MaterialTheme.colorScheme.primary
-private val background @Composable get() = MaterialTheme.colorScheme.background
+private val accent = Color(0xFFFFB49C)
+private val background = Color(0xFF110F19)
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(newBase.inAppLanguage())
+    }
+
     private val model by viewModels<CalendarModel>()
     override fun onResume() {
         super.onResume()
@@ -44,18 +51,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent {
-            val night=isSystemInDarkTheme()
-            val colors=if(night) darkColorScheme(primary=Color(0xFFFFB49C),background=Color(0xFF110F19),
-                surface=Color(0xFF211E2B),onPrimary=Color(0xFF110F19))
-            else lightColorScheme(primary=Color(0xFF83427D),background=Color.White,
-                surface=Color.White, surfaceContainer=Color(0xFFF6F2F8))
-            MaterialTheme(colorScheme=colors) {
+            MaterialTheme(colorScheme = darkColorScheme(primary=accent, background=background,
+                surface=Color(0xFF211E2B),onPrimary=background)) {
                 val screen by model.state.collectAsStateWithLifecycle()
                 val style by model.appearance.collectAsStateWithLifecycle()
-                Surface(Modifier.fillMaxSize(),color=background) {
-                    style?.let { theme -> screen?.let { CalendarPage(it,model,if(!night && theme==Appearance()) theme.daylight() else theme) } }
+                val visuals by model.visuals.collectAsStateWithLifecycle()
+                CompositionLocalProvider(LocalVisuals provides visuals) {
+                    Surface(Modifier.fillMaxSize(),color=background) {
+                        style?.let { theme -> screen?.let { CalendarPage(it,model,theme) } }
+                    }
                 }
             }
         }
@@ -63,58 +69,160 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun CalendarPage(s: Screen, model: CalendarModel, style: Appearance) {
+private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance) {
+    val query=local.usnoQuery()
+    val scope=rememberCoroutineScope()
+    var official by remember(query) { mutableStateOf<Map<chinendar.SkyEvent,Instant>?>(null) }
+    var pending by remember(query) { mutableStateOf(false) }
+    var failed by remember(query) { mutableStateOf(false) }
+    val s=official?.let { local.withUsno(it) } ?: local
+    val visuals=LocalVisuals.current
+    val style=visuals.resolve(base,s.dial)
+    var pillarsOpen by rememberSaveable { mutableStateOf(false) }
+    var gallery by rememberSaveable { mutableStateOf(false) }
+    var full by rememberSaveable { mutableStateOf(false) }
     var alerts by rememberSaveable { mutableStateOf(false) }
     if (alerts) AlertPanel(s) { alerts=false }
     var showSky by rememberSaveable { mutableStateOf(false) }
     var themes by rememberSaveable { mutableStateOf(false) }
     var editor by rememberSaveable { mutableStateOf(false) }
     var settings by rememberSaveable { mutableStateOf(false) }
-    if (showSky) SkyPanel(s,style,{ showSky=false }) { showSky=false; settings=true }
+    if (showSky) SkyPanel(s,style,pending,failed,{
+        if(query!=null && !pending) scope.launch {
+            pending=true
+            failed=false
+            try {
+                official=query.fetch()
+            } catch (cancel:kotlinx.coroutines.CancellationException) {
+                throw cancel
+            } catch (_:Exception) {
+                failed=true
+            } finally { pending=false }
+        }
+    },{ showSky=false }) { showSky=false; settings=true }
     if (settings) Settings(s.options,s.fix,model::refreshLocation,{ settings=false }) { model.save(it); settings=false }
     val r = s.dial.reading
     val desc = stringResource(R.string.dial,r.date.month,if (r.date.leap) stringResource(R.string.leap) else "",
         r.date.day,r.timeString,r.dateString)
+    if (full) {
+        ImmersiveFace(androidx.activity.compose.LocalActivity.current as MainActivity,s,desc,style,model::select) { full=false }
+        return
+    }
+    if (gallery) {
+        Gallery(s,base,model,{ gallery=false }) { gallery=false; themes=true }
+        return
+    }
     if (themes) {
-        ThemeLibrary(s.dial,style,model) { themes=false }
+        ThemeLibrary(s.dial,base,model) { themes=false }
         return
     }
     if (editor) {
-        AppearanceEditor(s.dial,desc,style,model) { editor=false }
+        AppearanceEditor(s.dial,desc,base,model) { editor=false }
         return
     }
-    BoxWithConstraints(Modifier.safeDrawingPadding().padding(horizontal=14.dp)) {
+    BoxWithConstraints(Modifier.safeDrawingPadding().padding(horizontal=if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 8.dp else 14.dp)) {
         val wide = maxWidth > maxHeight && maxWidth > 530.dp
-        val width = if (wide) minOf(maxWidth*.53f,maxHeight*396/484) else minOf(maxWidth,510.dp)
-        val height = width*484/396
+        val split = wide && maxWidth >= 840.dp && maxHeight >= 480.dp
+        var selected by remember(split, s.live, if (s.live) null else s.dateTime, s.options) {
+            mutableStateOf<Detail?>(null)
+        }
+        val panel: ((Detail?) -> Unit)? = if (split) {
+            { hit -> selected = if (hit == selected) null else hit }
+        } else null
+        androidx.activity.compose.BackHandler(enabled=pillarsOpen && selected==null) { pillarsOpen=false }
+        androidx.activity.compose.BackHandler(enabled=selected!=null) { selected=null }
+        val width = if (wide) minOf(maxWidth*.53f,maxHeight*396/484) else minOf(maxWidth,510.dp,maxOf(260.dp,maxHeight * .52f))
+        // Reserve room for the first action when it would otherwise be cut in half.
+        val fitPillars = !wide && maxHeight >= 550.dp && maxHeight - width*484/396 < 270.dp
+        val dialWidth = if (fitPillars) minOf(width,(maxHeight-236.dp)*396/484) else width
+        val height = dialWidth*484/396
+        val pageScope = rememberCoroutineScope()
+        val shortPage = !wide && maxHeight < height + 200.dp
+        val compactFooter = fitPillars || shortPage && (pillarsOpen || maxHeight > height + 128.dp)
+        // Open the card at its heading on short phones. The date remains reachable above it.
+        val startOffset = with(androidx.compose.ui.platform.LocalDensity.current) { 96.dp.roundToPx() }
+        val pageScroll = key(pillarsOpen, shortPage) {
+            rememberScrollState(if (pillarsOpen && shortPage) startOffset else 0)
+        }
         val face = @Composable {
             val skyTitle = stringResource(R.string.sky)
-            Face(s.dial,desc,style,Modifier.size(width,height).clickable(onClickLabel=skyTitle) { showSky=true })
+            AnimatedContent(s,contentKey={ if(it.live) null else it.dateTime },
+                transitionSpec={
+                    val ms=if(visuals.animate) 310 else 0
+                    (fadeIn(tween(ms))+scaleIn(tween(ms),initialScale=.965f)) togetherWith fadeOut(tween(ms))
+                },label="Calendar") { frame ->
+                LunarFace(frame,desc,visuals.resolve(base,frame.dial),
+                    Modifier.size(dialWidth,height),skyTitle,model::select,{ showSky=true },panel, openSettings={ settings=true })
+            }
+        }
+        val values=s.dial.pillars(s.zone, s.site?.longitude?.takeIf { s.options.apparent })
+        if (pillarsOpen && !wide && maxWidth<270.dp) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                verticalArrangement=Arrangement.Center) {
+                PillarPanel(values,style,r.dateString,compact=true) { pillarsOpen=false }
+            }
+            return@BoxWithConstraints
         }
         val controls = @Composable {
             Column(horizontalAlignment=Alignment.CenterHorizontally) {
-                Header({ themes=true },{ editor=true }) { settings=true }
+                Header({ gallery=true },{ editor=true }) { settings=true }
                 DateBar(s,model)
-                if (!wide) Box(Modifier.padding(vertical=10.dp)) { face() }
+                if (pillarsOpen) PillarPanel(values,style,r.dateString) { pillarsOpen=false }
+                else if (!wide) Box(
+                    Modifier.fillMaxWidth().padding(vertical=if (fitPillars || height<400.dp) 3.dp else 10.dp),
+                    contentAlignment=Alignment.Center
+                ) {
+                    face()
+                    // Use the empty corner outside the dial, leaving the rings draggable.
+                    if (shortPage && pageScroll.canScrollForward) {
+                        IconButton(
+                            onClick={ pageScope.launch { pageScroll.animateScrollTo(pageScroll.maxValue) } },
+                            modifier=Modifier.align(Alignment.BottomEnd)
+                        ) {
+                            Icon(Icons.Default.KeyboardArrowDown,stringResource(R.string.theme_more),tint=accent)
+                        }
+                    }
+                }
                 else Text(r.dateString+"  "+r.timeString,Modifier.padding(12.dp),color=accent)
-                Footer(s,model)
+                Footer(s,model,compactFooter)
+                if (!pillarsOpen || !wide) PillarButton(values,style,pillarsOpen) { pillarsOpen = !pillarsOpen }
                 SkyButton(s,style) { showSky=true }
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly) {
+                FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly,
+                    itemVerticalAlignment=Alignment.CenterVertically) {
                     TextButton({ alerts=true }) {
                         Icon(Icons.Default.Notifications,null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Avisos")
+                        Text(stringResource(R.string.alerts))
                     }
                     val context = LocalContext.current
-                    TextButton({ EventWidget.pin(context) }) { Text(stringResource(R.string.widget_pin)) }
+                    TextButton({ full=true }) { Text(stringResource(R.string.full_face)) }
+                    var menu by remember { mutableStateOf(false) }
+                    Box {
+                        TextButton({ menu=true }) { Text(stringResource(R.string.desktop)) }
+                        DropdownMenu(menu,{ menu=false }) {
+                            DropdownMenuItem({ Text(stringResource(R.string.face_widget)) },{ menu=false; FaceWidget.pin(context,s.dial,style,visuals) })
+                            DropdownMenuItem({ Text(stringResource(R.string.widget_name)) },{ menu=false; EventWidget.pin(context) })
+                            DropdownMenuItem({ Text(stringResource(R.string.live_dial)) },{ menu=false; openWallpaper(context) })
+                        }
+                    }
                 }
-                AboutClassic()
             }
         }
         if (wide) Row(Modifier.fillMaxSize(),verticalAlignment=Alignment.CenterVertically) {
             face()
-            Box(Modifier.weight(1f).verticalScroll(rememberScrollState())) { controls() }
-        } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            val card = selected
+            if (card == null) {
+                Box(Modifier.weight(1f).verticalScroll(rememberScrollState()),contentAlignment=Alignment.Center) {
+                    if (pillarsOpen) Box(Modifier.padding(horizontal=12.dp).widthIn(max=414.dp)) { controls() }
+                    else controls()
+                }
+            } else {
+                Column(Modifier.weight(1f).padding(start=16.dp),horizontalAlignment=Alignment.CenterHorizontally) {
+                    DetailFace(card,style,Modifier.weight(1f).fillMaxWidth()) { selected=null }
+                    TextButton({ selected=null }) { Text(stringResource(R.string.theme_back)) }
+                }
+            }
+        } else Column(Modifier.fillMaxSize().verticalScroll(pageScroll),
             horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
             Box(Modifier.widthIn(max=510.dp)) { controls() }
         }
@@ -124,8 +232,14 @@ private fun CalendarPage(s: Screen, model: CalendarModel, style: Appearance) {
 @Composable
 private fun Header(themes: () -> Unit, edit: () -> Unit, open: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start=12.dp),verticalAlignment=Alignment.CenterVertically) {
-        Text(stringResource(R.string.app_name),Modifier.weight(1f),fontFamily=FontFamily.Serif,
-            fontSize=30.sp,letterSpacing=(-.7).sp,color=MaterialTheme.colorScheme.onBackground)
+        if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp<300)
+            Spacer(Modifier.weight(1f))
+        else BoxWithConstraints(Modifier.weight(1f)) {
+            val size = (maxWidth.value / (5.1f * androidx.compose.ui.platform.LocalDensity.current.fontScale))
+                .coerceIn(14f, 25f)
+            Text(stringResource(R.string.app_name),fontFamily=FontFamily.SansSerif,
+                fontWeight=FontWeight.Medium,fontSize=size.sp,letterSpacing=.15.sp,color=Color(0xFFFFF1E6))
+        }
         TextButton(themes) { Text(stringResource(R.string.themes)) }
         IconButton(onClick=edit) {
             Icon(Icons.Default.Edit,stringResource(R.string.appearance),tint=accent)
@@ -139,7 +253,9 @@ private fun DateBar(s: Screen,model: CalendarModel) {
     val context = LocalContext.current
     val dt = s.dateTime
     val date = dt.toLocalDate()
-    val label = date.format(DateTimeFormatter.ofPattern("d MMMM yyyy",Locale.forLanguageTag("es-ES")))
+    val narrow = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360
+    val label = date.format(DateTimeFormatter.ofLocalizedDate(if (narrow) java.time.format.FormatStyle.MEDIUM else java.time.format.FormatStyle.LONG)
+        .withLocale(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]))
     val min = ChineseCalendar.MIN.atZone(s.zone).toLocalDate()
     val max = ChineseCalendar.MAX.atZone(s.zone).toLocalDate()
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
@@ -165,10 +281,10 @@ private fun DateBar(s: Screen,model: CalendarModel) {
 }
 
 @Composable
-private fun Footer(s: Screen,model: CalendarModel) {
+private fun Footer(s: Screen,model: CalendarModel,compact:Boolean) {
     val context = LocalContext.current
     val dt = s.dateTime
-    Row(Modifier.fillMaxWidth().padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical=if (compact) 0.dp else 8.dp),verticalAlignment=Alignment.CenterVertically) {
         Column(Modifier.weight(1f).clickable {
             TimePickerDialog(context,{ _,h,m ->
                 model.select(dt.toLocalDate().atTime(h,m).atZone(s.zone).toInstant())
@@ -177,11 +293,11 @@ private fun Footer(s: Screen,model: CalendarModel) {
             val time = dt.format(DateTimeFormatter.ofPattern("HH:mm"))
             val timeHint = stringResource(R.string.time)
             Text(time,Modifier.semantics { contentDescription = "$timeHint, $time" },fontSize=26.sp)
-            Text(s.zone.id.replace('_',' '),fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(placeLabel(s),maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,fontSize=13.sp,color=Color(0xFFC6BCCD))
         }
         FilledTonalButton({ model.select(null) },enabled=!s.live,
             colors=ButtonDefaults.filledTonalButtonColors(containerColor=accent,contentColor=background,
-                disabledContainerColor=MaterialTheme.colorScheme.surfaceContainer,disabledContentColor=accent)) {
+                disabledContainerColor=Color(0xFF2C2331),disabledContentColor=accent)) {
             if (s.live) Box(Modifier.size(7.dp).background(accent,CircleShape))
             else Icon(Icons.Default.Refresh,null,Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))

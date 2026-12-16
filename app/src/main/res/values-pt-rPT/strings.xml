@@ -1,0 +1,56 @@
+<resources>
+    <string name="settings">Definições</string>
+    <string name="invalid">Introduza as duas coordenadas. A latitude deve estar entre −90 e 90 e a longitude entre −180 e 180.</string>
+    <string name="save">Guardar</string>
+    <string name="restore">Repor cores originais</string>
+    <string name="failed">Não foi possível guardar as cores. Tente novamente.</string>
+    <string-array name="pigments">
+        <item>Fundo do mostrador</item>
+        <item>Fundo do centro</item>
+        <item>Texto do tempo decorrido</item>
+        <item>Texto do tempo restante</item>
+        <item>Marcas principais</item>
+        <item>Marcas secundárias</item>
+        <item>Termos solares pares</item>
+        <item>Termos solares ímpares</item>
+        <item>Indicadores de progresso</item>
+        <item>Parte iluminada da Lua</item>
+        <item>Sombra da Lua</item>
+        <item>Lua nova</item>
+        <item>Lua cheia</item>
+        <item>Indicadores solares</item>
+        <item>Lua · Ano</item>
+        <item>Mercúrio</item>
+        <item>Vénus</item>
+        <item>Marte</item>
+        <item>Júpiter</item>
+        <item>Saturno</item>
+        <item>Meia-noite solar</item>
+        <item>Nascer do Sol</item>
+        <item>Meio-dia solar</item>
+        <item>Pôr do Sol</item>
+        <item>Nascer da Lua</item>
+        <item>Trânsito lunar</item>
+        <item>Ocaso da Lua</item>
+    </string-array>
+    <string name="restore_shape">Repor forma original</string>
+    <string name="start_hint">O ponto de 0° fica em baixo. Cada 90° corresponde a um quarto do contorno.</string>
+    <string name="my_themes">Os meus temas</string>
+    <string name="theme_save">Guardar como tema</string>
+    <string name="theme_rename">Mudar o nome</string>
+    <string name="theme_delete">Eliminar</string>
+    <string name="theme_empty">Guarde o desenho atual ou importe um ficheiro JSON do Chinendar.</string>
+    <string name="theme_saved">Tema guardado</string>
+    <string name="theme_exported">Ficheiro JSON guardado</string>
+    <string name="theme_removed">Tema eliminado</string>
+    <string name="theme_invalid">Não foi possível ler o tema. Escolha um ficheiro JSON do Chinendar com um máximo de 256 KB.</string>
+    <string name="theme_write_error">Não foi possível guardar o ficheiro.</string>
+    <string name="theme_apply_confirm">O desenho atual será substituído. Guarde primeiro as alterações que pretende manter.</string>
+    <string name="theme_import_hint">Verifique a pré-visualização. Algumas cores e dimensões do iOS são ajustadas para o Android.</string>
+    <string name="auto_help">Usar a localização do dispositivo para calcular os horários dos eventos e a hora solar enquanto a aplicação estiver visível. Desative para introduzir as coordenadas manualmente.</string>
+    <string name="auto_pending">Toque em Guardar para usar a localização atual.</string>
+    <string name="auto_wait">A obter a localização…</string>
+    <string name="auto_unavailable">Sem sinal de localização. Novas tentativas enquanto a aplicação estiver visível.</string>
+    <string name="grant_location">Pedir permissão</string>
+    <string name="app_permissions">Permissões da aplicação</string>
+</resources>

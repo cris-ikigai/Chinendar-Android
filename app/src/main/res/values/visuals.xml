@@ -1,0 +1,25 @@
+<resources>
+    <string name="gallery">Galería</string>
+    <string name="base_theme">Tema base</string>
+    <string name="present_style">Actual</string>
+    <string name="solar_theme">Cambiar al anochecer</string>
+    <string name="solar_info">Elige el tema nocturno. Al amanecer vuelve el tema base.</string>
+    <string name="needs_sun">Activa la ubicación en Ajustes. Sin ella se mantiene el tema base.</string>
+    <string name="show_day">Ver tema base</string>
+    <string name="show_night">Ver tema nocturno</string>
+    <string name="dial_font">Caracteres de la esfera</string>
+    <string name="glyph_size">Tamaño · %1$d %%</string>
+    <string name="simplified">Chino simplificado</string>
+    <string name="motion">Animar cambios de fecha y hora</string>
+    <string name="full_face">Ampliar</string>
+    <string name="exit_full">Volver al calendario</string>
+    <string name="desktop">Escritorio</string>
+    <string name="face_widget">Widget de esfera</string>
+    <string name="face_help">La esfera de Chinendar con la hora actual y tu tema. Toca para abrir el calendario.</string>
+    <string name="live_dial">Fondo animado</string>
+    <string name="no_wallpaper">Busca Chinendar 2.0 en los fondos animados del dispositivo.</string>
+    <string-array name="palettes">
+        <item>Clásico</item><item>Jade</item><item>Índigo</item><item>Peonía</item><item>Ámbar</item><item>Niebla</item>
+    </string-array>
+    <string-array name="fonts"><item>Original</item><item>Serif</item><item>Negrita</item></string-array>
+</resources>

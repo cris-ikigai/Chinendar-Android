@@ -16,6 +16,7 @@ private val Context.themeStore by preferencesDataStore("themes")
 internal val Context.settings by preferencesDataStore("calendar")
 internal val appearanceKey = stringPreferencesKey("appearance")
 internal val zoneKey = stringPreferencesKey("zone")
+private val placeKey = booleanPreferencesKey("resolve_place")
 private val autoKey = booleanPreferencesKey("automatic_location")
 private val latKey = doublePreferencesKey("latitude")
 private val lonKey = doublePreferencesKey("longitude")
@@ -25,11 +26,11 @@ private val largeKey = booleanPreferencesKey("large")
 
 data class Options(val zone: String = "", val location: Location? = null,
                    val global: Boolean = false, val apparent: Boolean = false, val large: Boolean = false,
-                   val automatic: Boolean = false) {
+                   val automatic: Boolean = false, val resolvePlace: Boolean = false) {
     fun config(fix: DeviceFix) = CalendarConfig(if (zone.isEmpty()) ZoneId.systemDefault() else ZoneId.of(zone),
-        if (automatic) fix.point else location,global,apparent && (!automatic || fix.point!=null),large)
+        if (automatic) fix.point else location,global,apparent && (if (automatic) fix.point else location) != null,large)
 }
-data class Screen(val options: Options, val zone: ZoneId, val dial: Dial, val live: Boolean, val fix: DeviceFix) {
+data class Screen(val options: Options, val zone: ZoneId, val dial: Dial, val live: Boolean, val fix: DeviceFix, val official:Boolean=false) {
     val site = if (options.automatic) fix.point else options.location
     val dateTime = dial.reading.instant.atZone(zone)
 }
@@ -37,11 +38,22 @@ data class Screen(val options: Options, val zone: ZoneId, val dial: Dial, val li
 internal fun Preferences.calendarOptions(): Options {
         val p = this
         val location = p[latKey]?.let { lat -> p[lonKey]?.let { Location(lat,it) } }
-        return Options(p[zoneKey].orEmpty(),location,p[globalKey] ?: false,p[apparentKey] ?: false,p[largeKey] ?: false,p[autoKey] ?: false)
+        return Options(p[zoneKey].orEmpty(),location,p[globalKey] ?: false,p[apparentKey] ?: false,p[largeKey] ?: false,p[autoKey] ?: false,p[placeKey] ?: false)
     }
 
 class CalendarModel(app: Application, private val saved: SavedStateHandle) : AndroidViewModel(app) {
     private val store = app.settings
+    val visuals = store.data.map { it.visuals() }.distinctUntilChanged()
+        .stateIn(viewModelScope,SharingStarted.WhileSubscribed(0),Visuals())
+
+    suspend fun applyVisuals(v:Visuals, palette:Appearance?) {
+        store.edit {
+            it.storeVisuals(v)
+            if (palette!=null) it[appearanceKey]=palette.encode()
+        }
+        EventWidget.refresh(getApplication())
+    }
+
     val appearance = store.data.map { Appearance.decode(it[appearanceKey]) }
         .stateIn(viewModelScope,SharingStarted.WhileSubscribed(0),null)
 
@@ -76,6 +88,7 @@ class CalendarModel(app: Application, private val saved: SavedStateHandle) : And
             p[globalKey] = o.global
             p[largeKey] = o.large
             p[autoKey] = o.automatic
+            p[placeKey] = o.resolvePlace
             p[apparentKey] = o.apparent && (o.automatic || o.location != null)
             if (o.location != null) {
                 p[latKey] = o.location.latitude

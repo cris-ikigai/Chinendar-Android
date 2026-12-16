@@ -1,0 +1,106 @@
+<resources>
+    <string name="alert_delete">Excluir alerta?</string>
+    <string name="notify_off">As notificações estão desativadas. Os alertas ficarão em pausa.</string>
+    <string name="notify_on">Ativar notificações</string>
+    <string name="alarm_warning">O Android pode atrasar os alertas. Você pode permitir alarmes exatos nas configurações.</string>
+    <string name="alarm_setup">Ajustar a precisão dos alarmes</string>
+    <string name="alert_hint">Escolha uma data no mostrador para criar um alerta lunar anual ou selecione um termo solar ao adicionar um alerta.</string>
+    <string name="alert_none">Nenhuma data prevista</string>
+    <string name="paused">Em pausa</string>
+    <string name="edit_alert_short">Editar</string>
+    <string name="alert_add">Adicionar</string>
+    <string name="alert_new">Novo alerta</string>
+    <string name="alert_edit">Editar alerta</string>
+    <string name="alert_name">Nome</string>
+    <string name="annual">Repetir anualmente</string>
+    <string name="short_month">Nos meses de 29 dias, será usado o último dia.</string>
+    <string name="leap_only">Apenas nos anos com este mês intercalar.</string>
+    <string name="at_term">No início do termo solar</string>
+    <string name="same_day">No mesmo dia</string>
+    <string name="day_before">1 dia antes</string>
+    <string name="usno_ok">USNO · Nascimento, passagem meridiana e ocaso. Meia-noite solar calculada no dispositivo.</string>
+    <string name="usno_pending">Verificando com o Observatório Naval dos Estados Unidos. São exibidos os cálculos locais.</string>
+    <string name="usno_failed">Verificação do USNO indisponível. Cálculos locais do Astronomy Engine.</string>
+    <string name="usno_limit">Cálculo local · Astronomy Engine. O USNO requer um dia sem mudança de hora até o fim de 2100.</string>
+    <string name="usno_notice">Cálculo local · Astronomy Engine. A verificação envia a data, a diferença em relação a UTC e as coordenadas com quatro casas decimais ao Observatório Naval dos Estados Unidos.</string>
+    <string name="usno_query">Verificar com o USNO</string>
+    <string name="alerts">Alertas</string>
+    <string name="civil_time">Hora civil · %1$s</string>
+    <string name="next_alert">Próximo alerta · %1$s</string>
+    <string name="days_before">%1$d dias antes</string>
+    <string name="alert_time">Hora · %1$02d:%2$02d</string>
+    <string name="alert_lunar">Lunar</string>
+    <string name="alert_date">Mês %1$d%2$s · dia %3$d</string>
+    <string name="alert_channel">Alertas do Chinendar</string>
+    <string name="interface_language">Idioma do aplicativo</string>
+    <string name="language_system">Idioma do dispositivo</string>
+    <string-array name="animals">
+        <item>Rato</item>
+        <item>Boi</item>
+        <item>Tigre</item>
+        <item>Coelho</item>
+        <item>Dragão</item>
+        <item>Serpente</item>
+        <item>Cavalo</item>
+        <item>Cabra</item>
+        <item>Macaco</item>
+        <item>Galo</item>
+        <item>Cão</item>
+        <item>Porco</item>
+    </string-array>
+    <string-array name="solar_names">
+        <item>Solstício de inverno</item>
+        <item>Frio moderado</item>
+        <item>Frio intenso</item>
+        <item>Início da primavera</item>
+        <item>Água da chuva</item>
+        <item>Despertar dos insetos</item>
+        <item>Equinócio de primavera</item>
+        <item>Clareza pura</item>
+        <item>Chuva de cereais</item>
+        <item>Início do verão</item>
+        <item>Pequena plenitude</item>
+        <item>Grãos em espiga</item>
+        <item>Solstício de verão</item>
+        <item>Calor moderado</item>
+        <item>Calor intenso</item>
+        <item>Início do outono</item>
+        <item>Fim do calor</item>
+        <item>Orvalho branco</item>
+        <item>Equinócio de outono</item>
+        <item>Orvalho frio</item>
+        <item>Primeira geada</item>
+        <item>Início do inverno</item>
+        <item>Neve leve</item>
+        <item>Neve intensa</item>
+    </string-array>
+    <string-array name="movements">
+        <item>Água</item>
+        <item>Terra</item>
+        <item>Madeira</item>
+        <item>Fogo</item>
+        <item>Metal</item>
+    </string-array>
+    <string name="detail_branch">Ramo terrestre %1$d</string>
+    <string name="detail_traditional">tradicional</string>
+    <string name="detail_satellite">Satélite da Terra</string>
+    <string-array name="planet_literals">
+        <item>Estrela de água</item>
+        <item>Estrela de metal</item>
+        <item>Estrela de fogo</item>
+        <item>Estrela de madeira</item>
+        <item>Estrela de terra</item>
+    </string-array>
+    <string name="detail_longitude_solar">Longitude solar · %1$d°</string>
+    <string name="detail_winter_month">Mês de inverno</string>
+    <string name="detail_twelfth_month">Décimo segundo mês</string>
+    <string name="detail_first_month">Primeiro mês</string>
+    <string name="detail_lunar_month">Mês lunar %1$d</string>
+    <string name="detail_leap_month">Intercalar</string>
+    <string name="detail_days">%1$d dias</string>
+    <string name="detail_lunar_day">Dia lunar %1$d</string>
+    <string name="detail_next_full">Próxima lua cheia</string>
+    <string name="detail_fraction">Fração %1$d</string>
+    <string name="detail_yang">Yang</string>
+    <string name="detail_yin">Yin</string>
+</resources>

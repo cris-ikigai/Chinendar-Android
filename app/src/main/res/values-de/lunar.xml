@@ -1,0 +1,28 @@
+<resources>
+    <string name="lunar_open">Mond vergrößern</string>
+    <string name="lunar_close">Zurück zur Uhr</string>
+    <string name="lunar_light">%1$d %%</string>
+    <string name="lunar_remaining">Vollmond in %1$s</string>
+    <plurals name="moon_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tagen</item>
+    </plurals>
+    <plurals name="moon_hours">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+    <string name="lunar_minutes">%1$d Min.</string>
+    <string name="moon_location">Standort erforderlich</string>
+    <string name="moon_times">Aufgang um %1$s. Untergang um %2$s</string>
+    <string name="lunar_details">%1$s. Zu %2$d Prozent beleuchtet. %3$s. Nächster Vollmond am %4$s.</string>
+    <string-array name="moon_phases">
+        <item>Neumond</item>
+        <item>Zunehmende Sichel</item>
+        <item>Erstes Viertel</item>
+        <item>Zunehmender Dreiviertelmond</item>
+        <item>Vollmond</item>
+        <item>Abnehmender Dreiviertelmond</item>
+        <item>Letztes Viertel</item>
+        <item>Abnehmende Sichel</item>
+    </string-array>
+</resources>

@@ -14,3 +14,5 @@ local.properties
 keystore.properties
 .env
 .DS_Store
+
+/app/src/debug/assets/zodiac-private/

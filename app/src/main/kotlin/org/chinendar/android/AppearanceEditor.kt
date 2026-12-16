@@ -101,7 +101,7 @@ fun AppearanceEditor(dial: Dial, description: String, original: Appearance, mode
 }
 
 @Composable
-private fun Choice(labels: Array<String>, index: Int, change: (Int)->Unit) {
+internal fun Choice(labels: Array<String>, index: Int, change: (Int)->Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         OutlinedButton({ open=true },Modifier.fillMaxWidth()) {
@@ -119,9 +119,46 @@ private fun Choice(labels: Array<String>, index: Int, change: (Int)->Unit) {
 @Composable
 private fun ColorsPanel(style: Appearance, update: (Appearance)->Unit) {
     var index by rememberSaveable { mutableIntStateOf(0) }
-    Choice(stringArrayResource(R.array.pigments),index) { index=it }
-    Picker(style.colors[index]) { rgb ->
-        update(style.copy(colors=style.colors.toMutableList().apply { set(index,rgb) }))
+    val labels = stringArrayResource(R.array.pigments)
+    Choice(arrayOf(stringResource(R.string.icon_color)) + labels,index) { index=it }
+    if (index == 0) {
+        val rgb = style.emblemColor()
+        val auto = style.iconTint == null
+        fun set(color: Int?) = update(style.copy(iconTint=color))
+        Toggle(stringResource(R.string.emblem_auto),auto) { set(if (it) null else rgb) }
+        Box(Modifier.fillMaxWidth().background(Color(style[Pigment.BACK]),RoundedCornerShape(12.dp)),
+            contentAlignment=Alignment.Center) {
+            val assets = androidx.compose.ui.platform.LocalContext.current.assets
+            Row(Modifier.padding(8.dp)) {
+                for (id in listOf(4,16)) {
+                    val path = remember(id) { emblemPath(assets,id)?.asComposePath() }
+                    Canvas(Modifier.size(76.dp)) {
+                        val scale = size.width/472f
+                        drawContext.canvas.save()
+                        drawContext.canvas.scale(scale,scale)
+                        drawCircle(Color(rgb),224.65f,
+                            androidx.compose.ui.geometry.Offset(236f,236f),
+                            style=androidx.compose.ui.graphics.drawscope.Stroke(EMBLEM_RING))
+                        val color = rgb
+                        if (path!=null) drawPath(path,Color(color),style=if(id==4)
+                            androidx.compose.ui.graphics.drawscope.Fill else
+                            androidx.compose.ui.graphics.drawscope.Stroke(PLANET_STROKE,cap=StrokeCap.Round,join=StrokeJoin.Round))
+                        else drawContext.canvas.nativeCanvas.drawText("龍",236f,310f,android.graphics.Paint(1).apply {
+                            textAlign=android.graphics.Paint.Align.CENTER
+                            textSize=224f
+                            this.color=color
+                        })
+                        drawContext.canvas.restore()
+                    }
+                }
+            }
+        }
+        if (!auto) Picker(style.iconTint ?: rgb) { set(it) }
+        return
+    }
+    val pigment = index-1
+    Picker(style.colors[pigment]) { rgb ->
+        update(style.copy(colors=style.colors.toMutableList().apply { set(pigment,rgb) }))
     }
 }
 

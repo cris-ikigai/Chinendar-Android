@@ -25,6 +25,16 @@ import java.time.ZoneId
 @Composable
 fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> Unit, save: (Options)->Unit) {
     val context = LocalContext.current
+    val initialLanguage = context.languageTag()
+    var language by rememberSaveable { mutableIntStateOf(languageTags.indexOf(initialLanguage).coerceAtLeast(0)) }
+    var resolvePlace by rememberSaveable { mutableStateOf(initial.resolvePlace) }
+    var privacy by rememberSaveable { mutableStateOf(false) }
+    if (privacy) {
+        AlertDialog(onDismissRequest={privacy=false},title={Text(stringResource(R.string.privacy_title))},
+            text={Text(remember { context.assets.open("Privacidad.txt").bufferedReader().use { it.readText() } },Modifier.verticalScroll(rememberScrollState()))},
+            confirmButton={TextButton({privacy=false}) {Text(stringResource(R.string.sky_done))}})
+        return
+    }
     var automatic by rememberSaveable { mutableStateOf(initial.automatic) }
     var permitted by remember { mutableStateOf(context.hasLocationPermission()) }
     LifecycleResumeEffect(Unit) {
@@ -54,6 +64,8 @@ fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> U
     AlertDialog(onDismissRequest=close,title={ Text(stringResource(R.string.settings)) },
         text={
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.interface_language))
+                Choice(arrayOf(stringResource(R.string.language_system),"Español","English","简体中文","繁體中文","Français","Deutsch","Português (Portugal)","Português (Brasil)","Italiano"),language) { language=it }
                 Text(stringResource(R.string.zone))
                 OutlinedButton({ chooseZone=true },Modifier.fillMaxWidth()) {
                     Text(zone.ifEmpty { stringResource(R.string.system) })
@@ -94,13 +106,17 @@ fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> U
                     }
                     if (error) Text(stringResource(R.string.invalid),color=MaterialTheme.colorScheme.error)
                 }
+                Option(R.string.place_title,R.string.place_help,resolvePlace) { resolvePlace=it }
                 Option(R.string.apparent,if (!automatic && location==null) R.string.location_hint else R.string.solar_hint,
                     apparent && (automatic || location!=null),automatic || location!=null) { apparent=it }
                 Option(R.string.global,R.string.global_hint,global) { global=it }
                 Option(R.string.large,R.string.large_hint,large) { large=it }
+                TextButton({privacy=true}) { Text(stringResource(R.string.privacy_title)) }
             }
         },
-        confirmButton={ TextButton({ save(Options(zone,if (automatic) initial.location else location,global,apparent && (automatic || location!=null),large,automatic)) },
+        confirmButton={ TextButton({ save(Options(zone,if (automatic) initial.location else location,global,apparent && (automatic || location!=null),large,automatic,resolvePlace))
+            if (languageTags[language]!=initialLanguage) context.changeLanguage(languageTags[language])
+        },
             enabled=!error && (!automatic || permitted)) { Text(stringResource(R.string.save)) } },
         dismissButton={ TextButton(close) { Text(stringResource(R.string.cancel)) } })
 }

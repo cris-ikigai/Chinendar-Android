@@ -1,0 +1,28 @@
+<resources>
+    <string name="lunar_open">Enlarge Moon</string>
+    <string name="lunar_close">Back to clock</string>
+    <string name="lunar_light">%1$d %%</string>
+    <string name="lunar_remaining">Full moon in %1$s</string>
+    <plurals name="moon_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="moon_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="lunar_minutes">%1$d min</string>
+    <string name="moon_location">Location required</string>
+    <string name="moon_times">Rise %1$s. Set %2$s</string>
+    <string name="lunar_details">%1$s. %2$d percent illuminated. %3$s. Next full moon on %4$s.</string>
+    <string-array name="moon_phases">
+        <item>New moon</item>
+        <item>Waxing crescent</item>
+        <item>First quarter</item>
+        <item>Waxing gibbous</item>
+        <item>Full moon</item>
+        <item>Waning gibbous</item>
+        <item>Last quarter</item>
+        <item>Waning crescent</item>
+    </string-array>
+</resources>

@@ -1,0 +1,34 @@
+<resources>
+    <string name="gallery">Galerie</string>
+    <string name="base_theme">Grunddesign</string>
+    <string name="present_style">Aktuell</string>
+    <string name="solar_theme">Bei Dämmerung wechseln</string>
+    <string name="solar_info">Wähle ein Nachtdesign. Bei Sonnenaufgang erscheint wieder das Grunddesign.</string>
+    <string name="needs_sun">Aktiviere den Standort in den Einstellungen. Sonst bleibt das Grunddesign aktiv.</string>
+    <string name="show_day">Vorschau des Grunddesigns</string>
+    <string name="show_night">Vorschau des Nachtdesigns</string>
+    <string name="dial_font">Schriftzeichen auf dem Zifferblatt</string>
+    <string name="glyph_size">Größe · %1$d %%</string>
+    <string name="simplified">Vereinfachtes Chinesisch</string>
+    <string name="motion">Datums- und Zeitwechsel animieren</string>
+    <string name="full_face">Vergrößern</string>
+    <string name="exit_full">Zurück zum Kalender</string>
+    <string name="desktop">Startbildschirm</string>
+    <string name="face_widget">Zifferblatt-Widget</string>
+    <string name="face_help">Chinendar-Zifferblatt mit aktueller Uhrzeit und deinem Design. Tippe darauf, um den Kalender zu öffnen.</string>
+    <string name="live_dial">Live-Hintergrund</string>
+    <string name="no_wallpaper">Suche in den Live-Hintergründen deines Geräts nach Chinendar 2.0.</string>
+    <string-array name="palettes">
+        <item>Klassisch</item>
+        <item>Jade</item>
+        <item>Indigo</item>
+        <item>Pfingstrose</item>
+        <item>Bernstein</item>
+        <item>Nebel</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>Original</item>
+        <item>Serifenschrift</item>
+        <item>Fett</item>
+    </string-array>
+</resources>

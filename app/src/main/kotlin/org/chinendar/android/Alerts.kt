@@ -20,13 +20,14 @@ data class Alert(val name:String, val date:LunarDate, val term:Int, val minute:I
         .put("day",date.day).put("leap",date.leap).put("term",term).put("minute",minute)
         .put("advance",advance).put("enabled",enabled).put("due",due)
 
-    fun label() = if (term<0) "Mes ${date.month}${if(date.leap) " intercalar" else ""} · día ${date.day}"
-        else solarNames[term]
+    fun label(c: Context) = if (term<0) c.getString(R.string.alert_date,date.month,
+        if(date.leap) c.getString(R.string.leap) else "", date.day) else c.solarName(term)
 }
 
-val solarNames = listOf("冬至 · Solsticio de invierno","小寒","大寒","立春","雨水","驚蟄","春分 · Equinoccio de primavera",
-    "清明","穀雨","立夏","小滿","芒種","夏至 · Solsticio de verano","小暑","大暑","立秋","處暑","白露",
-    "秋分 · Equinoccio de otoño","寒露","霜降","立冬","小雪","大雪")
+internal fun Context.solarName(index:Int):String {
+    val name=resources.getStringArray(R.array.solar_names)[index]
+    return if (resources.configuration.locales[0].language=="zh") name else termNames[index]+" · "+name
+}
 val alertFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy · HH:mm")
 
 object Alerts {
@@ -85,10 +86,15 @@ object Alerts {
             }
         }
         if (enabled && !reset) {
-            manager.createNotificationChannel(NotificationChannel(channel,"Avisos de Chinendar",NotificationManager.IMPORTANCE_DEFAULT))
+            val localized=c.inAppLanguage()
+            manager.createNotificationChannel(NotificationChannel(channel,localized.getString(R.string.alert_channel),NotificationManager.IMPORTANCE_DEFAULT))
             val open = PendingIntent.getActivity(c,0,Intent(c,MainActivity::class.java),PendingIntent.FLAG_IMMUTABLE)
             for (a in items.filter { it.enabled && it.due in (now.toEpochMilli()-86400000)..now.toEpochMilli() }) {
-                val body = a.label() + when(a.advance) { 0 -> ""; 1 -> " · Mañana"; else -> " · Dentro de ${a.advance} días" }
+                val body = a.label(localized) + when(a.advance) {
+                    0 -> ""
+                    1 -> " · "+localized.getString(R.string.widget_tomorrow)
+                    else -> " · "+localized.getString(R.string.widget_days,a.advance)
+                }
                 try {
                     manager.notify(a.id,0,Notification.Builder(c,channel).setSmallIcon(R.drawable.ic_alert)
                         .setContentTitle(a.name).setContentText(body).setAutoCancel(true).setContentIntent(open).build())

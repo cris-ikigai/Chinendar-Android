@@ -1,0 +1,16 @@
+<resources>
+    <string name="privacy_title">Datenschutz (Spanisch)</string>
+    <string name="place_title">Ort und Land</string>
+    <string name="place_help">Sendet Koordinaten mit zwei Nachkommastellen an den Android-Dienst, der das Internet nutzen kann.</string>
+    <string name="eclipse_title">Finsternisse ab dem gewählten Datum</string>
+    <string name="eclipse_hint">Weltweite Maxima in deiner Zeitzone, gerundet. Sichtbarkeit je nach Ort. NASA/GSFC</string>
+    <string-array name="eclipse_names">
+        <item>Totale Sonnenfinsternis</item>
+        <item>Ringförmige Sonnenfinsternis</item>
+        <item>Partielle Sonnenfinsternis</item>
+        <item>Hybride Sonnenfinsternis</item>
+        <item>Totale Mondfinsternis</item>
+        <item>Partielle Mondfinsternis</item>
+        <item>Halbschattenfinsternis</item>
+    </string-array>
+</resources>

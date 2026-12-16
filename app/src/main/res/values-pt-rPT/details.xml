@@ -1,0 +1,7 @@
+<resources>
+    <string name="alert_delete">Eliminar alerta?</string>
+    <string name="alarm_warning">O Android pode atrasar os alertas. Pode permitir alarmes exatos nas definições.</string>
+    <string name="usno_pending">A verificar junto do Observatório Naval dos Estados Unidos. São apresentados os cálculos locais.</string>
+    <string name="usno_limit">Cálculo local · Astronomy Engine. O USNO requer um dia sem mudança de hora até ao fim de 2100.</string>
+    <string name="interface_language">Idioma da aplicação</string>
+</resources>

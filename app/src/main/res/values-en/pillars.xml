@@ -1,0 +1,5 @@
+<resources>
+    <string name="pillar_title">Four Pillars</string>
+    <string name="pillar_stem">Heavenly stem</string>
+    <string name="pillar_branch">Earthly branch</string>
+</resources>

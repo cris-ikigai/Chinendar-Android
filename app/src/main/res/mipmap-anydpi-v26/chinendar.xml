@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The launcher masks the center of the 108 dp adaptive layer. -->
+    <background>
+        <inset android:inset="9%">
+            <bitmap android:src="@drawable/chinendar_original"
+                android:gravity="fill" android:filter="true" />
+        </inset>
+    </background>
+    <foreground android:drawable="@android:color/transparent" />
+</adaptive-icon>

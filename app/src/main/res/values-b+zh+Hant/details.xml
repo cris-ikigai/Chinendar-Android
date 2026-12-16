@@ -1,0 +1,106 @@
+<resources>
+    <string name="alert_delete">刪除提醒？</string>
+    <string name="notify_off">通知已關閉。保存的提醒將暫停。</string>
+    <string name="notify_on">啓用通知</string>
+    <string name="alarm_warning">Android 可能延遲提醒。你可以在設定中允許精確鬧鐘。</string>
+    <string name="alarm_setup">設定精度</string>
+    <string name="alert_hint">在錶盤上選擇日期，創建每年重複的農曆提醒，或在添加時選擇節氣。</string>
+    <string name="alert_none">暫無下次日期</string>
+    <string name="paused">已暫停</string>
+    <string name="edit_alert_short">編輯</string>
+    <string name="alert_add">添加</string>
+    <string name="alert_new">新建提醒</string>
+    <string name="alert_edit">編輯提醒</string>
+    <string name="alert_name">名稱</string>
+    <string name="annual">每年重複</string>
+    <string name="short_month">小月只有29天，將使用最後一天。</string>
+    <string name="leap_only">僅在有此閏月的年份提醒。</string>
+    <string name="at_term">節氣交接時刻</string>
+    <string name="same_day">當天</string>
+    <string name="day_before">提前1天</string>
+    <string name="usno_ok">來源 USNO · 升起、過中天和落下的時刻。太陽下中天由本地計算。</string>
+    <string name="usno_pending">正在查詢美國海軍天文台，當前顯示本地計算結果。</string>
+    <string name="usno_failed">未能通過 USNO 覈實，當前顯示 Astronomy Engine 本地計算結果。</string>
+    <string name="usno_limit">本地計算 · Astronomy Engine。USNO 僅支持截至2100年且當天無時鐘調整的日期。</string>
+    <string name="usno_notice">本地計算 · Astronomy Engine。查詢時會將日期、時區偏移量和保留四位小數的經緯度發送給美國海軍天文台。</string>
+    <string name="usno_query">查詢 USNO</string>
+    <string name="alerts">提醒</string>
+    <string name="civil_time">民用時間 · %1$s</string>
+    <string name="next_alert">下次提醒 · %1$s</string>
+    <string name="days_before">提前%1$d天</string>
+    <string name="alert_time">時間 · %1$02d:%2$02d</string>
+    <string name="alert_lunar">農曆</string>
+    <string name="alert_date">%2$s%1$d月%3$d日</string>
+    <string name="alert_channel">Chinendar 提醒</string>
+    <string name="interface_language">界面語言</string>
+    <string name="language_system">裝置語言</string>
+    <string-array name="animals">
+        <item>鼠</item>
+        <item>牛</item>
+        <item>虎</item>
+        <item>兔</item>
+        <item>龍</item>
+        <item>蛇</item>
+        <item>馬</item>
+        <item>羊</item>
+        <item>猴</item>
+        <item>雞</item>
+        <item>狗</item>
+        <item>豬</item>
+    </string-array>
+    <string-array name="solar_names">
+        <item>冬至</item>
+        <item>小寒</item>
+        <item>大寒</item>
+        <item>立春</item>
+        <item>雨水</item>
+        <item>驚蟄</item>
+        <item>春分</item>
+        <item>清明</item>
+        <item>穀雨</item>
+        <item>立夏</item>
+        <item>小滿</item>
+        <item>芒種</item>
+        <item>夏至</item>
+        <item>小暑</item>
+        <item>大暑</item>
+        <item>立秋</item>
+        <item>處暑</item>
+        <item>白露</item>
+        <item>秋分</item>
+        <item>寒露</item>
+        <item>霜降</item>
+        <item>立冬</item>
+        <item>小雪</item>
+        <item>大雪</item>
+    </string-array>
+    <string-array name="movements">
+        <item>水</item>
+        <item>土</item>
+        <item>木</item>
+        <item>火</item>
+        <item>金</item>
+    </string-array>
+    <string name="detail_branch">第%1$d個地支</string>
+    <string name="detail_traditional">傳統時辰</string>
+    <string name="detail_satellite">地球的衛星</string>
+    <string-array name="planet_literals">
+        <item>水之星</item>
+        <item>金之星</item>
+        <item>火之星</item>
+        <item>木之星</item>
+        <item>土之星</item>
+    </string-array>
+    <string name="detail_longitude_solar">太陽黃經 · %1$d°</string>
+    <string name="detail_winter_month">冬月</string>
+    <string name="detail_twelfth_month">臘月</string>
+    <string name="detail_first_month">正月</string>
+    <string name="detail_lunar_month">農曆%1$d月</string>
+    <string name="detail_leap_month">閏月</string>
+    <string name="detail_days">%1$d天</string>
+    <string name="detail_lunar_day">農曆第%1$d日</string>
+    <string name="detail_next_full">下次滿月</string>
+    <string name="detail_fraction">第%1$d刻</string>
+    <string name="detail_yang">陽</string>
+    <string name="detail_yin">陰</string>
+</resources>

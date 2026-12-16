@@ -1,0 +1,24 @@
+<resources>
+    <string name="widget_name">下一事件</string>
+    <string name="widget_description">點擊類別可切換節氣、月相、節日、太陽和月球。</string>
+    <string name="widget_terms">節氣  ›</string>
+    <string name="widget_preview">冬至</string>
+    <string name="widget_pin">添加小工具</string>
+    <string name="widget_help">長按桌面，選擇小工具 → Chinendar。</string>
+    <string name="widget_switch">%1$s。切換類別</string>
+    <string name="widget_location">設定位置</string>
+    <string name="widget_open">打開 Chinendar 以更新</string>
+    <string name="widget_none">暫無即將發生的事件</string>
+    <string name="widget_new">朔 · 新月</string>
+    <string name="widget_full">望 · 滿月</string>
+    <string-array name="widget_categories">
+        <item>節氣</item>
+        <item>月相</item>
+        <item>節日</item>
+        <item>太陽</item>
+        <item>月球</item>
+    </string-array>
+    <string name="widget_today">今天</string>
+    <string name="widget_tomorrow">明天</string>
+    <string name="widget_days">%1$d天後</string>
+</resources>

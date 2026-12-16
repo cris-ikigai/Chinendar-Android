@@ -50,7 +50,8 @@ data class Appearance(
     val autoHour: Boolean = true,
     val shade: Int = 37,
     val shadow: Int = 0,
-    val geometry: Geometry = Geometry()
+    val geometry: Geometry = Geometry(),
+    val iconTint: Int? = null
 ) {
     init {
         require(gradients.size==5 && colors.size==Pigment.entries.size)
@@ -60,7 +61,9 @@ data class Appearance(
     fun encode() = listOf("2",autoHour,shade,shadow,colors.joinToString(","),
         gradients.joinToString(";") { g ->
             g.loop.toString()+","+g.stops.joinToString(",") { "${it.position}:${it.rgb}" }
-        },geometry.encode()).joinToString("|")
+        },geometry.encode()).let { fields ->
+            if (iconTint == null) fields else listOf("3") + fields.drop(1) + iconTint
+        }.joinToString("|")
 
     companion object {
         fun decode(raw: String?): Appearance {
@@ -69,7 +72,7 @@ data class Appearance(
                 val parts = raw.split('|')
                 val geometry = when {
                     parts.size==6 && parts[0]=="1" -> Geometry()
-                    parts.size==7 && parts[0]=="2" -> Geometry.decode(parts[6])
+                    (parts.size==7 && parts[0]=="2") || (parts.size==8 && parts[0]=="3") -> Geometry.decode(parts[6])
                     else -> return Appearance()
                 }
                 val gradients = parts[5].split(';').map { record ->
@@ -81,23 +84,14 @@ data class Appearance(
                 val saved = parts[4].split(',').map(String::toInt)
                 // Themes saved before the sky markers had fourteen colors.
                 val palette = if (saved.size==14) saved + Appearance().colors.drop(14) else saved
+                // Earlier previews stored animal, planet and rim separately.
+                val iconTint = parts.getOrNull(7)?.split(',')?.let { values ->
+                    require(values.size == 1 || values.size == 3)
+                    values.firstOrNull { it != "auto" }?.toInt()
+                }
                 Appearance(gradients,palette,
-                    parts[1].toBooleanStrict(),parts[2].toInt(),parts[3].toInt(),geometry)
+                    parts[1].toBooleanStrict(),parts[2].toInt(),parts[3].toInt(),geometry,iconTint)
             } catch (_: IllegalArgumentException) { Appearance() }
         }
     }
-}
-
-// Default light presentation adapted from iOS/layout.json, 2026-12-15.
-internal fun Appearance.daylight():Appearance {
-    val palette=colors.toMutableList()
-    fun set(key:Pigment,color:Int) { palette[key.ordinal]=color or 0xff000000.toInt() }
-    set(Pigment.BACK,0xffffff)
-    set(Pigment.CENTER,0xffffff)
-    set(Pigment.EVEN,0x231e29)
-    set(Pigment.ODD,0x665d6e)
-    set(Pigment.INACTIVE,0x2d2336)
-    set(Pigment.MOON,0xf5c672)
-    set(Pigment.DARK,0x635687)
-    return copy(colors=palette,shade=25,gradients=gradients.dropLast(1)+gradient(0x9764a3,0x8a8fc2).copy(loop=false))
 }

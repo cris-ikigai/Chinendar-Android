@@ -1,0 +1,34 @@
+<resources>
+    <string name="gallery">Galeria</string>
+    <string name="base_theme">Tema base</string>
+    <string name="present_style">Atual</string>
+    <string name="solar_theme">Mudar ao anoitecer</string>
+    <string name="solar_info">Escolha um tema noturno. O tema base volta ao nascer do Sol.</string>
+    <string name="needs_sun">Ative a localização nas configurações. Caso contrário, o tema base permanece ativo.</string>
+    <string name="show_day">Prévia do tema base</string>
+    <string name="show_night">Prévia do tema noturno</string>
+    <string name="dial_font">Caracteres do mostrador</string>
+    <string name="glyph_size">Tamanho · %1$d %%</string>
+    <string name="simplified">Chinês simplificado</string>
+    <string name="motion">Animar mudanças de data e hora</string>
+    <string name="full_face">Ampliar</string>
+    <string name="exit_full">Voltar ao calendário</string>
+    <string name="desktop">Tela inicial</string>
+    <string name="face_widget">Widget do mostrador</string>
+    <string name="face_help">Mostrador do Chinendar com a hora atual e o tema escolhido. Toque para abrir o calendário.</string>
+    <string name="live_dial">Papel de parede animado</string>
+    <string name="no_wallpaper">Procure Chinendar 2.0 nos papéis de parede animados do dispositivo.</string>
+    <string-array name="palettes">
+        <item>Clássico</item>
+        <item>Jade</item>
+        <item>Índigo</item>
+        <item>Peônia</item>
+        <item>Âmbar</item>
+        <item>Névoa</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>Original</item>
+        <item>Com serifa</item>
+        <item>Negrito</item>
+    </string-array>
+</resources>

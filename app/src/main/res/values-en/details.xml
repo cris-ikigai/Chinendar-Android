@@ -1,0 +1,106 @@
+<resources>
+    <string name="alert_delete">Delete alert?</string>
+    <string name="notify_off">Notifications are off. Alerts will be saved as paused.</string>
+    <string name="notify_on">Enable notifications</string>
+    <string name="alarm_warning">Android may delay alerts. You can allow exact alarms in Settings.</string>
+    <string name="alarm_setup">Set alarm precision</string>
+    <string name="alert_hint">Choose a date on the dial for an annual lunar alert or select a solar term when adding an alert.</string>
+    <string name="alert_none">No upcoming date</string>
+    <string name="paused">Paused</string>
+    <string name="edit_alert_short">Edit</string>
+    <string name="alert_add">Add</string>
+    <string name="alert_new">New alert</string>
+    <string name="alert_edit">Edit alert</string>
+    <string name="alert_name">Name</string>
+    <string name="annual">Repeat annually</string>
+    <string name="short_month">In 29-day months, the last day will be used.</string>
+    <string name="leap_only">Only in years with this leap month.</string>
+    <string name="at_term">At the time of the solar term</string>
+    <string name="same_day">Same day</string>
+    <string name="day_before">1 day before</string>
+    <string name="usno_ok">USNO · Rise, transit and set. Solar midnight calculated on device.</string>
+    <string name="usno_pending">Checking with the US Naval Observatory. Showing local calculations.</string>
+    <string name="usno_failed">USNO verification unavailable. Showing local Astronomy Engine calculations.</string>
+    <string name="usno_limit">Local calculation · Astronomy Engine. USNO needs a day with no clock change through 2100.</string>
+    <string name="usno_notice">Local calculation · Astronomy Engine. Checking will send the date, UTC offset and coordinates to four decimal places to the US Naval Observatory.</string>
+    <string name="usno_query">Check with USNO</string>
+    <string name="alerts">Alerts</string>
+    <string name="civil_time">Civil time · %1$s</string>
+    <string name="next_alert">Next alert · %1$s</string>
+    <string name="days_before">%1$d days before</string>
+    <string name="alert_time">Time · %1$02d:%2$02d</string>
+    <string name="alert_lunar">Lunar</string>
+    <string name="alert_date">Month %1$d%2$s · day %3$d</string>
+    <string name="alert_channel">Chinendar alerts</string>
+    <string name="interface_language">Interface language</string>
+    <string name="language_system">Device language</string>
+    <string-array name="animals">
+        <item>Rat</item>
+        <item>Ox</item>
+        <item>Tiger</item>
+        <item>Rabbit</item>
+        <item>Dragon</item>
+        <item>Snake</item>
+        <item>Horse</item>
+        <item>Goat</item>
+        <item>Monkey</item>
+        <item>Rooster</item>
+        <item>Dog</item>
+        <item>Pig</item>
+    </string-array>
+    <string-array name="solar_names">
+        <item>Winter solstice</item>
+        <item>Minor cold</item>
+        <item>Major cold</item>
+        <item>Start of spring</item>
+        <item>Rain water</item>
+        <item>Awakening of insects</item>
+        <item>Spring equinox</item>
+        <item>Pure brightness</item>
+        <item>Grain rain</item>
+        <item>Start of summer</item>
+        <item>Grain buds</item>
+        <item>Grain in ear</item>
+        <item>Summer solstice</item>
+        <item>Minor heat</item>
+        <item>Major heat</item>
+        <item>Start of autumn</item>
+        <item>End of heat</item>
+        <item>White dew</item>
+        <item>Autumn equinox</item>
+        <item>Cold dew</item>
+        <item>Frost descent</item>
+        <item>Start of winter</item>
+        <item>Minor snow</item>
+        <item>Major snow</item>
+    </string-array>
+    <string-array name="movements">
+        <item>Water</item>
+        <item>Earth</item>
+        <item>Wood</item>
+        <item>Fire</item>
+        <item>Metal</item>
+    </string-array>
+    <string name="detail_branch">Earthly branch %1$d</string>
+    <string name="detail_traditional">traditional</string>
+    <string name="detail_satellite">Earth’s satellite</string>
+    <string-array name="planet_literals">
+        <item>Water star</item>
+        <item>Metal star</item>
+        <item>Fire star</item>
+        <item>Wood star</item>
+        <item>Earth star</item>
+    </string-array>
+    <string name="detail_longitude_solar">Solar longitude · %1$d°</string>
+    <string name="detail_winter_month">Winter month</string>
+    <string name="detail_twelfth_month">Twelfth month</string>
+    <string name="detail_first_month">First month</string>
+    <string name="detail_lunar_month">Lunar month %1$d</string>
+    <string name="detail_leap_month">Leap</string>
+    <string name="detail_days">%1$d days</string>
+    <string name="detail_lunar_day">Lunar day %1$d</string>
+    <string name="detail_next_full">Next full moon</string>
+    <string name="detail_fraction">Fraction %1$d</string>
+    <string name="detail_yang">Yang</string>
+    <string name="detail_yin">Yin</string>
+</resources>

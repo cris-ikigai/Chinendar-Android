@@ -1,0 +1,106 @@
+<resources>
+    <string name="alert_delete">Erinnerung löschen?</string>
+    <string name="notify_off">Benachrichtigungen sind deaktiviert. Erinnerungen werden pausiert gespeichert.</string>
+    <string name="notify_on">Benachrichtigungen aktivieren</string>
+    <string name="alarm_warning">Android kann Erinnerungen verzögern. In den Einstellungen kannst du exakte Alarme zulassen.</string>
+    <string name="alarm_setup">Alarmgenauigkeit einstellen</string>
+    <string name="alert_hint">Wähle für eine jährliche Erinnerung nach dem Mondkalender ein Datum auf dem Zifferblatt oder beim Hinzufügen einen Sonnenabschnitt.</string>
+    <string name="alert_none">Kein kommender Termin</string>
+    <string name="paused">Pausiert</string>
+    <string name="edit_alert_short">Bearbeiten</string>
+    <string name="alert_add">Hinzufügen</string>
+    <string name="alert_new">Neue Erinnerung</string>
+    <string name="alert_edit">Erinnerung bearbeiten</string>
+    <string name="alert_name">Name</string>
+    <string name="annual">Jährlich wiederholen</string>
+    <string name="short_month">Bei Monaten mit 29 Tagen wird der letzte Tag verwendet.</string>
+    <string name="leap_only">Nur in Jahren mit diesem Schaltmonat.</string>
+    <string name="at_term">Zu Beginn des Sonnenabschnitts</string>
+    <string name="same_day">Am selben Tag</string>
+    <string name="day_before">1 Tag vorher</string>
+    <string name="usno_ok">USNO · Aufgang, Meridiandurchgang und Untergang. Sonnenmitternacht lokal berechnet.</string>
+    <string name="usno_pending">Abgleich mit dem US Naval Observatory läuft. Lokale Berechnungen werden angezeigt.</string>
+    <string name="usno_failed">USNO-Abgleich nicht verfügbar. Lokale Berechnungen mit Astronomy Engine werden angezeigt.</string>
+    <string name="usno_limit">Lokale Berechnung · Astronomy Engine. Für den USNO-Abgleich ist ein Tag ohne Zeitumstellung bis einschließlich 2100 erforderlich.</string>
+    <string name="usno_notice">Lokale Berechnung · Astronomy Engine. Beim Abgleich werden Datum, UTC-Zeitverschiebung und Koordinaten mit vier Nachkommastellen an das US Naval Observatory gesendet.</string>
+    <string name="usno_query">Mit USNO abgleichen</string>
+    <string name="alerts">Erinnerungen</string>
+    <string name="civil_time">Ortszeit · %1$s</string>
+    <string name="next_alert">Nächste Erinnerung · %1$s</string>
+    <string name="days_before">%1$d Tage vorher</string>
+    <string name="alert_time">Uhrzeit · %1$02d:%2$02d</string>
+    <string name="alert_lunar">Mondkalender</string>
+    <string name="alert_date">Monat %1$d%2$s · Tag %3$d</string>
+    <string name="alert_channel">Chinendar-Erinnerungen</string>
+    <string name="interface_language">Sprache der App</string>
+    <string name="language_system">Gerätesprache</string>
+    <string-array name="animals">
+        <item>Ratte</item>
+        <item>Büffel</item>
+        <item>Tiger</item>
+        <item>Hase</item>
+        <item>Drache</item>
+        <item>Schlange</item>
+        <item>Pferd</item>
+        <item>Ziege</item>
+        <item>Affe</item>
+        <item>Hahn</item>
+        <item>Hund</item>
+        <item>Schwein</item>
+    </string-array>
+    <string-array name="solar_names">
+        <item>Wintersonnenwende</item>
+        <item>Kleine Kälte</item>
+        <item>Große Kälte</item>
+        <item>Frühlingsbeginn</item>
+        <item>Regenwasser</item>
+        <item>Erwachen der Insekten</item>
+        <item>Frühlings-Tagundnachtgleiche</item>
+        <item>Helle Klarheit</item>
+        <item>Getreideregen</item>
+        <item>Sommerbeginn</item>
+        <item>Kleine Fülle</item>
+        <item>Ährenbildung</item>
+        <item>Sommersonnenwende</item>
+        <item>Kleine Hitze</item>
+        <item>Große Hitze</item>
+        <item>Herbstbeginn</item>
+        <item>Ende der Hitze</item>
+        <item>Weißer Tau</item>
+        <item>Herbst-Tagundnachtgleiche</item>
+        <item>Kalter Tau</item>
+        <item>Erster Frost</item>
+        <item>Winterbeginn</item>
+        <item>Kleiner Schnee</item>
+        <item>Großer Schnee</item>
+    </string-array>
+    <string-array name="movements">
+        <item>Wasser</item>
+        <item>Erde</item>
+        <item>Holz</item>
+        <item>Feuer</item>
+        <item>Metall</item>
+    </string-array>
+    <string name="detail_branch">Erdzweig %1$d</string>
+    <string name="detail_traditional">traditionell</string>
+    <string name="detail_satellite">Erdtrabant</string>
+    <string-array name="planet_literals">
+        <item>Wasserstern</item>
+        <item>Metallstern</item>
+        <item>Feuerstern</item>
+        <item>Holzstern</item>
+        <item>Erdstern</item>
+    </string-array>
+    <string name="detail_longitude_solar">Sonnenlänge · %1$d°</string>
+    <string name="detail_winter_month">Wintermonat</string>
+    <string name="detail_twelfth_month">Zwölfter Monat</string>
+    <string name="detail_first_month">Erster Monat</string>
+    <string name="detail_lunar_month">Mondmonat %1$d</string>
+    <string name="detail_leap_month">Schaltmonat</string>
+    <string name="detail_days">%1$d Tage</string>
+    <string name="detail_lunar_day">Mondtag %1$d</string>
+    <string name="detail_next_full">Nächster Vollmond</string>
+    <string name="detail_fraction">Abschnitt %1$d</string>
+    <string name="detail_yang">Yang</string>
+    <string name="detail_yin">Yin</string>
+</resources>

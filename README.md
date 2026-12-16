@@ -1,18 +1,33 @@
-# Chinendar para Android
+# Chinendar para Android · 2.0
 
-Adaptación independiente de [Chinendar de Leo Liu](https://github.com/LEOYoon-Tsaw/Chinendar) por Los Nueve Cielos. Calendario lunisolar chino en español para móviles Android 8 o posterior. Incluye una esfera configurable, horarios solares y lunares, avisos y widgets. Funciona sin conexión. La ubicación es opcional.
+Adaptación independiente de [Chinendar de Leo Liu](https://github.com/LEOYoon-Tsaw/Chinendar) por Los Nueve Cielos.
 
-[Privacidad](PRIVACIDAD.md) · [Licencia GPLv3](LICENSE.txt) · [Capturas](store/phone)
+**[Versión clásica 1.0](https://github.com/cris-ikigai/Chinendar-Android/tree/main)** · [Guía de la 2.0](docs/V2/GUIA.md) · [Notas para la revisión](docs/V2/README.md) · [Privacidad](PRIVACIDAD.md) · [GPLv3](LICENSE.txt)
 
-## Compilar
+Esta rama contiene el desarrollo de la serie 2.0. La prueba cerrada de Google Play utiliza la 2.0. El código de esta rama incluye también las mejoras de la **2.0.1 en preparación**.
 
-Con JDK 17 o el JBR de Android Studio, Android SDK 36 y ANDROID_HOME configurado, ejecutar desde la raíz del proyecto
+## Qué cambia respecto a la versión clásica
+
+- [Esfera interactiva](docs/V2/interaccion/README.md). Toca una marca para consultarla o arrastra un anillo para explorar otro momento.
+- [Luna ampliada](docs/V2/luna/README.md), horarios del cielo y próximos eclipses solares y lunares. El máximo mundial de un eclipse no implica que sea visible desde tu ubicación.
+- Cuatro Pilares con los troncos, las ramas, el pinyin y los animales de año, mes, día y hora. En tabletas horizontales se pueden consultar junto a la esfera.
+- [Temas y colores](docs/V2/VISUAL.md) e interfaz en español, inglés, chino, francés, alemán, portugués e italiano.
+
+![Vista horizontal de la esfera y los Cuatro Pilares](docs/V2/pruebas/tabletfinal-small.png)
+
+La 2.0.1 ajusta el icono de inicio y los controles en móviles pequeños e incorpora la optimización con R8.
+
+## Compilar y revisar
+
+Usa JDK 17 o el JBR de Android Studio, Android SDK 36 y ANDROID_HOME configurado.
 
 ```sh
-./gradlew :core:test :app:testDebugUnitTest :app:lintRelease :app:assembleDebug :app:bundleRelease
+./gradlew :core:test :app:testDebugUnitTest :app:lintRelease :app:assemblePreview
 ```
 
-El paquete de publicación se genera sin firmar. Las claves de subida son privadas y se mantienen fuera del repositorio.
+La vista previa se instala como `org.chinendar.android.v2` y permite probar los cambios junto a la aplicación de Google Play. La prueba cerrada se actualiza desde Google Play con la misma cuenta que aceptó participar.
+
+Las capturas muestran la aplicación con ilustraciones de animales adquiridas por separado. Sus vectores quedan fuera del repositorio y de la licencia del código. La compilación pública funciona sin ellos y utiliza caracteres chinos como alternativa. Las claves de firma también son privadas.
 
 ## Procedencia y modificaciones
 
@@ -20,6 +35,6 @@ Los Nueve Cielos, 15 de diciembre de 2026. La versión 1.0 adapta a Kotlin y Jet
 
 Los cálculos y tablas derivan también de [CelestialSystem de Leo Liu](https://github.com/LEOYoon-Tsaw/CelestialSystem/tree/68b97bfca31a2fc0ba963a66f831afa5b23658f8), bajo [GPLv3](docs/CelestialSystem-LICENSE). Ver [generación de tablas](docs/FASE_0.md). Para reconstruir ephemeris.bin desde los CSV incluidos, ejecutar `bash tools/phase0/check.sh --generate` con Kotlin disponible.
 
-El cálculo local de salidas, puestas y tránsitos emplea [Astronomy Engine 2.1.19 de Don Cross](https://github.com/cosinekitty/astronomy/tree/v2.1.19/source/kotlin), incluido con su [licencia MIT](app/src/main/assets/AstronomyEngine.txt). Los horarios son estimaciones para un horizonte despejado. Las pruebas comparan fechas seleccionadas con el USNO. La app no transmite coordenadas al observatorio.
+El cálculo local de salidas, puestas y tránsitos emplea [Astronomy Engine 2.1.19 de Don Cross](https://github.com/cosinekitty/astronomy/tree/v2.1.19/source/kotlin), incluido con su [licencia MIT](app/src/main/assets/AstronomyEngine-LICENSE.txt). Los horarios son estimaciones para un horizonte despejado. Las pruebas comparan fechas seleccionadas con el USNO. La consulta opcional al USNO transmite coordenadas únicamente al solicitarla. Consulta la [política de privacidad](PRIVACIDAD.md).
 
 Se permite modificar y redistribuir esta adaptación conforme a la GPL versión 3. Se ofrece sin garantía. Los documentos de fases anteriores describen prototipos de desarrollo.

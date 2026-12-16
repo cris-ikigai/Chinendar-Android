@@ -1,0 +1,30 @@
+<resources>
+    <string name="lunar_open">Agrandir la Lune</string>
+    <string name="lunar_close">Retour à l’horloge</string>
+    <string name="lunar_light">%1$d %%</string>
+    <string name="lunar_remaining">Pleine lune dans %1$s</string>
+    <plurals name="moon_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <plurals name="moon_hours">
+        <item quantity="one">%d heure</item>
+        <item quantity="many">%d heures</item>
+        <item quantity="other">%d heures</item>
+    </plurals>
+    <string name="lunar_minutes">%1$d min</string>
+    <string name="moon_location">Localisation requise</string>
+    <string name="moon_times">Lever à %1$s. Coucher à %2$s</string>
+    <string name="lunar_details">%1$s. Illumination de %2$d pour cent. %3$s. Prochaine pleine lune le %4$s.</string>
+    <string-array name="moon_phases">
+        <item>Nouvelle lune</item>
+        <item>Premier croissant</item>
+        <item>Premier quartier</item>
+        <item>Lune gibbeuse croissante</item>
+        <item>Pleine lune</item>
+        <item>Lune gibbeuse décroissante</item>
+        <item>Dernier quartier</item>
+        <item>Dernier croissant</item>
+    </string-array>
+</resources>

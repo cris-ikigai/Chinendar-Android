@@ -9,7 +9,7 @@ import android.widget.RemoteViews
 import android.widget.Toast
 import chinendar.*
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.*
 import java.time.*
 import java.time.format.DateTimeFormatter
@@ -28,8 +28,9 @@ class EventWidget : AppWidgetProvider() {
         private const val SWITCH="org.chinendar.android.SWITCH_EVENT"
         private val scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
         private val lock=Mutex()
-        private val formatter=DateTimeFormatter.ofPattern("d MMM · HH:mm · VV",Locale.forLanguageTag("es"))
-        @Volatile private var lastFix=DeviceFix(FixState.MANUAL)
+        private val formatter=DateTimeFormatter.ofPattern("d MMM · HH:mm · VV",Locale.ROOT)
+        private val fixes=MutableStateFlow(DeviceFix(FixState.MANUAL))
+        val currentFix:StateFlow<DeviceFix> = fixes.asStateFlow()
         private fun component(c:Context)=ComponentName(c,EventWidget::class.java)
 
         private fun dateText(c:Context,now:Instant,event:Instant,zone:ZoneId):String {
@@ -40,7 +41,7 @@ class EventWidget : AppWidgetProvider() {
                 1L -> c.getString(R.string.widget_tomorrow)
                 else -> c.getString(R.string.widget_days,days)
             }
-            return relative+" · "+target.format(formatter)
+            return relative+" · "+target.format(formatter.withLocale(c.resources.configuration.locales[0]))
         }
 
         fun pin(c:Context) {
@@ -50,16 +51,18 @@ class EventWidget : AppWidgetProvider() {
         }
 
         fun updateFix(c:Context,fix:DeviceFix) {
-            if (fix.state==FixState.SEARCHING || lastFix==fix) return
-            lastFix=fix
+            if (fix.state==FixState.SEARCHING || fixes.value==fix) return
+            fixes.value=fix
             refresh(c)
         }
 
         fun refresh(c:Context) {
+            FaceWidget.refresh(c)
             scope.launch { render(c.applicationContext,Intent()) }
         }
 
-        private suspend fun render(c:Context,intent:Intent) = lock.withLock {
+        private suspend fun render(context:Context,intent:Intent) = lock.withLock {
+            val c=context.inAppLanguage()
             val manager=AppWidgetManager.getInstance(c)
             val ids=manager.getAppWidgetIds(component(c))
             val prefs=c.getSharedPreferences("widget_groups",Context.MODE_PRIVATE)
@@ -75,11 +78,12 @@ class EventWidget : AppWidgetProvider() {
             }
             val p=c.settings.data.first()
             val options=p.calendarOptions()
-            val fix=if(c.hasLocationPermission()) lastFix else DeviceFix(FixState.PERMISSION)
+            val fix=if(c.hasLocationPermission()) fixes.value else DeviceFix(FixState.PERMISSION)
             val config=options.config(fix)
             val calendar=ChineseCalendar(config)
-            val colors=Appearance.decode(p[appearanceKey]).colors
+            val base=Appearance.decode(p[appearanceKey])
             val now=Instant.now()
+            val colors=if(p.visuals().night<0) base.colors else p.visuals().resolve(base,calendar.dial(now)).colors
             val open=PendingIntent.getActivity(c,0,Intent(c,MainActivity::class.java),PendingIntent.FLAG_IMMUTABLE)
             val categories=c.resources.getStringArray(R.array.widget_categories)
             val results=mutableMapOf<EventGroup,Upcoming?>()
@@ -98,7 +102,7 @@ class EventWidget : AppWidgetProvider() {
                     missing -> c.getString(R.string.widget_location)
                     event==null -> c.getString(R.string.widget_none)
                     sky -> c.resources.getStringArray(R.array.pigments)[Pigment.valueOf(event.name).ordinal]
-                    group==EventGroup.TERMS -> solarNames.first { it.startsWith(event.name) }
+                    group==EventGroup.TERMS -> c.solarName(chinendar.termNames.indexOf(event.name))
                     event.name=="朔" -> c.getString(R.string.widget_new)
                     event.name=="望" -> c.getString(R.string.widget_full)
                     else -> event.name

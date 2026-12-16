@@ -1,0 +1,34 @@
+<resources>
+    <string name="gallery">Galleria</string>
+    <string name="base_theme">Tema di base</string>
+    <string name="present_style">Attuale</string>
+    <string name="solar_theme">Cambia al crepuscolo</string>
+    <string name="solar_info">Scegli un tema notturno. All’alba tornerà il tema di base.</string>
+    <string name="needs_sun">Attiva la posizione nelle impostazioni. Altrimenti resterà attivo il tema di base.</string>
+    <string name="show_day">Anteprima del tema di base</string>
+    <string name="show_night">Anteprima del tema notturno</string>
+    <string name="dial_font">Caratteri del quadrante</string>
+    <string name="glyph_size">Dimensione · %1$d %%</string>
+    <string name="simplified">Cinese semplificato</string>
+    <string name="motion">Anima i cambi di data e ora</string>
+    <string name="full_face">Ingrandisci</string>
+    <string name="exit_full">Torna al calendario</string>
+    <string name="desktop">Schermata Home</string>
+    <string name="face_widget">Widget del quadrante</string>
+    <string name="face_help">Quadrante Chinendar con l’ora attuale e il tuo tema. Tocca per aprire il calendario.</string>
+    <string name="live_dial">Sfondo animato</string>
+    <string name="no_wallpaper">Cerca Chinendar 2.0 tra gli sfondi animati del dispositivo.</string>
+    <string-array name="palettes">
+        <item>Classico</item>
+        <item>Giada</item>
+        <item>Indaco</item>
+        <item>Peonia</item>
+        <item>Ambra</item>
+        <item>Nebbia</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>Originale</item>
+        <item>Con grazie</item>
+        <item>Grassetto</item>
+    </string-array>
+</resources>

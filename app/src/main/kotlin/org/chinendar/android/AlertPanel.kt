@@ -52,32 +52,32 @@ fun AlertPanel(s:Screen, close:()->Unit) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     if (deleting!=null) {
         val id=deleting
-        AlertDialog({ deleting=null },title={ Text("¿Eliminar el aviso?") },confirmButton={
+        AlertDialog({ deleting=null },title={ Text(c.getString(R.string.alert_delete)) },confirmButton={
             TextButton({
                 Alerts.refresh(c) { list -> list.filterNot { it.id==id } }
                 deleting=null
-            }) { Text("Eliminar") }
-        },dismissButton={ TextButton({ deleting=null }) { Text("Cancelar") } })
+            }) { Text(c.getString(R.string.theme_delete)) }
+        },dismissButton={ TextButton({ deleting=null }) { Text(c.getString(R.string.cancel)) } })
         return
     }
-    AlertDialog(close,title={ Text("Avisos") },text={
+    AlertDialog(close,title={ Text(c.getString(R.string.alerts)) },text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Text("Hora civil · ${s.zone.id}",color=MaterialTheme.colorScheme.primary)
+            Text(c.getString(R.string.civil_time,s.zone.id),color=MaterialTheme.colorScheme.primary)
             if (!allowed) {
-                Text("Las notificaciones están desactivadas. Los avisos se guardarán en pausa.")
+                Text(c.getString(R.string.notify_off))
                 TextButton({
                     if (Build.VERSION.SDK_INT>=33 && !asked) {
                         asked=true
                         request.launch(Manifest.permission.POST_NOTIFICATIONS)
                     } else c.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,c.packageName))
-                }) { Text("Activar notificaciones") }
+                }) { Text(c.getString(R.string.notify_on)) }
             } else if (!exact && Build.VERSION.SDK_INT>=31) {
-                Text("Android puede retrasar los avisos. Puedes permitir alarmas exactas en Ajustes.")
+                Text(c.getString(R.string.alarm_warning))
                 val intent=Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:${c.packageName}"))
                 if (intent.resolveActivity(c.packageManager)!=null)
-                    TextButton({ c.startActivity(intent) }) { Text("Configurar precisión") }
+                    TextButton({ c.startActivity(intent) }) { Text(c.getString(R.string.alarm_setup)) }
             }
-            if (entries.isEmpty()) Text("Elige una fecha en la esfera para crear un aviso lunar anual o selecciona un término solar al añadirlo.")
+            if (entries.isEmpty()) Text(c.getString(R.string.alert_hint))
             for (a in entries.sortedBy { it.due }) {
                 HorizontalDivider()
                 Row(verticalAlignment=Alignment.CenterVertically) {
@@ -86,17 +86,17 @@ fun AlertPanel(s:Screen, close:()->Unit) {
                         list.map { if(it.id==a.id) it.copy(enabled=on,due=0) else it }
                     } })
                 }
-                Text(a.label())
+                Text(a.label(c))
                 if (a.due>0) Text(alertFormat.format(Instant.ofEpochMilli(a.due).atZone(s.zone)),color=MaterialTheme.colorScheme.primary)
-                else Text(if(a.enabled) "Sin próxima fecha" else "En pausa")
+                else Text(if(a.enabled) c.getString(R.string.alert_none) else c.getString(R.string.paused))
                 Row {
-                    TextButton({ editing=a.id }) { Text("Editar") }
-                    TextButton({ deleting=a.id }) { Text("Eliminar") }
+                    TextButton({ editing=a.id }) { Text(c.getString(R.string.edit_alert_short)) }
+                    TextButton({ deleting=a.id }) { Text(c.getString(R.string.theme_delete)) }
                 }
             }
         }
-    },confirmButton={ Button({ editing="" }) { Text("Añadir") } },
-        dismissButton={ TextButton(close) { Text("Cerrar") } })
+    },confirmButton={ Button({ editing="" }) { Text(c.getString(R.string.alert_add)) } },
+        dismissButton={ TextButton(close) { Text(c.getString(R.string.sky_done)) } })
 }
 
 @Composable
@@ -117,34 +117,35 @@ private fun AlertEditor(s:Screen, old:Alert?, close:()->Unit, save:(Alert)->Unit
         ChineseCalendar(CalendarConfig(s.zone,globalMonth=s.options.global))
             .nextAlert(Instant.now(),date,term,minute,advance)?.atZone(s.zone)
     }
-    AlertDialog(close,title={ Text(if(old==null) "Nuevo aviso" else "Editar aviso") },text={
+    AlertDialog(close,title={ Text(if(old==null) c.getString(R.string.alert_new) else c.getString(R.string.alert_edit)) },text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(name,{ name=it.take(80) },label={ Text("Nombre") },singleLine=true)
-            Text("Repetición anual")
+            OutlinedTextField(name,{ name=it.take(80) },label={ Text(c.getString(R.string.alert_name)) },singleLine=true)
+            Text(c.getString(R.string.annual))
             Box {
-                OutlinedButton({ expanded=true },Modifier.fillMaxWidth()) { Text(draft.label()+" ▾") }
+                OutlinedButton({ expanded=true },Modifier.fillMaxWidth()) { Text(draft.label(c)+" ▾") }
                 DropdownMenu(expanded,{ expanded=false }) {
-                    DropdownMenuItem({ Text("Lunar · "+draft.copy(term=-1).label()) },{ term=-1; expanded=false })
-                    solarNames.forEachIndexed { i,label ->
+                    DropdownMenuItem({ Text(c.getString(R.string.alert_lunar)+" · "+draft.copy(term=-1).label(c)) },{ term=-1; expanded=false })
+                    chinendar.termNames.indices.forEach { i ->
+                        val label=c.solarName(i)
                         DropdownMenuItem({ Text(label) },{ term=i; expanded=false })
                     }
                 }
             }
             if (term<0) {
                 OutlinedButton({ TimePickerDialog(c,{ _,h,m -> minute=h*60+m },minute/60,minute%60,true).show() }) {
-                    Text("Hora · %02d:%02d".format(minute/60,minute%60))
+                    Text(c.getString(R.string.alert_time).format(minute/60,minute%60))
                 }
-                if (day==30) Text("En meses de 29 días se usará el último día.")
-                if (leap) Text("Solo en años con este mes intercalar.")
-            } else Text("A la hora del término solar")
+                if (day==30) Text(c.getString(R.string.short_month))
+                if (leap) Text(c.getString(R.string.leap_only))
+            } else Text(c.getString(R.string.at_term))
             Row(verticalAlignment=Alignment.CenterVertically) {
                 TextButton({ advance-- },enabled=advance>0) { Text("−") }
-                Text(when(advance) { 0 -> "Ese día"; 1 -> "1 día antes"; else -> "$advance días antes" },Modifier.weight(1f))
+                Text(when(advance) { 0 -> c.getString(R.string.same_day); 1 -> c.getString(R.string.day_before); else -> c.getString(R.string.days_before,advance) },Modifier.weight(1f))
                 TextButton({ advance++ },enabled=advance<30) { Text("+") }
             }
-            Text("Próximo aviso · ${s.zone.id}")
-            Text(next?.format(alertFormat) ?: "Sin próxima fecha",color=MaterialTheme.colorScheme.primary)
+            Text(c.getString(R.string.next_alert,s.zone.id))
+            Text(next?.format(alertFormat) ?: c.getString(R.string.alert_none),color=MaterialTheme.colorScheme.primary)
         }
-    },confirmButton={ Button({ save(draft) },enabled=next!=null && name.isNotBlank()) { Text("Guardar") } },
-        dismissButton={ TextButton(close) { Text("Cancelar") } })
+    },confirmButton={ Button({ save(draft) },enabled=next!=null && name.isNotBlank()) { Text(c.getString(R.string.save)) } },
+        dismissButton={ TextButton(close) { Text(c.getString(R.string.cancel)) } })
 }

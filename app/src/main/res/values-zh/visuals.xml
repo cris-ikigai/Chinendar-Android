@@ -1,0 +1,34 @@
+<resources>
+    <string name="gallery">外观图库</string>
+    <string name="base_theme">基础主题</string>
+    <string name="present_style">当前</string>
+    <string name="solar_theme">日落时切换</string>
+    <string name="solar_info">选择夜间主题。日出时恢复基础主题。</string>
+    <string name="needs_sun">请在设置中启用定位，否则将继续使用基础主题。</string>
+    <string name="show_day">预览基础主题</string>
+    <string name="show_night">预览夜间主题</string>
+    <string name="dial_font">表盘文字</string>
+    <string name="glyph_size">大小 · %1$d %%</string>
+    <string name="simplified">简体中文</string>
+    <string name="motion">日期和时间切换动画</string>
+    <string name="full_face">放大</string>
+    <string name="exit_full">返回日历</string>
+    <string name="desktop">桌面</string>
+    <string name="face_widget">表盘小部件</string>
+    <string name="face_help">以所选主题显示当前时间。点击打开日历。</string>
+    <string name="live_dial">动态壁纸</string>
+    <string name="no_wallpaper">请在设备的动态壁纸中查找 Chinendar 2.0。</string>
+    <string-array name="palettes">
+        <item>经典</item>
+        <item>翡翠</item>
+        <item>靛蓝</item>
+        <item>牡丹</item>
+        <item>琥珀</item>
+        <item>薄雾</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>原始</item>
+        <item>衬线</item>
+        <item>粗体</item>
+    </string-array>
+</resources>

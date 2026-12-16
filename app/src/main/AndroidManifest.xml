@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
@@ -6,7 +7,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <application android:allowBackup="false" android:icon="@mipmap/chinendar" android:label="@string/app_name" android:theme="@android:style/Theme.Material.NoActionBar">
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
+    <application android:localeConfig="@xml/locales_config" android:allowBackup="false" android:icon="@mipmap/chinendar" android:roundIcon="@mipmap/chinendar" android:label="@string/launcher_name" android:theme="@android:style/Theme.Material.NoActionBar">
         <receiver android:name=".AlertReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -25,6 +27,21 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/event_widget"/>
+        </receiver>
+        <service android:name=".DialWallpaper" android:label="@string/launcher_name"
+            android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/dial_wallpaper"/>
+        </service>
+        <receiver android:name=".FaceWidget" android:label="@string/face_widget" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/face_widget"/>
         </receiver>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

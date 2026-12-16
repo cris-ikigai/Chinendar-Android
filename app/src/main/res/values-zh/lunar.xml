@@ -1,0 +1,26 @@
+<resources>
+    <string name="lunar_open">放大月球</string>
+    <string name="lunar_close">返回时钟</string>
+    <string name="lunar_light">%1$d%%</string>
+    <string name="lunar_remaining">距满月还有%1$s</string>
+    <plurals name="moon_days">
+        <item quantity="other">%d天</item>
+    </plurals>
+    <plurals name="moon_hours">
+        <item quantity="other">%d小时</item>
+    </plurals>
+    <string name="lunar_minutes">%1$d分钟</string>
+    <string name="moon_location">需要位置信息</string>
+    <string name="moon_times">月出 %1$s，月落 %2$s</string>
+    <string name="lunar_details">%1$s。照明比例为百分之%2$d。%3$s。下次满月为%4$s。</string>
+    <string-array name="moon_phases">
+        <item>新月</item>
+        <item>蛾眉月</item>
+        <item>上弦月</item>
+        <item>盈凸月</item>
+        <item>满月</item>
+        <item>亏凸月</item>
+        <item>下弦月</item>
+        <item>残月</item>
+    </string-array>
+</resources>

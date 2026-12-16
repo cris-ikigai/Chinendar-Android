@@ -4,6 +4,16 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AppearanceTest {
+    @Test fun sharedIconColorSurvivesExport() {
+        val base = Appearance()
+        assertNull(Appearance.decode(base.encode()).iconTint)
+        val edited = base.copy(iconTint=-1234567)
+        assertEquals(edited,Appearance.decode(edited.encode()))
+        assertEquals(edited,ThemeJson.parse(ThemeJson.export(edited)))
+        assertEquals(edited,Appearance.decode(edited.encode().substringBeforeLast("|")+"|auto,-1234567,-1"))
+        assertEquals(base,edited.copy(iconTint=null))
+    }
+
     @Test fun saveAndRestore() {
         val style = Appearance()
         val (custom,i) = style.gradients.first().insert()

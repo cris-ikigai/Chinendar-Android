@@ -27,6 +27,17 @@ internal object SolarSystem {
     private val Mdot = doubleArrayOf(0.9856002585, 13.0649929509, 4.0923344368, 1.6021302244, 0.5240207766, 0.0830853001, 0.0334442282)
     private val d0 = doubleArrayOf(0.533128, 32.228, 0.00187, 0.0047, 0.00259, 0.05306, 0.0439)
 
+    // Geocentric phase angle. Recover distances from the angular diameters in frame().
+    fun illumination(time: Instant): Double {
+        val (sun,moon) = frame(time,null,2).bodies
+        val separationCos = sin(sun.declination)*sin(moon.declination) +
+            cos(sun.declination)*cos(moon.declination)*cos(sun.ra-moon.ra)
+        val c = separationCos.coerceIn(-1.0,1.0)
+        val ratio = (d0[1]/moon.diameter * 6378.137) / (d0[0]/sun.diameter * 149597870.7)
+        val phaseCos = (ratio-c) / sqrt(1+ratio*ratio-2*ratio*c)
+        return ((1+phaseCos)/2).coerceIn(0.0,1.0)
+    }
+
     fun frame(time: Instant, site: Location?, count: Int = 7): SkyFrame {
         val t = orbitalDays(time)
         val tilt = (23.4393-3.563e-7*t)*PI/180

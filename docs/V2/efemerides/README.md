@@ -1,0 +1,9 @@
+# Horarios del Sol y la Luna
+
+La versión 2.0 calcula salidas, puestas y pasos por el meridiano con [Astronomy Engine 2.1.19](https://github.com/cosinekitty/astronomy/tree/v2.1.19/source/kotlin). Se incluye el código Kotlin original con su licencia MIT. Los instantes se conservan con precisión de milisegundos y se redondean al minuto para su presentación. Los cálculos suponen un horizonte despejado a nivel del mar. La visibilidad real depende del relieve y de la atmósfera.
+
+En Cielo, Consultar USNO solicita los datos del día civil al [Observatorio Naval de Estados Unidos](https://aa.usno.navy.mil/data/api.html). Envía por HTTPS la fecha, la latitud y longitud redondeadas a cuatro decimales y el desfase UTC. El servidor recibe también la IP de la conexión. La consulta requiere una acción del usuario. La respuesta se conserva en memoria para esa consulta. Cambiar de fecha, de ubicación redondeada o de desfase invalida el resultado.
+
+Si el USNO responde, se usan sus horas de salida, tránsito superior y puesta en la pantalla principal, los anillos y las fichas de la app. La medianoche solar, los widgets y el fondo de pantalla siguen calculándose localmente. La iluminación instantánea conserva el cálculo de Chinendar. El porcentaje del USNO corresponde al mediodía. Los días de cambio horario, la hora solar aparente y las fechas posteriores a 2100 usan el cálculo local porque la consulta requiere un único desfase en un día civil admitido.
+
+Las pruebas usan una [respuesta de Madrid](https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-14&coords=40.4167,-3.7033&tz=1.0) guardada en app/src/test/resources/usno-madrid.json. Se contrastaron además el 15 de diciembre y el 21 de junio de 2026 en Madrid y el 14 de diciembre en Sídney. En este último caso la puesta lunar calculada localmente difiere en un minuto. La prueba de compatibilidad histórica con Swift activa explícitamente el motor anterior.

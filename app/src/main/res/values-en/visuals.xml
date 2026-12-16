@@ -1,0 +1,34 @@
+<resources>
+    <string name="gallery">Gallery</string>
+    <string name="base_theme">Base theme</string>
+    <string name="present_style">Current</string>
+    <string name="solar_theme">Switch at dusk</string>
+    <string name="solar_info">Choose a night theme. The base theme returns at sunrise.</string>
+    <string name="needs_sun">Enable location in Settings. Without it, the base theme stays active.</string>
+    <string name="show_day">Preview base theme</string>
+    <string name="show_night">Preview night theme</string>
+    <string name="dial_font">Dial characters</string>
+    <string name="glyph_size">Size · %1$d %%</string>
+    <string name="simplified">Simplified Chinese</string>
+    <string name="motion">Animate date and time changes</string>
+    <string name="full_face">Enlarge</string>
+    <string name="exit_full">Back to calendar</string>
+    <string name="desktop">Home screen</string>
+    <string name="face_widget">Dial widget</string>
+    <string name="face_help">Chinendar dial with the current time and your theme. Tap to open the calendar.</string>
+    <string name="live_dial">Live wallpaper</string>
+    <string name="no_wallpaper">Look for Chinendar 2.0 in the live wallpapers on your device.</string>
+    <string-array name="palettes">
+        <item>Classic</item>
+        <item>Jade</item>
+        <item>Indigo</item>
+        <item>Peony</item>
+        <item>Amber</item>
+        <item>Mist</item>
+    </string-array>
+    <string-array name="fonts">
+        <item>Original</item>
+        <item>Serif</item>
+        <item>Bold</item>
+    </string-array>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="needs_sun">Ative a localização nas definições. Caso contrário, o tema base permanece ativo.</string>
+    <string name="show_day">Pré-visualização do tema base</string>
+    <string name="show_night">Pré-visualização do tema noturno</string>
+    <string name="desktop">Ecrã principal</string>
+    <string name="live_dial">Fundo animado</string>
+    <string name="no_wallpaper">Procure Chinendar 2.0 nos fundos animados do dispositivo.</string>
+    <string-array name="palettes">
+        <item>Clássico</item>
+        <item>Jade</item>
+        <item>Índigo</item>
+        <item>Peónia</item>
+        <item>Âmbar</item>
+        <item>Névoa</item>
+    </string-array>
+</resources>

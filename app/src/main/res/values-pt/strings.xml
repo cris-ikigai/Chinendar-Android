@@ -1,0 +1,177 @@
+<resources>
+    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="app_name">Chinendar</string>
+    <string name="settings">Configurações</string>
+    <string name="now">Agora</string>
+    <string name="prev">Dia anterior</string>
+    <string name="next">Dia seguinte</string>
+    <string name="zone">Fuso horário</string>
+    <string name="system">Fuso horário do dispositivo</string>
+    <string name="search">Pesquisar cidade ou fuso horário</string>
+    <string name="location">Localização manual</string>
+    <string name="lat">Latitude</string>
+    <string name="lon">Longitude</string>
+    <string name="invalid">Informe as duas coordenadas. A latitude deve estar entre −90 e 90 e a longitude entre −180 e 180.</string>
+    <string name="apparent">Hora solar aparente</string>
+    <string name="location_hint">Insira as coordenadas para ativar a hora solar.</string>
+    <string name="solar_hint">O mostrador segue a posição local do Sol com base na longitude. A hora civil usa o fuso horário selecionado.</string>
+    <string name="global">Mês global</string>
+    <string name="global_hint">Atribuir os termos solares com base no instante exato da lua nova.</string>
+    <string name="large">Horas duplas</string>
+    <string name="large_hint">Dividir o dia em doze períodos de duas horas.</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="dial">Mês lunar %1$d%2$s, dia %3$d. Hora tradicional %4$s. %5$s</string>
+    <string name="leap">\u0020(intercalar)</string>
+    <string name="date">Escolher data</string>
+    <string name="time">Escolher hora</string>
+    <string name="appearance">Aparência</string>
+    <string name="restore">Restaurar cores originais</string>
+    <string name="cycle">Gradiente cíclico</string>
+    <string name="follow">Usar as cores do dia</string>
+    <string name="position">Posição</string>
+    <string name="insert">Adicionar cor</string>
+    <string name="remove">Remover cor</string>
+    <string name="shade">Opacidade do segmento restante</string>
+    <string name="shadow">Sombra</string>
+    <string name="hex">Cor hexadecimal</string>
+    <string name="apply_color">Aplicar</string>
+    <string name="failed">Não foi possível salvar as cores. Tente novamente.</string>
+    <string name="stop">Cor %1$d a %2$d por cento</string>
+    <string-array name="categories">
+        <item>Anéis</item>
+        <item>Cores</item>
+        <item>Efeitos</item>
+        <item>Forma</item>
+    </string-array>
+    <string-array name="rings">
+        <item>Ano</item>
+        <item>Mês</item>
+        <item>Dia</item>
+        <item>Hora</item>
+        <item>Texto central</item>
+    </string-array>
+    <string-array name="channels">
+        <item>Vermelho</item>
+        <item>Verde</item>
+        <item>Azul</item>
+    </string-array>
+    <string-array name="pigments">
+        <item>Fundo do mostrador</item>
+        <item>Fundo do centro</item>
+        <item>Texto do tempo decorrido</item>
+        <item>Texto do tempo restante</item>
+        <item>Marcas principais</item>
+        <item>Marcas secundárias</item>
+        <item>Termos solares pares</item>
+        <item>Termos solares ímpares</item>
+        <item>Indicadores de progresso</item>
+        <item>Parte iluminada da Lua</item>
+        <item>Sombra da Lua</item>
+        <item>Lua nova</item>
+        <item>Lua cheia</item>
+        <item>Indicadores solares</item>
+        <item>Lua · Ano</item>
+        <item>Mercúrio</item>
+        <item>Vênus</item>
+        <item>Marte</item>
+        <item>Júpiter</item>
+        <item>Saturno</item>
+        <item>Meia-noite solar</item>
+        <item>Nascer do Sol</item>
+        <item>Meio-dia solar</item>
+        <item>Pôr do Sol</item>
+        <item>Nascer da Lua</item>
+        <item>Trânsito lunar</item>
+        <item>Ocaso da Lua</item>
+    </string-array>
+    <string-array name="geometry_sections">
+        <item>Forma e tamanho</item>
+        <item>Disposição dos anéis</item>
+        <item>Início e direção</item>
+        <item>Posição do texto</item>
+    </string-array>
+    <string-array name="tracks">
+        <item>Termos solares</item>
+        <item>Ano</item>
+        <item>Mês</item>
+        <item>Dia</item>
+        <item>Hora</item>
+    </string-array>
+    <string name="width">Largura</string>
+    <string name="height">Altura</string>
+    <string name="curvature">Curvatura</string>
+    <string name="thickness">Espessura</string>
+    <string name="spacing">Espaçamento</string>
+    <string name="start_at">Ponto de partida</string>
+    <string name="reversed">Inverter direção</string>
+    <string name="center_x">Centro · Horizontal</string>
+    <string name="center_y">Centro · Vertical</string>
+    <string name="label_x">Anéis · Horizontal</string>
+    <string name="label_y">Anéis · Vertical</string>
+    <string name="restore_shape">Restaurar forma original</string>
+    <string name="oval">Oval</string>
+    <string name="circle">Círculo</string>
+    <string name="square">Quadrado</string>
+    <string name="swap">Trocar largura e altura</string>
+    <string name="start_hint">O ponto de 0° fica embaixo. Cada 90° corresponde a um quarto do contorno.</string>
+    <string name="themes">Temas</string>
+    <string name="my_themes">Meus temas</string>
+    <string name="current_style">Mostrador atual</string>
+    <string name="theme_save">Salvar como tema</string>
+    <string name="theme_import">Importar JSON</string>
+    <string name="theme_export">Exportar JSON</string>
+    <string name="theme_name">Nome do tema</string>
+    <string name="theme_duplicate">Duplicar</string>
+    <string name="theme_rename">Renomear</string>
+    <string name="theme_update">Substituir pelo mostrador atual</string>
+    <string name="theme_delete">Excluir</string>
+    <string name="theme_apply">Aplicar</string>
+    <string name="theme_actions">Opções de %1$s</string>
+    <string name="theme_exists">Já existe um tema com este nome.</string>
+    <string name="theme_empty">Salve o desenho atual ou importe um arquivo JSON do Chinendar.</string>
+    <string name="theme_apple">Original do iOS</string>
+    <string name="theme_builtin">Integrado</string>
+    <string name="theme_saved">Tema salvo</string>
+    <string name="theme_exported">Arquivo JSON salvo</string>
+    <string name="theme_removed">Tema excluído</string>
+    <string name="theme_invalid">Não foi possível ler o tema. Escolha um arquivo JSON do Chinendar de até 256 KB.</string>
+    <string name="theme_write_error">Não foi possível salvar o arquivo.</string>
+    <string name="theme_apply_confirm">O desenho atual será substituído. Salve antes as alterações que deseja manter.</string>
+    <string name="theme_delete_confirm">Remover «%1$s» da biblioteca? O mostrador atual continuará igual.</string>
+    <string name="theme_update_confirm">Substituir o tema «%1$s» pelo mostrador atual?</string>
+    <string name="theme_import_hint">Confira a prévia. Algumas cores e dimensões do iOS são ajustadas para o Android.</string>
+    <string name="theme_back">Voltar ao mostrador</string>
+    <string name="theme_more">Mais opções</string>
+    <string name="sky">Céu</string>
+    <string name="sky_open">Ver céu e horários</string>
+    <string name="sky_site">Escolha um local para ver os horários do Sol e da Lua.</string>
+    <string name="sky_edit">Definir localização</string>
+    <string name="sky_done">Fechar</string>
+    <string name="sky_bodies">Anel do ano</string>
+    <string name="sky_times">Anéis do dia e da hora</string>
+    <string name="sky_positions">Ascensão reta em horas e minutos. As cores correspondem aos pontos do mostrador.</string>
+    <string name="sky_civil">Hora civil em %1$s. Um traço indica que não há evento nesse dia.</string>
+    <string name="sky_apparent">As passagens do Sol pelo meridiano ficam ocultas na hora solar aparente.</string>
+    <string name="sky_day">Dia polar</string>
+    <string name="sky_night">Noite polar</string>
+    <string name="sky_luna">Lua</string>
+    <string name="sky_rise">Nascer do Sol às %1$s</string>
+    <string name="sky_set">Pôr do Sol às %1$s</string>
+    <string name="auto_location">Localização automática</string>
+    <string name="auto_help">Usar a localização do dispositivo para calcular os horários dos eventos e a hora solar enquanto o aplicativo estiver visível. Desative para inserir as coordenadas manualmente.</string>
+    <string name="auto_pending">Toque em Salvar para usar a localização atual.</string>
+    <string name="auto_denied">Permita o acesso à localização ou mude para o modo manual.</string>
+    <string name="auto_off">Ative a localização do Android para obter as coordenadas.</string>
+    <string name="auto_wait">Buscando localização…</string>
+    <string name="auto_unavailable">Sem sinal de localização. Novas tentativas enquanto o aplicativo estiver visível.</string>
+    <string name="auto_precise">Localização do dispositivo · %1$.4f, %2$.4f</string>
+    <string name="auto_approx">Localização aproximada · %1$.2f, %2$.2f</string>
+    <string name="grant_location">Solicitar permissão</string>
+    <string name="app_permissions">Permissões do aplicativo</string>
+    <string name="device_location">Ativar localização</string>
+    <string name="auto_retry">Tentar novamente</string>
+    <string name="auto_paused">Hora solar em pausa até que a localização esteja disponível.</string>
+    <string name="icon_color">Cor dos ícones</string>
+    <string name="emblem_auto">Usar a cor do tema</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="pillar_title">四柱</string>
+    <string name="pillar_stem">天干</string>
+    <string name="pillar_branch">地支</string>
+</resources>

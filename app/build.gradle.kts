@@ -6,13 +6,29 @@ android {
     namespace = "org.chinendar.android"
     buildFeatures { compose = true }
     compileSdk = 36
+    bundle { language { enableSplit = false } }
     defaultConfig {
+        applicationId = if (providers.gradleProperty("playUpdate").orNull == "true") "es.losnuevecielos.chinendar" else "org.chinendar.android.v2"
         minSdk = 26
         targetSdk = 36
-        applicationId = "es.losnuevecielos.chinendar"
-        versionCode = 3
-        versionName = "1.0"
+        versionCode = 5
+        versionName = "2.0.1"
     }
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+        create("preview") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            versionNameSuffix = "-preview.1"
+            matchingFallbacks += "release"
+        }
+    }
+    sourceSets.getByName("preview").assets.srcDir("src/debug/assets")
+    sourceSets.getByName("release").assets.srcDir("src/debug/assets")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

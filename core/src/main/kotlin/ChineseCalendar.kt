@@ -266,6 +266,9 @@ class ChineseCalendar(val config: CalendarConfig, private val sky: Ephemeris = d
         val moons = phases.filter { it.second == "朔" }.map { it.first }
         val moon = moons.last { it <= t }
         val nextMoon = moons.first { it > t }
+        val full = phases.first { it.second=="望" && it.first>t }.first
+        val lunar = LunarInfo(Duration.between(moon,t).toMillis()/86400000.0,full,
+            SolarSystem.illumination(t),full<nextMoon)
         val month = if (config.globalMonth) Scale(moon,nextMoon) else Scale(r.monthStart,r.nextMonthStart)
         val firstDay = startOfDay(month.from)
         val dayLabels = mutableListOf<Pair<Instant,String>>()
@@ -293,11 +296,18 @@ class ChineseCalendar(val config: CalendarConfig, private val sky: Ephemeris = d
         val ticks = listOf(r.startOfHour) + quarters.filter {
             it > r.startOfHour.plusSeconds(16) && it < r.endOfHour.minusSeconds(16)
         } + r.endOfHour
+        val monthRing = month.ring(t,dayLabels,emptyList(),events)
+        val daysWithPhase = monthRing.labels.map { mark ->
+            val midpoint = mark.midpoint
+            val next = phases.firstOrNull { it.second=="望" && it.first>midpoint }?.first
+            val new = moons.firstOrNull { it>midpoint }
+            mark.copy(nextFull=next,waxing=next!=null && (new==null || next<new))
+        }
         return Dial(r,annual.marks(terms),listOf(
             annual.ring(t,edges,phases.filter { it.second=="望" }.map { it.first }),
-            month.ring(t,dayLabels,emptyList(),events),
+            monthRing.copy(labels=daysWithPhase),
             day.ring(t,hours,quarters,events),
             hour.ring(t,ticks.mapIndexed { i,x -> x to ChineseText.number(i) },grid(144),events)
-        ),Scale(moon,nextMoon).position(t),skyCalculator.calculate(r,annual))
+        ),Scale(moon,nextMoon).position(t),skyCalculator.calculate(r,annual),lunar)
     }
 }

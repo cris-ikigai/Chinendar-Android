@@ -1,0 +1,177 @@
+<resources>
+    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="app_name">Chinendar</string>
+    <string name="settings">设置</string>
+    <string name="now">现在</string>
+    <string name="prev">前一天</string>
+    <string name="next">后一天</string>
+    <string name="zone">时区</string>
+    <string name="system">设备时区</string>
+    <string name="search">搜索城市或时区</string>
+    <string name="location">手动定位</string>
+    <string name="lat">纬度</string>
+    <string name="lon">经度</string>
+    <string name="invalid">请输入经纬度。纬度范围为 −90 至 90，经度范围为 −180 至 180。</string>
+    <string name="apparent">真太阳时</string>
+    <string name="location_hint">请输入经纬度以启用真太阳时。</string>
+    <string name="solar_hint">表盘根据经度显示当地真太阳时，民用时间仍使用所选时区。</string>
+    <string name="global">全球月</string>
+    <string name="global_hint">根据朔的准确时刻确定节气所属月份。</string>
+    <string name="large">时辰</string>
+    <string name="large_hint">将一天分为十二个时辰，每个时辰两小时。</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="dial">农历%2$s%1$d月%3$d日，传统时间%4$s。%5$s</string>
+    <string name="leap">闰</string>
+    <string name="date">选择日期</string>
+    <string name="time">选择时间</string>
+    <string name="appearance">外观</string>
+    <string name="restore">恢复原始配色</string>
+    <string name="cycle">循环渐变</string>
+    <string name="follow">使用日环配色</string>
+    <string name="position">位置</string>
+    <string name="insert">添加颜色</string>
+    <string name="remove">删除颜色</string>
+    <string name="shade">未经过部分的不透明度</string>
+    <string name="shadow">阴影</string>
+    <string name="hex">十六进制颜色</string>
+    <string name="apply_color">应用</string>
+    <string name="failed">无法保存颜色，请重试。</string>
+    <string name="stop">第%1$d种颜色，位置为百分之%2$d</string>
+    <string-array name="categories">
+        <item>圆环</item>
+        <item>颜色</item>
+        <item>效果</item>
+        <item>形状</item>
+    </string-array>
+    <string-array name="rings">
+        <item>年</item>
+        <item>月</item>
+        <item>日</item>
+        <item>时</item>
+        <item>中央文字</item>
+    </string-array>
+    <string-array name="channels">
+        <item>红</item>
+        <item>绿</item>
+        <item>蓝</item>
+    </string-array>
+    <string-array name="pigments">
+        <item>表盘背景</item>
+        <item>中央背景</item>
+        <item>已过部分文字</item>
+        <item>剩余部分文字</item>
+        <item>主刻度</item>
+        <item>次刻度</item>
+        <item>偶数节气</item>
+        <item>奇数节气</item>
+        <item>进度标记</item>
+        <item>月球亮面</item>
+        <item>月球暗面</item>
+        <item>朔</item>
+        <item>望</item>
+        <item>太阳标记</item>
+        <item>月球 · 年环</item>
+        <item>水星</item>
+        <item>金星</item>
+        <item>火星</item>
+        <item>木星</item>
+        <item>土星</item>
+        <item>太阳下中天</item>
+        <item>日出</item>
+        <item>太阳上中天</item>
+        <item>日落</item>
+        <item>月出</item>
+        <item>月球上中天</item>
+        <item>月落</item>
+    </string-array>
+    <string-array name="geometry_sections">
+        <item>形状和大小</item>
+        <item>圆环布局</item>
+        <item>起点和方向</item>
+        <item>文字位置</item>
+    </string-array>
+    <string-array name="tracks">
+        <item>节气</item>
+        <item>年</item>
+        <item>月</item>
+        <item>日</item>
+        <item>时</item>
+    </string-array>
+    <string name="width">宽度</string>
+    <string name="height">高度</string>
+    <string name="curvature">圆角</string>
+    <string name="thickness">粗细</string>
+    <string name="spacing">间距</string>
+    <string name="start_at">起点</string>
+    <string name="reversed">反向</string>
+    <string name="center_x">中央 · 水平</string>
+    <string name="center_y">中央 · 垂直</string>
+    <string name="label_x">圆环 · 水平</string>
+    <string name="label_y">圆环 · 垂直</string>
+    <string name="restore_shape">恢复原始形状</string>
+    <string name="oval">椭圆形</string>
+    <string name="circle">圆形</string>
+    <string name="square">正方形</string>
+    <string name="swap">交换宽高</string>
+    <string name="start_hint">0° 起点在底部，每 90° 对应周长的四分之一。</string>
+    <string name="themes">主题</string>
+    <string name="my_themes">我的主题</string>
+    <string name="current_style">当前表盘</string>
+    <string name="theme_save">保存为主题</string>
+    <string name="theme_import">导入 JSON</string>
+    <string name="theme_export">导出 JSON</string>
+    <string name="theme_name">主题名称</string>
+    <string name="theme_duplicate">复制</string>
+    <string name="theme_rename">重命名</string>
+    <string name="theme_update">替换为当前表盘</string>
+    <string name="theme_delete">删除</string>
+    <string name="theme_apply">应用</string>
+    <string name="theme_actions">%1$s 的选项</string>
+    <string name="theme_exists">已有同名主题。</string>
+    <string name="theme_empty">保存当前设计或导入 Chinendar 的 JSON 文件。</string>
+    <string name="theme_apple">iOS 原版</string>
+    <string name="theme_builtin">内置</string>
+    <string name="theme_saved">已保存主题</string>
+    <string name="theme_exported">已保存 JSON 文件</string>
+    <string name="theme_removed">已删除主题</string>
+    <string name="theme_invalid">无法读取主题。请选择不超过 256 KB 的 Chinendar JSON 文件。</string>
+    <string name="theme_write_error">无法保存文件。</string>
+    <string name="theme_apply_confirm">即将替换当前外观，请先保存要保留的更改。</string>
+    <string name="theme_delete_confirm">将从主题库中删除“%1$s”。当前表盘将保留。</string>
+    <string name="theme_update_confirm">将用当前表盘替换“%1$s”中保存的设计。</string>
+    <string name="theme_import_hint">请检查预览。部分 iOS 颜色和尺寸会根据 Android 进行调整。</string>
+    <string name="theme_back">返回表盘</string>
+    <string name="theme_more">更多选项</string>
+    <string name="sky">天象</string>
+    <string name="sky_open">查看天象和时间</string>
+    <string name="sky_site">请选择地点以查看太阳和月球的时间。</string>
+    <string name="sky_edit">设置位置</string>
+    <string name="sky_done">关闭</string>
+    <string name="sky_bodies">年环</string>
+    <string name="sky_times">日环和时环</string>
+    <string name="sky_positions">赤经以小时和分钟表示。颜色对应表盘上的圆点。</string>
+    <string name="sky_civil">%1$s 的民用时间。短横线表示当天无此事件。</string>
+    <string name="sky_apparent">使用真太阳时时不显示太阳过中天的时刻。</string>
+    <string name="sky_day">极昼</string>
+    <string name="sky_night">极夜</string>
+    <string name="sky_luna">月球</string>
+    <string name="sky_rise">日出 %1$s</string>
+    <string name="sky_set">日落 %1$s</string>
+    <string name="auto_location">自动定位</string>
+    <string name="auto_help">应用可见时，使用设备位置计算天象时间和真太阳时。关闭后可手动输入坐标。</string>
+    <string name="auto_pending">点击保存以使用当前位置。</string>
+    <string name="auto_denied">缺少定位权限。请授权或切换至手动模式。</string>
+    <string name="auto_off">请开启 Android 定位以获取坐标。</string>
+    <string name="auto_wait">正在定位…</string>
+    <string name="auto_unavailable">无法定位。应用可见时将继续尝试。</string>
+    <string name="auto_precise">设备位置 · %1$.4f，%2$.4f</string>
+    <string name="auto_approx">大致位置 · %1$.2f，%2$.2f</string>
+    <string name="grant_location">请求权限</string>
+    <string name="app_permissions">应用权限</string>
+    <string name="device_location">开启定位</string>
+    <string name="auto_retry">重试</string>
+    <string name="auto_paused">等待定位，真太阳时已暂停。</string>
+    <string name="icon_color">图标颜色</string>
+    <string name="emblem_auto">使用主题颜色</string>
+</resources>

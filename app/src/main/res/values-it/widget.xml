@@ -1,0 +1,24 @@
+<resources>
+    <string name="widget_name">Prossimo evento</string>
+    <string name="widget_description">Tocca la categoria per passare tra termini solari, fasi, festività, Sole e Luna.</string>
+    <string name="widget_terms">Termini solari  ›</string>
+    <string name="widget_preview">冬至 · Solstizio d’inverno</string>
+    <string name="widget_pin">Aggiungi widget</string>
+    <string name="widget_help">Tieni premuta la schermata Home e scegli Widget → Chinendar.</string>
+    <string name="widget_switch">%1$s. Cambia categoria</string>
+    <string name="widget_location">Imposta posizione</string>
+    <string name="widget_open">Apri Chinendar per aggiornare</string>
+    <string name="widget_none">Nessun evento in programma</string>
+    <string name="widget_new">朔 · Luna nuova</string>
+    <string name="widget_full">望 · Luna piena</string>
+    <string-array name="widget_categories">
+        <item>Termini solari</item>
+        <item>Fasi</item>
+        <item>Festività</item>
+        <item>Sole</item>
+        <item>Luna</item>
+    </string-array>
+    <string name="widget_today">Oggi</string>
+    <string name="widget_tomorrow">Domani</string>
+    <string name="widget_days">Tra %1$d giorni</string>
+</resources>

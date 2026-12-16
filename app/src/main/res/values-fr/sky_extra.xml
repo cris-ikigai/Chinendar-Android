@@ -1,0 +1,16 @@
+<resources>
+    <string name="privacy_title">Confidentialité (espagnol)</string>
+    <string name="place_title">Ville et pays</string>
+    <string name="place_help">Envoie les coordonnées à deux décimales au service Android qui peut utiliser Internet.</string>
+    <string name="eclipse_title">Éclipses à partir de la date choisie</string>
+    <string name="eclipse_hint">Maximum mondial approximatif dans votre fuseau horaire. Visibilité variable selon le lieu. NASA/GSFC</string>
+    <string-array name="eclipse_names">
+        <item>Solaire totale</item>
+        <item>Solaire annulaire</item>
+        <item>Solaire partielle</item>
+        <item>Solaire hybride</item>
+        <item>Lunaire totale</item>
+        <item>Lunaire partielle</item>
+        <item>Lunaire pénombrale</item>
+    </string-array>
+</resources>

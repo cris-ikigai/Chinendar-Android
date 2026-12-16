@@ -1,0 +1,24 @@
+<resources>
+    <string name="widget_name">Nächstes Ereignis</string>
+    <string name="widget_description">Tippe auf die Kategorie, um zwischen Sonnenabschnitten, Mondphasen, Festen, Sonne und Mond zu wechseln.</string>
+    <string name="widget_terms">Sonnenabschnitte  ›</string>
+    <string name="widget_preview">冬至 · Wintersonnenwende</string>
+    <string name="widget_pin">Widget hinzufügen</string>
+    <string name="widget_help">Halte den Startbildschirm gedrückt und wähle Widgets → Chinendar.</string>
+    <string name="widget_switch">%1$s. Kategorie wechseln</string>
+    <string name="widget_location">Standort festlegen</string>
+    <string name="widget_open">Zum Aktualisieren Chinendar öffnen</string>
+    <string name="widget_none">Keine bevorstehenden Ereignisse</string>
+    <string name="widget_new">朔 · Neumond</string>
+    <string name="widget_full">望 · Vollmond</string>
+    <string-array name="widget_categories">
+        <item>Sonnenabschnitte</item>
+        <item>Mondphasen</item>
+        <item>Feste</item>
+        <item>Sonne</item>
+        <item>Mond</item>
+    </string-array>
+    <string name="widget_today">Heute</string>
+    <string name="widget_tomorrow">Morgen</string>
+    <string name="widget_days">In %1$d Tagen</string>
+</resources>

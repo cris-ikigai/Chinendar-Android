@@ -1,0 +1,30 @@
+<resources>
+    <string name="lunar_open">Ampliar a Lua</string>
+    <string name="lunar_close">Voltar ao relógio</string>
+    <string name="lunar_light">%1$d %%</string>
+    <string name="lunar_remaining">Lua cheia em %1$s</string>
+    <plurals name="moon_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <plurals name="moon_hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="many">%d horas</item>
+        <item quantity="other">%d horas</item>
+    </plurals>
+    <string name="lunar_minutes">%1$d min</string>
+    <string name="moon_location">Localização necessária</string>
+    <string name="moon_times">Nasce às %1$s. Põe-se às %2$s</string>
+    <string name="lunar_details">%1$s. Iluminação de %2$d por cento. %3$s. Próxima lua cheia em %4$s.</string>
+    <string-array name="moon_phases">
+        <item>Lua nova</item>
+        <item>Lua crescente</item>
+        <item>Quarto crescente</item>
+        <item>Gibosa crescente</item>
+        <item>Lua cheia</item>
+        <item>Gibosa minguante</item>
+        <item>Quarto minguante</item>
+        <item>Lua minguante</item>
+    </string-array>
+</resources>

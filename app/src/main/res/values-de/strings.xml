@@ -1,0 +1,177 @@
+<resources>
+    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="app_name">Chinendar</string>
+    <string name="settings">Einstellungen</string>
+    <string name="now">Jetzt</string>
+    <string name="prev">Vorheriger Tag</string>
+    <string name="next">Nächster Tag</string>
+    <string name="zone">Zeitzone</string>
+    <string name="system">Zeitzone des Geräts</string>
+    <string name="search">Stadt oder Zeitzone suchen</string>
+    <string name="location">Manueller Standort</string>
+    <string name="lat">Breitengrad</string>
+    <string name="lon">Längengrad</string>
+    <string name="invalid">Gib beide Koordinaten ein. Der Breitengrad muss zwischen −90 und 90 liegen, der Längengrad zwischen −180 und 180.</string>
+    <string name="apparent">Wahre Sonnenzeit</string>
+    <string name="location_hint">Gib die Koordinaten ein, um die Sonnenzeit zu aktivieren.</string>
+    <string name="solar_hint">Das Zifferblatt folgt dem lokalen Sonnenstand anhand des Längengrads. Für die Ortszeit gilt die gewählte Zeitzone.</string>
+    <string name="global">Globaler Monat</string>
+    <string name="global_hint">Sonnenabschnitte anhand des genauen Neumondzeitpunkts zuordnen.</string>
+    <string name="large">Doppelstunden</string>
+    <string name="large_hint">Den Tag in zwölf Abschnitte zu je zwei Stunden einteilen.</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="dial">Mondmonat %1$d%2$s, Tag %3$d. Traditionelle Zeit %4$s. %5$s</string>
+    <string name="leap">\u0020(Schaltmonat)</string>
+    <string name="date">Datum wählen</string>
+    <string name="time">Uhrzeit wählen</string>
+    <string name="appearance">Darstellung</string>
+    <string name="restore">Originalfarben wiederherstellen</string>
+    <string name="cycle">Farbverlauf wiederholen</string>
+    <string name="follow">Tagesfarben verwenden</string>
+    <string name="position">Position</string>
+    <string name="insert">Farbe hinzufügen</string>
+    <string name="remove">Farbe entfernen</string>
+    <string name="shade">Deckkraft des übrigen Abschnitts</string>
+    <string name="shadow">Schatten</string>
+    <string name="hex">Hex-Farbcode</string>
+    <string name="apply_color">Anwenden</string>
+    <string name="failed">Farben konnten nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="stop">Farbe %1$d bei %2$d Prozent</string>
+    <string-array name="categories">
+        <item>Ringe</item>
+        <item>Farben</item>
+        <item>Effekte</item>
+        <item>Form</item>
+    </string-array>
+    <string-array name="rings">
+        <item>Jahr</item>
+        <item>Monat</item>
+        <item>Tag</item>
+        <item>Stunde</item>
+        <item>Text in der Mitte</item>
+    </string-array>
+    <string-array name="channels">
+        <item>Rot</item>
+        <item>Grün</item>
+        <item>Blau</item>
+    </string-array>
+    <string-array name="pigments">
+        <item>Zifferblatthintergrund</item>
+        <item>Hintergrund der Mitte</item>
+        <item>Text für vergangene Zeit</item>
+        <item>Text für verbleibende Zeit</item>
+        <item>Hauptstriche</item>
+        <item>Nebenstriche</item>
+        <item>Gerade Sonnenabschnitte</item>
+        <item>Ungerade Sonnenabschnitte</item>
+        <item>Fortschrittsmarken</item>
+        <item>Beleuchteter Mond</item>
+        <item>Mondschatten</item>
+        <item>Neumond</item>
+        <item>Vollmond</item>
+        <item>Sonnenmarken</item>
+        <item>Mond · Jahr</item>
+        <item>Merkur</item>
+        <item>Venus</item>
+        <item>Mars</item>
+        <item>Jupiter</item>
+        <item>Saturn</item>
+        <item>Sonnenmitternacht</item>
+        <item>Sonnenaufgang</item>
+        <item>Sonnenmittag</item>
+        <item>Sonnenuntergang</item>
+        <item>Mondaufgang</item>
+        <item>Monddurchgang</item>
+        <item>Monduntergang</item>
+    </string-array>
+    <string-array name="geometry_sections">
+        <item>Form und Größe</item>
+        <item>Ringanordnung</item>
+        <item>Start und Richtung</item>
+        <item>Textposition</item>
+    </string-array>
+    <string-array name="tracks">
+        <item>Sonnenabschnitte</item>
+        <item>Jahr</item>
+        <item>Monat</item>
+        <item>Tag</item>
+        <item>Stunde</item>
+    </string-array>
+    <string name="width">Breite</string>
+    <string name="height">Höhe</string>
+    <string name="curvature">Krümmung</string>
+    <string name="thickness">Stärke</string>
+    <string name="spacing">Abstand</string>
+    <string name="start_at">Startpunkt</string>
+    <string name="reversed">Richtung umkehren</string>
+    <string name="center_x">Mitte · Horizontal</string>
+    <string name="center_y">Mitte · Vertikal</string>
+    <string name="label_x">Ringe · Horizontal</string>
+    <string name="label_y">Ringe · Vertikal</string>
+    <string name="restore_shape">Originalform wiederherstellen</string>
+    <string name="oval">Oval</string>
+    <string name="circle">Kreis</string>
+    <string name="square">Quadrat</string>
+    <string name="swap">Breite und Höhe tauschen</string>
+    <string name="start_hint">0° liegt unten. Je 90° entsprechen einem Viertel des Umfangs.</string>
+    <string name="themes">Designs</string>
+    <string name="my_themes">Meine Designs</string>
+    <string name="current_style">Aktuelles Zifferblatt</string>
+    <string name="theme_save">Als Design speichern</string>
+    <string name="theme_import">JSON importieren</string>
+    <string name="theme_export">JSON exportieren</string>
+    <string name="theme_name">Designname</string>
+    <string name="theme_duplicate">Duplizieren</string>
+    <string name="theme_rename">Umbenennen</string>
+    <string name="theme_update">Durch aktuelles Zifferblatt ersetzen</string>
+    <string name="theme_delete">Löschen</string>
+    <string name="theme_apply">Anwenden</string>
+    <string name="theme_actions">Optionen für %1$s</string>
+    <string name="theme_exists">Ein Design mit diesem Namen ist bereits vorhanden.</string>
+    <string name="theme_empty">Speichere dein aktuelles Design oder importiere eine Chinendar-JSON-Datei.</string>
+    <string name="theme_apple">iOS-Original</string>
+    <string name="theme_builtin">Integriert</string>
+    <string name="theme_saved">Design gespeichert</string>
+    <string name="theme_exported">JSON-Datei gespeichert</string>
+    <string name="theme_removed">Design gelöscht</string>
+    <string name="theme_invalid">Design konnte nicht gelesen werden. Wähle eine Chinendar-JSON-Datei mit höchstens 256 KB.</string>
+    <string name="theme_write_error">Datei konnte nicht gespeichert werden.</string>
+    <string name="theme_apply_confirm">Dein aktuelles Design wird ersetzt. Speichere vorher alle Änderungen, die du behalten möchtest.</string>
+    <string name="theme_delete_confirm">„%1$s“ aus deiner Sammlung entfernen? Dein aktuelles Zifferblatt bleibt unverändert.</string>
+    <string name="theme_update_confirm">Das gespeicherte Design „%1$s“ durch dein aktuelles Zifferblatt ersetzen?</string>
+    <string name="theme_import_hint">Prüfe die Vorschau. Einige iOS-Farben und Größen werden für Android angepasst.</string>
+    <string name="theme_back">Zurück zum Zifferblatt</string>
+    <string name="theme_more">Weitere Optionen</string>
+    <string name="sky">Himmel</string>
+    <string name="sky_open">Himmel und Zeiten anzeigen</string>
+    <string name="sky_site">Wähle einen Standort für die Sonnen- und Mondzeiten.</string>
+    <string name="sky_edit">Standort festlegen</string>
+    <string name="sky_done">Schließen</string>
+    <string name="sky_bodies">Jahresring</string>
+    <string name="sky_times">Tages- und Stundenring</string>
+    <string name="sky_positions">Rektaszension in Stunden und Minuten. Die Farben entsprechen den Punkten auf dem Zifferblatt.</string>
+    <string name="sky_civil">Ortszeit in %1$s. Ein Strich bedeutet, dass an diesem Tag kein Ereignis stattfindet.</string>
+    <string name="sky_apparent">Bei wahrer Sonnenzeit werden die Meridiandurchgänge der Sonne ausgeblendet.</string>
+    <string name="sky_day">Polartag</string>
+    <string name="sky_night">Polarnacht</string>
+    <string name="sky_luna">Mond</string>
+    <string name="sky_rise">Sonnenaufgang um %1$s</string>
+    <string name="sky_set">Sonnenuntergang um %1$s</string>
+    <string name="auto_location">Automatischer Standort</string>
+    <string name="auto_help">Den Gerätestandort für Ereigniszeiten und Sonnenzeit verwenden, solange die App sichtbar ist. Zum manuellen Eingeben der Koordinaten diese Option deaktivieren.</string>
+    <string name="auto_pending">Tippe auf Speichern, um deinen aktuellen Standort zu verwenden.</string>
+    <string name="auto_denied">Erlaube den Standortzugriff oder wechsle zur manuellen Eingabe.</string>
+    <string name="auto_off">Aktiviere die Standortbestimmung in Android, um die Koordinaten abzurufen.</string>
+    <string name="auto_wait">Standort wird ermittelt …</string>
+    <string name="auto_unavailable">Kein Standortsignal. Die Suche läuft weiter, solange die App sichtbar ist.</string>
+    <string name="auto_precise">Gerätestandort · %1$.4f, %2$.4f</string>
+    <string name="auto_approx">Ungefährer Standort · %1$.2f, %2$.2f</string>
+    <string name="grant_location">Berechtigung anfordern</string>
+    <string name="app_permissions">App-Berechtigungen</string>
+    <string name="device_location">Standort aktivieren</string>
+    <string name="auto_retry">Erneut versuchen</string>
+    <string name="auto_paused">Sonnenzeit pausiert, bis der Standort verfügbar ist.</string>
+    <string name="icon_color">Symbolfarbe</string>
+    <string name="emblem_auto">Designfarbe verwenden</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="privacy_title">隐私政策（西班牙语）</string>
+    <string name="place_title">城市和国家</string>
+    <string name="place_help">将保留两位小数的坐标发送到可能使用网络的安卓服务。</string>
+    <string name="eclipse_title">所选日期起的日月食</string>
+    <string name="eclipse_hint">全球食甚时间约值，按所选时区显示。各地可见性不同。NASA/GSFC</string>
+    <string-array name="eclipse_names">
+        <item>日全食</item>
+        <item>日环食</item>
+        <item>日偏食</item>
+        <item>全环食</item>
+        <item>月全食</item>
+        <item>月偏食</item>
+        <item>半影月食</item>
+    </string-array>
+</resources>
