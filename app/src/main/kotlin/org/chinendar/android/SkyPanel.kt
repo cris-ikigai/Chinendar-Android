@@ -42,7 +42,7 @@ private fun Dot(color: Int) {
 
 @Composable
 fun SkyButton(s: Screen, style: Appearance, open: ()->Unit) {
-    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=Color(0xFF25212F),
+    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceContainer,contentColor=MaterialTheme.colorScheme.onSurface,
         modifier=Modifier.padding(horizontal=6.dp,vertical=4.dp).fillMaxWidth()) {
         Row(Modifier.padding(horizontal=14.dp,vertical=13.dp),verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(8.dp)) {

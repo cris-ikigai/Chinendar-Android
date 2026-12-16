@@ -31,4 +31,6 @@
         <item>Serifenschrift</item>
         <item>Fett</item>
     </string-array>
+    <string name="screen_mode">App-Hintergrund</string>
+    <string-array name="screen_modes"><item>Hell</item><item>Dunkel</item><item>Automatisch</item></string-array>
 </resources>

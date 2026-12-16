@@ -105,7 +105,7 @@ internal fun drawFace(c: Canvas,w: Float,h: Float,d: Dial,style: Appearance,visu
         if (p.shader!=null && p.measureText(label)>unit*.33f) p.textSize*=unit*.33f/p.measureText(label)
         c.drawText(label,x,y-(p.descent()+p.ascent())/2,p)
     }
-    p.color = style[BACK]
+    p.color = if (expansion>0f) androidx.core.graphics.ColorUtils.blendARGB(style[BACK],style.infoCard()[BACK],expansion.coerceIn(0f,1f)) else style[BACK]
     c.drawRoundRect(0f,0f,w,h,radius,radius,p)
     val rings=(1f-expansion*1.6f).coerceIn(0f,1f)
     if(rings>0f) {
@@ -280,7 +280,7 @@ internal fun drawFace(c: Canvas,w: Float,h: Float,d: Dial,style: Appearance,visu
     val center = style.gradients[4].visible
     if (expansion>0f && labels!=null) {
         if(expansion>.40f) {
-            drawMoonData(c,unit,cx,cy,style,labels,(expansion-.40f)/.60f)
+            drawMoonData(c,unit,cx,cy,style.infoCard(),labels,(expansion-.40f)/.60f)
         }
         if (ink==0) return
     }

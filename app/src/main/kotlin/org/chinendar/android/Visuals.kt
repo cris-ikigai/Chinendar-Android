@@ -5,12 +5,18 @@ import chinendar.*
 import java.time.Instant
 
 enum class Lettering { SYSTEM, SERIF, BOLD }
+enum class ScreenMode {
+    LIGHT, DARK, SYSTEM;
+    fun dark(systemDark:Boolean) = this == DARK || (this == SYSTEM && systemDark)
+}
+
 data class Visuals(
     val font: Lettering = Lettering.SYSTEM,
     val size: Int = 100,
     val simplified: Boolean = false,
     val night: Int = -1,
-    val animate: Boolean = true
+    val animate: Boolean = true,
+    val mode: ScreenMode = ScreenMode.LIGHT
 ) {
     fun resolve(base: Appearance,dial: Dial): Appearance {
         val sky = dial.astronomy
@@ -31,11 +37,13 @@ private val fontKey=intPreferencesKey("dial_font")
 private val sizeKey=intPreferencesKey("dial_size")
 private val scriptKey=booleanPreferencesKey("dial_simplified")
 private val nightKey=intPreferencesKey("night_palette")
+private val modeKey=stringPreferencesKey("screen_mode")
 private val motionKey=booleanPreferencesKey("dial_motion")
 
 fun Preferences.visuals()=Visuals(Lettering.entries.getOrNull(this[fontKey] ?: 0) ?: Lettering.SYSTEM,
     (this[sizeKey] ?: 100).coerceIn(85,115),this[scriptKey] ?: false,
-    (this[nightKey] ?: -1).takeIf { it in palettes.indices } ?: -1,this[motionKey] ?: true)
+    (this[nightKey] ?: -1).takeIf { it in palettes.indices } ?: -1,this[motionKey] ?: true,
+    ScreenMode.entries.find { it.name == this[modeKey] } ?: ScreenMode.LIGHT)
 
 fun MutablePreferences.storeVisuals(v:Visuals) {
     this[fontKey]=v.font.ordinal
@@ -43,6 +51,7 @@ fun MutablePreferences.storeVisuals(v:Visuals) {
     this[scriptKey]=v.simplified
     this[nightKey]=v.night
     this[motionKey]=v.animate
+    this[modeKey]=v.mode.name
 }
 
 internal fun simplifiedLabel(label:String)=label.replace('閏','闰').replace('時','时')

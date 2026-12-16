@@ -95,3 +95,17 @@ data class Appearance(
         }
     }
 }
+
+// Keep the page white and give its information cards a pale wash of the theme.
+internal fun Appearance.infoCard(): Appearance {
+    if (this[Pigment.BACK] != -1) return this
+    val accent = gradients.last().visible.last().rgb
+    val ring = gradients.first().visible.first().rgb
+    fun channel(shift:Int):Int {
+        val tone = (accent ushr shift) and 255
+        val base = (ring ushr shift) and 255
+        return (255 * 68 + tone * 22 + base * 10 + 50) / 100
+    }
+    val paper = (255 shl 24) or (channel(16) shl 16) or (channel(8) shl 8) or channel(0)
+    return copy(colors=colors.toMutableList().apply { set(Pigment.BACK.ordinal,paper) })
+}

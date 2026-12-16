@@ -132,7 +132,7 @@ internal fun DetailFace(card:Detail,style:Appearance,modifier:Modifier,close:()-
                 val c=it.nativeCanvas
                 c.save()
                 c.translate((size.width-w)/2,(size.height-h)/2)
-                drawDetail(c,w,h,style,card,simple,emblem)
+                drawDetail(c,w,h,style.infoCard(),card,simple,emblem)
                 c.restore()
             }
         }

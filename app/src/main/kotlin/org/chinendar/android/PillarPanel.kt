@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.compose.ui.graphics.toArgb
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -31,7 +33,7 @@ private fun Pillars.columns()=listOf(year,month,day,hour)
 
 @Composable
 internal fun PillarButton(values:Pillars,style:Appearance,showingPillars:Boolean,open:()->Unit) {
-    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=Color(0xFF25212F),
+    Surface(onClick=open,shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceContainer,contentColor=MaterialTheme.colorScheme.onSurface,
         modifier=Modifier.padding(horizontal=6.dp,vertical=4.dp).fillMaxWidth()) {
         Row(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically) {
             if (showingPillars) {
@@ -42,7 +44,7 @@ internal fun PillarButton(values:Pillars,style:Appearance,showingPillars:Boolean
             }
             Text(stringResource(R.string.pillar_title),Modifier.weight(1f),color=MaterialTheme.colorScheme.primary)
             if (LocalDensity.current.fontScale<=1.2f && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp>=340) {
-                val tint=style.legible(style.detailTint(),background=0xff25212f.toInt())
+                val tint=style.legible(style.detailTint(),background=MaterialTheme.colorScheme.surfaceContainer.toArgb())
                 Text(values.columns().joinToString("  "),fontSize=14.sp,color=Color(tint))
             }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight,null,Modifier.size(20.dp))
@@ -57,9 +59,10 @@ internal fun PillarPanel(values:Pillars,style:Appearance,lunar:String,compact:Bo
     val t=remember(androidx.compose.ui.platform.LocalConfiguration.current) { resources.detailText() }
     val names=stringArrayResource(R.array.rings)
     val entries=values.columns()
-    val tint=Color(style.detailTint())
-    val ink=Color(style.cardInk())
-    val emblem=style.emblemColor()
+    val panelStyle=style.infoCard()
+    val tint=Color(panelStyle.detailTint())
+    val ink=Color(panelStyle.cardInk())
+    val emblem=panelStyle.emblemColor()
     val scale=LocalDensity.current.fontScale
     var detail by remember(values.date,entries) { mutableStateOf<Detail?>(null) }
     val pager=rememberPagerState(pageCount={4})
@@ -69,7 +72,7 @@ internal fun PillarPanel(values:Pillars,style:Appearance,lunar:String,compact:Bo
         DetailFace(card,style,Modifier.fillMaxWidth().aspectRatio(.91f)) { detail=null }
         return
     }
-    Surface(shape=RoundedCornerShape(28.dp),color=Color(style[Pigment.BACK]),contentColor=ink,
+    Surface(shape=RoundedCornerShape(28.dp),color=Color(panelStyle[Pigment.BACK]),contentColor=ink,
         border=BorderStroke(1.dp,tint.copy(alpha=.45f)),modifier=Modifier.padding(vertical=6.dp).fillMaxWidth()
             .clickable(onClickLabel=stringResource(R.string.theme_back),onClick=close)) {
         Column(Modifier.padding(horizontal=8.dp,vertical=10.dp),horizontalAlignment=Alignment.CenterHorizontally) {

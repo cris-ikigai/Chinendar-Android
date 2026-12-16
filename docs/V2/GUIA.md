@@ -48,6 +48,16 @@ La esfera, los pilares y los eclipses funcionan sin conexión. Consultar USNO es
 
 ## 7. Personalizar los iconos y el idioma
 
+En la versión 2.0.1, abre **Temas → Fondo de la aplicación**, elige una opción y pulsa **Guardar**.
+
+- **Claro** es el valor inicial, incluso al actualizar desde la 2.0. Mantiene el fondo blanco durante todo el día.
+- **Oscuro** mantiene el fondo oscuro.
+- **Automático** sigue el modo claro u oscuro de Android, incluido el horario que hayas configurado en el teléfono.
+
+En modo claro, las fichas de información toman un tono suave de la paleta de la esfera. [Ver ejemplo con Índigo](pruebas/fondo/culminacion.png) · [Ver el selector](pruebas/fondo/selector.png)
+
+**Cambiar al anochecer** controla por separado la paleta de la esfera según el amanecer y la puesta de sol. Puedes mantener el fondo claro y usar otra paleta nocturna para los anillos.
+
 En Temas elige una paleta y guarda. Para personalizarla, toca el lápiz, abre la sección de colores y elige Color de los iconos. El animal o símbolo planetario y su aro comparten color. Puedes recuperar el color automático del tema. El idioma de la interfaz se elige en Ajustes. Los caracteres chinos de la esfera se mantienen.
 
 ## 8. Crear un aviso

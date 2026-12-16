@@ -31,4 +31,6 @@
         <item>Con grazie</item>
         <item>Grassetto</item>
     </string-array>
+    <string name="screen_mode">Sfondo dell’app</string>
+    <string-array name="screen_modes"><item>Chiaro</item><item>Scuro</item><item>Automatico</item></string-array>
 </resources>

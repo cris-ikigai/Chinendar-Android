@@ -31,4 +31,6 @@
         <item>Com serifa</item>
         <item>Negrito</item>
     </string-array>
+    <string name="screen_mode">Fundo do aplicativo</string>
+    <string-array name="screen_modes"><item>Claro</item><item>Escuro</item><item>Automático</item></string-array>
 </resources>

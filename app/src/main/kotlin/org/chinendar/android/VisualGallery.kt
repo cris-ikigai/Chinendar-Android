@@ -18,7 +18,7 @@ import androidx.core.view.*
 import kotlinx.coroutines.launch
 
 @Composable
-fun Gallery(s:Screen,base:Appearance,model:CalendarModel,close:()->Unit,library:()->Unit) {
+fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode?)->Unit,close:()->Unit,library:()->Unit) {
     BackHandler(onBack=close)
     val current=LocalVisuals.current
     var selected by rememberSaveable { mutableIntStateOf(-1) }
@@ -28,7 +28,13 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,close:()->Unit,library:
     var simple by rememberSaveable { mutableStateOf(current.simplified) }
     var motion by rememberSaveable { mutableStateOf(current.animate) }
     var previewNight by rememberSaveable { mutableStateOf(false) }
-    val draft=Visuals(Lettering.entries[font],size,simple,night,motion)
+    var mode by rememberSaveable { mutableStateOf(current.mode) }
+    DisposableEffect(mode) {
+        previewMode(mode)
+        onDispose { previewMode(null) }
+    }
+    val draft=Visuals(Lettering.entries[font],size,simple,night,motion,mode)
+    val dark=mode.dark(isSystemInDarkTheme())
     val dayStyle=palettes.getOrNull(selected)?.copy(geometry=base.geometry,iconTint=base.iconTint)
     val preview=if(previewNight && night>=0) palettes[night].copy(geometry=base.geometry,iconTint=base.iconTint) else dayStyle ?: base
     val names=stringArrayResource(R.array.palettes)
@@ -54,11 +60,18 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,close:()->Unit,library:
                 val wide=maxWidth>maxHeight
                 val faceSize=if(wide) minOf(maxWidth*.39f,maxHeight*.8f) else minOf(232.dp,maxHeight*.32f)
                 val sample=@Composable {
-                    Face(s.dial,s.dial.reading.dateString,preview,Modifier.size(faceSize,faceSize*484/396))
+                    Face(s.dial,s.dial.reading.dateString,preview.onScreen(dark),Modifier.size(faceSize,faceSize*484/396))
                 }
                 val panel=@Composable {
                     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                         verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                        Text(stringResource(R.string.screen_mode),color=accent)
+                        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                            stringArrayResource(R.array.screen_modes).forEachIndexed { index, label ->
+                                val option=ScreenMode.entries[index]
+                                FilterChip(mode==option, { mode=option }, { Text(label) })
+                            }
+                        }
                         Row(verticalAlignment=Alignment.CenterVertically) {
                             Text(stringResource(R.string.base_theme),Modifier.weight(1f))
                             TextButton(library) { Text(stringResource(R.string.my_themes)) }
@@ -66,14 +79,14 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,close:()->Unit,library:
                         Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                             for (i in -1..palettes.lastIndex) {
                                 val name=if(i<0) stringResource(R.string.present_style) else names[i]
-                                val style=palettes.getOrNull(i) ?: base
+                                val style=(palettes.getOrNull(i) ?: base).onScreen(dark)
                                 val shape=RoundedCornerShape(15.dp)
                                 Column(Modifier.width(90.dp).background(Color(style[Pigment.BACK]),shape)
-                                    .border(1.dp,if(selected==i) accent else Color(0xff463f50),shape)
+                                    .border(if(selected==i) 2.dp else 1.dp,if(selected==i) accent else MaterialTheme.colorScheme.outlineVariant,shape)
                                     .clickable { selected=i; previewNight=false }.padding(6.dp),
                                     horizontalAlignment=Alignment.CenterHorizontally) {
                                     Face(s.dial,name,style.copy(geometry=base.geometry,iconTint=base.iconTint),Modifier.size(68.dp,82.dp))
-                                    Text(name,fontSize=12.sp,color=if(i==selected) accent else Color.White)
+                                    Text(name,fontSize=12.sp,color=Color(style.cardInk()))
                                 }
                             }
                         }

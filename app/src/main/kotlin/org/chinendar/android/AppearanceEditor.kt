@@ -52,7 +52,7 @@ fun AppearanceEditor(dial: Dial, description: String, original: Appearance, mode
             val wide = maxWidth > maxHeight && maxWidth > 500.dp
             val h = if (wide) minOf(maxHeight*.95f,maxWidth*.46f) else minOf(320.dp,maxHeight*.38f,maxWidth)
             val preview = @Composable {
-                Face(dial,description,draft,Modifier.size(h*396/484,h))
+                Face(dial,description,draft.screenPreview(),Modifier.size(h*396/484,h))
             }
             val panel = @Composable {
                 Column(Modifier.widthIn(max=530.dp).fillMaxHeight().padding(horizontal=14.dp)) {
@@ -122,11 +122,12 @@ private fun ColorsPanel(style: Appearance, update: (Appearance)->Unit) {
     val labels = stringArrayResource(R.array.pigments)
     Choice(arrayOf(stringResource(R.string.icon_color)) + labels,index) { index=it }
     if (index == 0) {
-        val rgb = style.emblemColor()
+        val preview = style.screenPreview()
+        val rgb = preview.emblemColor()
         val auto = style.iconTint == null
         fun set(color: Int?) = update(style.copy(iconTint=color))
         Toggle(stringResource(R.string.emblem_auto),auto) { set(if (it) null else rgb) }
-        Box(Modifier.fillMaxWidth().background(Color(style[Pigment.BACK]),RoundedCornerShape(12.dp)),
+        Box(Modifier.fillMaxWidth().background(Color(preview[Pigment.BACK]),RoundedCornerShape(12.dp)),
             contentAlignment=Alignment.Center) {
             val assets = androidx.compose.ui.platform.LocalContext.current.assets
             Row(Modifier.padding(8.dp)) {

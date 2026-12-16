@@ -22,4 +22,6 @@
         <item>Clásico</item><item>Jade</item><item>Índigo</item><item>Peonía</item><item>Ámbar</item><item>Niebla</item>
     </string-array>
     <string-array name="fonts"><item>Original</item><item>Serif</item><item>Negrita</item></string-array>
+    <string name="screen_mode">Fondo de la aplicación</string>
+    <string-array name="screen_modes"><item>Claro</item><item>Oscuro</item><item>Automático</item></string-array>
 </resources>

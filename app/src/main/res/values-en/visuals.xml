@@ -31,4 +31,6 @@
         <item>Serif</item>
         <item>Bold</item>
     </string-array>
+    <string name="screen_mode">App background</string>
+    <string-array name="screen_modes"><item>Light</item><item>Dark</item><item>Automatic</item></string-array>
 </resources>

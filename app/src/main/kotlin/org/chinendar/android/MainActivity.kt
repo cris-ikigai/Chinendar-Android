@@ -5,7 +5,6 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import android.app.TimePickerDialog
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.activity.ComponentActivity
@@ -34,8 +33,28 @@ import java.time.*
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 
-private val accent = Color(0xFFFFB49C)
-private val background = Color(0xFF110F19)
+private val accent:Color @Composable get() = MaterialTheme.colorScheme.primary
+private val background:Color @Composable get() = MaterialTheme.colorScheme.background
+private val dayColors = lightColorScheme(
+    primary=Color(0xFF913C25), onPrimary=Color.White,
+    background=Color.White, onBackground=Color(0xFF231F28),
+    surface=Color.White, onSurface=Color(0xFF231F28),
+    surfaceContainer=Color(0xFFF5F2F6), surfaceContainerHigh=Color(0xFFFAF7FA),
+    primaryContainer=Color(0xFFFFDBCF),onPrimaryContainer=Color(0xFF59200F)
+)
+private val nightColors = darkColorScheme(
+    primary=Color(0xFFFFB49C),background=Color(0xFF110F19),surface=Color(0xFF211E2B),
+    onPrimary=Color(0xFF110F19),surfaceContainer=Color(0xFF25212F)
+)
+
+// Only adapt the built-in dial background. Keep custom colours and saved palettes intact.
+internal fun Appearance.onScreen(dark:Boolean):Appearance {
+    if (dark || (this[Pigment.BACK] != android.graphics.Color.BLACK && palettes.none { it[Pigment.BACK] == this[Pigment.BACK] })) return this
+    return copy(colors=colors.toMutableList().apply { set(Pigment.BACK.ordinal, 0xffffffff.toInt()) })
+}
+
+@Composable
+internal fun Appearance.screenPreview() = onScreen(LocalVisuals.current.mode.dark(isSystemInDarkTheme()))
 
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
@@ -51,16 +70,24 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(statusBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge()
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme(primary=accent, background=background,
-                surface=Color(0xFF211E2B),onPrimary=background)) {
+            val visuals by model.visuals.collectAsStateWithLifecycle()
+            var previewMode by remember { mutableStateOf<ScreenMode?>(null) }
+            val dark = (previewMode ?: visuals.mode).dark(isSystemInDarkTheme())
+            val view = androidx.compose.ui.platform.LocalView.current
+            DisposableEffect(view,dark) {
+                val bars = androidx.core.view.WindowCompat.getInsetsController(window,view)
+                bars.isAppearanceLightStatusBars = !dark
+                bars.isAppearanceLightNavigationBars = !dark
+                onDispose { }
+            }
+            MaterialTheme(colorScheme = if (dark) nightColors else dayColors) {
                 val screen by model.state.collectAsStateWithLifecycle()
                 val style by model.appearance.collectAsStateWithLifecycle()
-                val visuals by model.visuals.collectAsStateWithLifecycle()
                 CompositionLocalProvider(LocalVisuals provides visuals) {
                     Surface(Modifier.fillMaxSize(),color=background) {
-                        style?.let { theme -> screen?.let { CalendarPage(it,model,theme) } }
+                        style?.let { theme -> screen?.let { CalendarPage(it,model,theme) { previewMode=it } } }
                     }
                 }
             }
@@ -69,7 +96,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance) {
+private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, previewMode:(ScreenMode?)->Unit) {
     val query=local.usnoQuery()
     val scope=rememberCoroutineScope()
     var official by remember(query) { mutableStateOf<Map<chinendar.SkyEvent,Instant>?>(null) }
@@ -77,7 +104,8 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance) 
     var failed by remember(query) { mutableStateOf(false) }
     val s=official?.let { local.withUsno(it) } ?: local
     val visuals=LocalVisuals.current
-    val style=visuals.resolve(base,s.dial)
+    val dark=visuals.mode.dark(isSystemInDarkTheme())
+    val style=visuals.resolve(base,s.dial).onScreen(dark)
     var pillarsOpen by rememberSaveable { mutableStateOf(false) }
     var gallery by rememberSaveable { mutableStateOf(false) }
     var full by rememberSaveable { mutableStateOf(false) }
@@ -109,7 +137,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance) 
         return
     }
     if (gallery) {
-        Gallery(s,base,model,{ gallery=false }) { gallery=false; themes=true }
+        Gallery(s,base,model,previewMode,{ gallery=false }) { gallery=false; themes=true }
         return
     }
     if (themes) {
@@ -151,7 +179,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance) 
                     val ms=if(visuals.animate) 310 else 0
                     (fadeIn(tween(ms))+scaleIn(tween(ms),initialScale=.965f)) togetherWith fadeOut(tween(ms))
                 },label="Calendar") { frame ->
-                LunarFace(frame,desc,visuals.resolve(base,frame.dial),
+                LunarFace(frame,desc,visuals.resolve(base,frame.dial).onScreen(dark),
                     Modifier.size(dialWidth,height),skyTitle,model::select,{ showSky=true },panel, openSettings={ settings=true })
             }
         }
@@ -238,7 +266,7 @@ private fun Header(themes: () -> Unit, edit: () -> Unit, open: () -> Unit) {
             val size = (maxWidth.value / (5.1f * androidx.compose.ui.platform.LocalDensity.current.fontScale))
                 .coerceIn(14f, 25f)
             Text(stringResource(R.string.app_name),fontFamily=FontFamily.SansSerif,
-                fontWeight=FontWeight.Medium,fontSize=size.sp,letterSpacing=.15.sp,color=Color(0xFFFFF1E6))
+                fontWeight=FontWeight.Medium,fontSize=size.sp,letterSpacing=.15.sp,color=MaterialTheme.colorScheme.onBackground)
         }
         TextButton(themes) { Text(stringResource(R.string.themes)) }
         IconButton(onClick=edit) {
@@ -293,11 +321,11 @@ private fun Footer(s: Screen,model: CalendarModel,compact:Boolean) {
             val time = dt.format(DateTimeFormatter.ofPattern("HH:mm"))
             val timeHint = stringResource(R.string.time)
             Text(time,Modifier.semantics { contentDescription = "$timeHint, $time" },fontSize=26.sp)
-            Text(placeLabel(s),maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,fontSize=13.sp,color=Color(0xFFC6BCCD))
+            Text(placeLabel(s),maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,fontSize=13.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
         FilledTonalButton({ model.select(null) },enabled=!s.live,
             colors=ButtonDefaults.filledTonalButtonColors(containerColor=accent,contentColor=background,
-                disabledContainerColor=Color(0xFF2C2331),disabledContentColor=accent)) {
+                disabledContainerColor=MaterialTheme.colorScheme.surfaceContainer,disabledContentColor=accent)) {
             if (s.live) Box(Modifier.size(7.dp).background(accent,CircleShape))
             else Icon(Icons.Default.Refresh,null,Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))

@@ -31,4 +31,6 @@
         <item>Avec empattements</item>
         <item>Gras</item>
     </string-array>
+    <string name="screen_mode">Fond de l’application</string>
+    <string-array name="screen_modes"><item>Clair</item><item>Sombre</item><item>Automatique</item></string-array>
 </resources>

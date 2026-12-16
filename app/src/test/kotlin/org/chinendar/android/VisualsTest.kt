@@ -7,6 +7,31 @@ import org.junit.Test
 import java.time.*
 
 class VisualsTest {
+    @Test fun themedCardsLeaveNightAndPageUntouched() {
+        val shades=palettes.map { theme ->
+            assertSame(theme,theme.infoCard())
+            val light=theme.copy(colors=theme.colors.toMutableList().apply { set(Pigment.BACK.ordinal,-1) })
+            val card=light.infoCard()
+            assertEquals(-1,light[Pigment.BACK])
+            assertNotEquals(-1,card[Pigment.BACK])
+            assertEquals(theme.gradients,card.gradients)
+            card[Pigment.BACK]
+        }
+        assertEquals(palettes.size,shades.distinct().size)
+    }
+
+    @Test fun oldPreferencesDefaultToLightAndOnlySystemFollowsAndroid() {
+        val prefs=mutablePreferencesOf()
+        assertEquals(ScreenMode.LIGHT,prefs.visuals().mode)
+        for (mode in ScreenMode.entries) {
+            val selection=Visuals(night=2,mode=mode)
+            prefs.storeVisuals(selection)
+            assertEquals(selection,prefs.visuals())
+            assertEquals(mode==ScreenMode.DARK,mode.dark(false))
+            assertEquals(mode!=ScreenMode.LIGHT,mode.dark(true))
+        }
+    }
+
     private val now=Instant.parse("2026-12-14T12:00:00Z")
     private val calendar=ChineseCalendar(CalendarConfig(ZoneId.of("Europe/Madrid"),Location(40.4167,-3.7033)))
 
