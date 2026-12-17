@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jAa12RP5gWXRBJgRqT1Ply1rkqBUeXzDe4b935StG7g='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UNFoyRF8Tmphzm38I/ds+23qe8E5tn97atEqGL/l6ZU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Ciclo 60 | Chinendar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203e40;font:15px/1.45 Roboto,system-ui,sans-serif;--pine:#225b58;--brass:#996025;--line:#dce4df}
@@ -179,7 +179,7 @@ function ring(count,selected,r,R){
 }
 function draw(){
  const i=d*12+h,n=Math.floor(d/2),c=calc(d,h),conflict=c.pending
- let center=mode===0?['Día '+(d+1)+' / 60',gz(d),pin(d),nameOf(d),animals[d%12]]:mode===1?['纳音 · Nà Yīn',ny[n],np[n],es[n],'Días '+(2*n+1)+' y '+(2*n+2)]:['灵龟八法 · Llaves',gz(d)+' · '+br[h],span(h),conflict?'Pendiente':'Clave '+c.num,conflict?'de validar':keys[c.num]]
+ let center=mode===0?['Día '+(d+1)+' / 60',gz(d),pin(d),nameOf(d),animals[d%12]]:mode===1?['纳音 · Nà Yīn',ny[n],np[n],es[n],'Días '+(2*n+1)+' y '+(2*n+2)]:['灵龟八法 · Llaves',gz(d)+' · '+br[h],span(h),conflict?'Pendiente':keys[c.num],conflict?'de validar':'']
  $('dial').innerHTML=ring(60,d,175,246)+ring(12,h,110,169)+'<circle r="103" stroke="#be934b" fill="white"/>'+txt(0,-66,center[0],14)+txt(0,-24,center[1],mode===0?44:32,'han')+txt(0,12,center[2],16)+txt(0,40,center[3],Math.min(16,162/center[3].length*1.8),'',650)+txt(0,65,center[4],14)
  updateLabels()
  $('kind').textContent=['Resumen del día','Resumen de Nà Yīn','Resumen de llaves'][mode]
