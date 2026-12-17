@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZMfoXmqxb9rBQ0sTq07WZYJ2M/fHauMQSRwtaKMagNs='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jAa12RP5gWXRBJgRqT1Ply1rkqBUeXzDe4b935StG7g='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Ciclo 60 | Chinendar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203e40;font:15px/1.45 Roboto,system-ui,sans-serif;--pine:#225b58;--brass:#996025;--line:#dce4df}
@@ -80,7 +80,7 @@ body.tablet main,body.tablet:not(.study) main{max-width:1120px}
 
 #study.lockWheel #dial g[data-i]{pointer-events:none;cursor:default}
 #inputs .step{gap:3px}
-#inputs .step button:not(.picker){display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;touch-action:manipulation}
+#inputs .step button:not(.picker){display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:12px;touch-action:manipulation}
 #inputs .step button:not(.picker) svg{margin:0;width:20px;height:20px}
 #inputs .step .picker{border-radius:12px;height:44px;padding:0 28px 0 10px;background-position:right 10px center}
 #inputs .step :disabled{opacity:1;color:#526664;-webkit-text-fill-color:#526664;cursor:default;background-color:#f5f6f6}
@@ -182,11 +182,11 @@ function draw(){
  let center=mode===0?['Día '+(d+1)+' / 60',gz(d),pin(d),nameOf(d),animals[d%12]]:mode===1?['纳音 · Nà Yīn',ny[n],np[n],es[n],'Días '+(2*n+1)+' y '+(2*n+2)]:['灵龟八法 · Llaves',gz(d)+' · '+br[h],span(h),conflict?'Pendiente':'Clave '+c.num,conflict?'de validar':keys[c.num]]
  $('dial').innerHTML=ring(60,d,175,246)+ring(12,h,110,169)+'<circle r="103" stroke="#be934b" fill="white"/>'+txt(0,-66,center[0],14)+txt(0,-24,center[1],mode===0?44:32,'han')+txt(0,12,center[2],16)+txt(0,40,center[3],Math.min(16,162/center[3].length*1.8),'',650)+txt(0,65,center[4],14)
  updateLabels()
- $('kind').textContent=['Resumen del día','Nà Yīn · Sonido asociado','Llaves · Líng Guī Bā Fǎ'][mode]
+ $('kind').textContent=['Resumen del día','Resumen de Nà Yīn','Resumen de llaves'][mode]
  const desc='<p><b>'+gz(d)+' · '+pin(d)+'</b>　'+nameOf(d)+' · '+animals[d%12]+'</p>'
  const hour='<p><b>'+gz(i)+' · '+pin(i)+'</b>　'+nameOf(i)+' · '+animals[h]+'<br>'+span(h)+' h'+(h===0?' · Cruza la medianoche':'')+'</p>'
 
- $('summary').innerHTML=mode===0?'<p>Tronco celeste <b>'+st[d%10]+' '+sp[d%10]+' · '+nameOf(d)+'</b><br>Rama terrestre <b>'+br[d%12]+' '+bp[d%12]+' · '+animals[d%12]+'</b></p><hr style="border:0;border-top:1px solid #d2e1da"><small>Pilar de la hora</small>'+hour:mode===1?desc+'<p><b>'+ny[n]+' · '+np[n]+'</b><br>'+es[n]+'</p><p class="sub">El Nà Yīn corresponde a la pareja de días '+(n*2+1)+' y '+(n*2+2)+'. Puede diferir del movimiento del tronco.</p>':conflict?desc+hour+'<p>Clave pendiente de validar.</p>':desc+hour+'<p>Clave calculada <b>'+c.num+' · '+keys[c.num]+'</b><br>Acoplado <b>'+keys[pairs[c.num]]+'</b></p>'
+ $('summary').innerHTML=mode===0?'<p>Tronco celeste <b>'+st[d%10]+' '+sp[d%10]+' · '+nameOf(d)+'</b><br>Rama terrestre <b>'+br[d%12]+' '+bp[d%12]+' · '+animals[d%12]+'</b></p><hr style="border:0;border-top:1px solid #d2e1da"><small>Pilar de la hora</small>'+hour:mode===1?desc+'<p><b>'+ny[n]+' · '+np[n]+'</b><br>'+es[n]+'</p>':conflict?desc+hour+'<p>Clave pendiente de validar.</p>':desc+hour+'<p><b>'+c.num+' · '+keys[c.num]+'</b><br><b>'+keys[pairs[c.num]]+'</b></p>'
 
  mark('tabs',mode)
 }

@@ -11,8 +11,8 @@ android {
         applicationId = if (providers.gradleProperty("playUpdate").orNull == "true") "es.losnuevecielos.chinendar" else "org.chinendar.android.v3"
         minSdk = 26
         targetSdk = 37
-        versionCode = 10
-        versionName = "3.0.2"
+        versionCode = 11
+        versionName = "3.0.3"
     }
     buildTypes {
         getByName("release") {
