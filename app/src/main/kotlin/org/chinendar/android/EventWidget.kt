@@ -83,7 +83,7 @@ class EventWidget : AppWidgetProvider() {
             val calendar=ChineseCalendar(config)
             val base=Appearance.decode(p[appearanceKey])
             val now=Instant.now()
-            val colors=if(p.visuals().night<0) base.colors else p.visuals().resolve(base,calendar.dial(now)).colors
+            val colors=base.colors
             val open=PendingIntent.getActivity(c,0,Intent(c,MainActivity::class.java),PendingIntent.FLAG_IMMUTABLE)
             val categories=c.resources.getStringArray(R.array.widget_categories)
             val results=mutableMapOf<EventGroup,Upcoming?>()

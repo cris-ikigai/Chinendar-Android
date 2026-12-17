@@ -52,6 +52,18 @@ class ExploreTest {
         assertTrue(branchDetail("子",texts).lines.last().startsWith("23:00 – 01:00"))
         assertEquals(12,"子丑寅卯辰巳午未申酉戌亥".map { branchDetail(it.toString(),texts).art }.distinct().size)
     }
+    @Test fun hoursFollowDialWhilePillarsKeepTraditionalRanges() {
+        val zone=ZoneId.of("Europe/Madrid")
+        for (large in listOf(false,true)) {
+            val dial=ChineseCalendar(CalendarConfig(zone,largeHour=large)).dial(Instant.parse("2026-12-17T18:00:00Z"))
+            val screen=Screen(Options(large=large),zone,dial,false,DeviceFix(FixState.MANUAL))
+            val hour=screen.describeMark(3,dial.rings[3].labels.first(),texts)
+            assertEquals(if(large) "Gallo" else "Perro",hour.title)
+            assertTrue(hour.lines.last().startsWith(if(large) "18:00 – 20:00" else "19:00 – 21:00"))
+            assertEquals("戌",dial.pillars(zone).hour.branchSign.toString())
+            assertEquals(hour,screen.describeMark(2,dial.rings[2].labels.single { it.label==hour.symbol.take(1) },texts))
+        }
+    }
     @Test fun numbers() {
         assertEquals(listOf(1,10,12,20,27,30),listOf("一","十","十二","二十","廿七","三十").map(::numeral))
     }

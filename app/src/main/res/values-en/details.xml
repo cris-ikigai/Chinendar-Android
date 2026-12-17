@@ -82,6 +82,7 @@
         <item>Metal</item>
     </string-array>
     <string name="detail_branch">Earthly branch %1$d</string>
+    <string name="detail_double">double hours</string>
     <string name="detail_traditional">traditional</string>
     <string name="detail_satellite">Earth’s satellite</string>
     <string-array name="planet_literals">

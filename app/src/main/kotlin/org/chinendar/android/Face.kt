@@ -133,14 +133,15 @@ internal fun drawFace(c: Canvas,w: Float,h: Float,d: Dial,style: Appearance,visu
                 fun shadeAt(t: java.time.Instant): Int {
                     val elapsed = java.time.Duration.between(r.startOfDay,t).toNanos()
                     val x = Math.floorMod(elapsed,length)*100f/length
-                    val (a,b) = day.zipWithNext().first { it.second.position >= x }
-                    val ratio = (x-a.position)/(b.position-a.position)
+                    val (a,b) = day.zipWithNext().first { it.second.percent >= x }
+                    val ratio = (x-a.percent)/(b.percent-a.percent)
                     return android.animation.ArgbEvaluator().evaluate(ratio,a.rgb,b.rgb) as Int
                 }
                 listOf(Stop(0,shadeAt(r.startOfHour)),Stop(100,shadeAt(r.endOfHour)))
             } else style.gradients[i].visible
+            val continuous = i==0
             val shader = SweepGradient(w/2,h/2,stops.map { it.rgb }.toIntArray(),
-                stops.map { it.position/100f }.toFloatArray())
+                stops.map { it.percent/100f }.toFloatArray())
             val transform=track.gradientMatrix(w/2,h/2)
             shader.setLocalMatrix(transform)
             val inverse=Matrix()
@@ -154,13 +155,14 @@ internal fun drawFace(c: Canvas,w: Float,h: Float,d: Dial,style: Appearance,visu
                 inverse.mapPoints(sample)
                 val angle=atan2(sample[1]-h/2,sample[0]-w/2)
                 val percent=((angle/(2*PI)+1)%1*100).toFloat()
-                val j=stops.indexOfFirst { it.position>=percent }.coerceAtLeast(1)
+                val j=stops.indexOfFirst { it.percent>=percent }.coerceAtLeast(1)
                 val a=stops[j-1]
                 val b=stops[j]
                 val color=androidx.core.graphics.ColorUtils.blendARGB(a.rgb,b.rgb,
-                    (percent-a.position)/(b.position-a.position))
-                val activeLabel=fraction<ring.progress
-                val background=if (activeLabel) color else androidx.core.graphics.ColorUtils.blendARGB(
+                    (percent-a.percent)/(b.percent-a.percent))
+                val activeLabel=continuous || fraction<ring.progress
+                val background=if (continuous) androidx.core.graphics.ColorUtils.compositeColors(color,style[BACK])
+                    else if (activeLabel) color else androidx.core.graphics.ColorUtils.blendARGB(
                     style[BACK],color,style.shade/100f)
                 return style.legible(style[if (activeLabel) ACTIVE else INACTIVE],4.5,background)
             }
@@ -181,18 +183,28 @@ internal fun drawFace(c: Canvas,w: Float,h: Float,d: Dial,style: Appearance,visu
             }
             p.strokeWidth = band
             p.shader = shader
-            p.alpha = style.shade*255/100
+            p.alpha = if (continuous) 255 else style.shade*255/100
             c.drawPath(track.path,p)
-            val active = track.active(ring.progress)
             p.alpha = 255
-            c.drawPath(active,p)
+            if (!continuous) c.drawPath(track.active(ring.progress),p)
             p.shader = null
             p.color = style[MINOR]
             p.strokeWidth = unit*.002f
             ring.minor.forEach { f -> track.at(c,f) { c.drawLine(0f,band*.29f,0f,band*.5f,p) } }
             p.strokeWidth = unit*.003f
             p.color = style[MAJOR]
-            ring.ticks.forEach { f -> track.at(c,f) { c.drawLine(0f,-band*.51f,0f,band*.51f,p) } }
+            // The hour and quarter names sit on the division itself, as in the Swift dial.
+            val gap = unit*.021f*g.thickness/100*visuals.size/100f + abs(dy)
+            ring.ticks.forEach { f ->
+                val underText = i>=2 && ring.labels.any { it.fraction==f }
+                track.at(c,f) {
+                    if (!underText) c.drawLine(0f,-band*.51f,0f,band*.51f,p)
+                    else if (gap<band*.51f) {
+                        c.drawLine(0f,-band*.51f,0f,-gap,p)
+                        c.drawLine(0f,gap,0f,band*.51f,p)
+                    }
+                }
+            }
             ring.labels.forEach { label ->
                 track.at(c,label.fraction) { flip ->
                     if (flip) c.rotate(180f)
@@ -285,7 +297,7 @@ internal fun drawFace(c: Canvas,w: Float,h: Float,d: Dial,style: Appearance,visu
         if (ink==0) return
     }
     p.shader = LinearGradient(textX,textY-.039f*core,textX,textY+.094f*core,
-        center.map { style.legible(it.rgb,background=style[CENTER]) }.toIntArray(),center.map { it.position/100f }.toFloatArray(),Shader.TileMode.CLAMP)
+        center.map { style.legible(it.rgb,background=style[CENTER]) }.toIntArray(),center.map { it.percent/100f }.toFloatArray(),Shader.TileMode.CLAMP)
     text(d.reading.dateString,textX,textY-core*.009f,min(.065f,.32f/d.reading.dateString.length)*core,Color.argb(ink,255,255,255))
     text(d.reading.timeString,textX,textY+core*.069f,min(.049f,.32f/d.reading.timeString.length)*core,Color.argb(ink,255,255,255))
 }
@@ -297,17 +309,17 @@ private fun drawMoonData(c:Canvas,u:Float,cx:Float,cy:Float,style:Appearance,l:L
     val accent=style.detailTint()
     c.save()
     c.translate(cx,cy+u*.026f*(1-fade))
-    fun label(value:String,x:Float,y:Float,size:Float,width:Float,color:Int,serif:Boolean=false) {
+    fun label(value:String,x:Float,y:Float,size:Float,width:Float,color:Int) {
         p.color=color
         p.alpha=(255*fade).roundToInt().coerceIn(0,255)
         p.style=Paint.Style.FILL
-        p.typeface=if(serif) Typeface.SERIF else Typeface.create("sans-serif-medium",Typeface.NORMAL)
+        p.typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
         p.textSize=size
         p.textSize*=min(1f,width/p.measureText(value))
         c.drawText(value,x,y-(p.ascent()+p.descent())/2,p)
     }
     // Draw text in physical pixels so small-font hinting remains accurate.
-    label(l.phase,0f,.011f*u,.078f*u,.87f*u,text,true)
+    label(l.phase,0f,.011f*u,.078f*u,.87f*u,text)
     label(l.light,0f,.113f*u,.092f*u,.52f*u,accent)
     fun horizon(x:Float,up:Boolean,value:String) {
         c.save()

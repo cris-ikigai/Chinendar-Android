@@ -1,5 +1,5 @@
 <resources>
-    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="launcher_name">Chinendar 3.0</string>
     <string name="app_name">Chinendar</string>
     <string name="settings">Ajustes</string>
     <string name="now">Ahora</string>
@@ -18,7 +18,7 @@
     <string name="global">Mes global</string>
     <string name="global_hint">Usa el instante exacto de la luna nueva para asignar los términos solares.</string>
     <string name="large">Horas dobles</string>
-    <string name="large_hint">Divide el día en doce intervalos de dos horas.</string>
+    <string name="large_hint">En la esfera, 子 pasa de 23:00–01:00 a 00:00–02:00. Los cuatro pilares mantienen el horario tradicional.</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
     <string name="dial">Mes lunar %1$d%2$s, día %3$d. Hora tradicional %4$s. %5$s</string>
@@ -37,7 +37,7 @@
     <string name="hex">Color hexadecimal</string>
     <string name="apply_color">Aplicar</string>
     <string name="failed">No se han podido guardar los colores. Vuelve a intentarlo.</string>
-    <string name="stop">Color %1$d al %2$d por ciento</string>
+    <string name="stop">Color %1$d al %2$s por ciento</string>
     <string-array name="categories"><item>Anillos</item><item>Colores</item><item>Efectos</item><item>Forma</item></string-array>
     <string-array name="rings"><item>Año</item><item>Mes</item><item>Día</item><item>Hora</item><item>Texto central</item></string-array>
     <string-array name="channels"><item>Rojo</item><item>Verde</item><item>Azul</item></string-array>
@@ -135,4 +135,6 @@
     <string name="auto_paused">Hora solar en pausa hasta recibir la ubicación.</string>
     <string name="icon_color">Color de los iconos</string>
     <string name="emblem_auto">Usar el color del tema</string>
+    <string name="study_mode">Modo MTC</string>
+    <string name="study_help">Activa las herramientas especializadas de estudio y cronoacupuntura.</string>
 </resources>

@@ -82,6 +82,7 @@
         <item>Métal</item>
     </string-array>
     <string name="detail_branch">Branche terrestre %1$d</string>
+    <string name="detail_double">heures doubles</string>
     <string name="detail_traditional">traditionnelle</string>
     <string name="detail_satellite">Satellite de la Terre</string>
     <string-array name="planet_literals">

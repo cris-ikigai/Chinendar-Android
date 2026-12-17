@@ -23,7 +23,8 @@ import chinendar.Location
 import java.time.ZoneId
 
 @Composable
-fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> Unit, save: (Options)->Unit) {
+fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> Unit, mtc:Boolean, save: (Options,Boolean)->Unit) {
+    var study by rememberSaveable { mutableStateOf(mtc) }
     val context = LocalContext.current
     val initialLanguage = context.languageTag()
     var language by rememberSaveable { mutableIntStateOf(languageTags.indexOf(initialLanguage).coerceAtLeast(0)) }
@@ -66,6 +67,7 @@ fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> U
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.interface_language))
                 Choice(arrayOf(stringResource(R.string.language_system),"Español","English","简体中文","繁體中文","Français","Deutsch","Português (Portugal)","Português (Brasil)","Italiano"),language) { language=it }
+                Option(R.string.study_mode,R.string.study_help,study){study=it}
                 Text(stringResource(R.string.zone))
                 OutlinedButton({ chooseZone=true },Modifier.fillMaxWidth()) {
                     Text(zone.ifEmpty { stringResource(R.string.system) })
@@ -114,7 +116,7 @@ fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> U
                 TextButton({privacy=true}) { Text(stringResource(R.string.privacy_title)) }
             }
         },
-        confirmButton={ TextButton({ save(Options(zone,if (automatic) initial.location else location,global,apparent && (automatic || location!=null),large,automatic,resolvePlace))
+        confirmButton={ TextButton({ save(Options(zone,if (automatic) initial.location else location,global,apparent && (automatic || location!=null),large,automatic,resolvePlace),study)
             if (languageTags[language]!=initialLanguage) context.changeLanguage(languageTags[language])
         },
             enabled=!error && (!automatic || permitted)) { Text(stringResource(R.string.save)) } },

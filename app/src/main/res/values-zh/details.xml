@@ -82,6 +82,7 @@
         <item>金</item>
     </string-array>
     <string name="detail_branch">第%1$d个地支</string>
+    <string name="detail_double">双小时</string>
     <string name="detail_traditional">传统时辰</string>
     <string name="detail_satellite">地球的卫星</string>
     <string-array name="planet_literals">

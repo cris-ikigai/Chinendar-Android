@@ -1,10 +1,18 @@
-# Chinendar para Android · 2.0
+# Chinendar para Android · 3.0
 
 Adaptación independiente de [Chinendar de Leo Liu](https://github.com/LEOYoon-Tsaw/Chinendar) por Los Nueve Cielos.
 
 **[Versión clásica 1.0](https://github.com/cris-ikigai/Chinendar-Android/tree/main)** · [Guía de la 2.0](docs/V2/GUIA.md) · [Notas para la revisión](docs/V2/README.md) · [Privacidad](PRIVACIDAD.md) · [GPLv3](LICENSE.txt)
 
-Esta rama contiene el desarrollo de la serie 2.0. En la **2.0.2** los animales aparecen dentro de discos de color en las fichas y en los Cuatro Pilares. El símbolo de la Luna comparte aro y grosor de trazo con los planetas.
+## Versión 3.0 en pruebas
+
+La [rama 2.0](https://github.com/cris-ikigai/Chinendar-Android/tree/codex/chinendar-2.0) sigue disponible por separado. Esta versión revisa los anillos horarios, unifica las tipografías e incorpora el tema Gānlù 甘露 con cinco colores y transiciones graduales.
+
+En la esfera, abre el engranaje y elige Ajustes. Activa **Modo MTC** y guarda. Abre el selector Esfera y elige **Ciclo 60**. En Ahora se muestra la hora civil del dispositivo. En Manual puedes explorar los anillos, usar las flechas o elegir el día y la hora en los desplegables. Para volver, pulsa Ciclo 60 y elige Esfera.
+
+El módulo de estudio está en español y funciona localmente. Usa la zona del dispositivo, independientemente de la zona manual del calendario. La sección Llaves es experimental y no se debe utilizar para tomar decisiones clínicas. El día 52 en la hora de la Rata y el día 54 en la hora de la Vaca siguen pendientes de validación.
+
+[Esfera](docs/V3/Esfera.png) · [Galería](docs/V3/Ganlu.png) · [Ciclo 60](docs/V3/Ciclo60.png)
 
 ## Qué cambia respecto a la versión clásica
 
@@ -25,7 +33,7 @@ Usa JDK 17 o el JBR de Android Studio, Android SDK 36 y ANDROID_HOME configurado
 ./gradlew :core:test :app:testDebugUnitTest :app:lintRelease :app:assemblePreview
 ```
 
-La vista previa se instala como `org.chinendar.android.v2` y permite probar los cambios junto a la aplicación de Google Play. La prueba cerrada se actualiza desde Google Play con la misma cuenta que aceptó participar.
+La vista previa se instala como `org.chinendar.android.v3` y permite probar los cambios junto a la aplicación de Google Play. La prueba cerrada se actualiza desde Google Play con la misma cuenta que aceptó participar.
 
 Las capturas muestran la aplicación con ilustraciones de animales adquiridas por separado. Sus vectores quedan fuera del repositorio y de la licencia del código. La compilación pública funciona sin ellos y utiliza caracteres chinos como alternativa. Las claves de firma también son privadas.
 

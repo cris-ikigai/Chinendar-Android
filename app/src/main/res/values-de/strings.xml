@@ -1,5 +1,5 @@
 <resources>
-    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="launcher_name">Chinendar 3.0</string>
     <string name="app_name">Chinendar</string>
     <string name="settings">Einstellungen</string>
     <string name="now">Jetzt</string>
@@ -18,7 +18,7 @@
     <string name="global">Globaler Monat</string>
     <string name="global_hint">Sonnenabschnitte anhand des genauen Neumondzeitpunkts zuordnen.</string>
     <string name="large">Doppelstunden</string>
-    <string name="large_hint">Den Tag in zwölf Abschnitte zu je zwei Stunden einteilen.</string>
+    <string name="large_hint">Auf dem Zifferblatt wechselt 子 von 23:00–01:00 auf 00:00–02:00. Die vier Säulen behalten die traditionellen Zeiten bei.</string>
     <string name="save">Speichern</string>
     <string name="cancel">Abbrechen</string>
     <string name="dial">Mondmonat %1$d%2$s, Tag %3$d. Traditionelle Zeit %4$s. %5$s</string>
@@ -37,7 +37,7 @@
     <string name="hex">Hex-Farbcode</string>
     <string name="apply_color">Anwenden</string>
     <string name="failed">Farben konnten nicht gespeichert werden. Versuche es erneut.</string>
-    <string name="stop">Farbe %1$d bei %2$d Prozent</string>
+    <string name="stop">Farbe %1$d bei %2$s Prozent</string>
     <string-array name="categories">
         <item>Ringe</item>
         <item>Farben</item>

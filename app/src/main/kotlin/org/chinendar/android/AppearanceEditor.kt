@@ -52,7 +52,7 @@ fun AppearanceEditor(dial: Dial, description: String, original: Appearance, mode
             val wide = maxWidth > maxHeight && maxWidth > 500.dp
             val h = if (wide) minOf(maxHeight*.95f,maxWidth*.46f) else minOf(320.dp,maxHeight*.38f,maxWidth)
             val preview = @Composable {
-                Face(dial,description,draft.screenPreview(),Modifier.size(h*396/484,h))
+                Face(dial,description,draft.seasonal(dial).screenPreview(),Modifier.size(h*396/484,h))
             }
             val panel = @Composable {
                 Column(Modifier.widthIn(max=530.dp).fillMaxHeight().padding(horizontal=14.dp)) {
@@ -71,8 +71,8 @@ fun AppearanceEditor(dial: Dial, description: String, original: Appearance, mode
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical=8.dp)) {
                             val update: (Appearance)->Unit = { raw=it.encode() }
                             when (tab) {
-                                0 -> GradientPanel(draft,update)
-                                1 -> ColorsPanel(draft,update)
+                                0 -> GradientPanel(draft,dial,update)
+                                1 -> ColorsPanel(draft,dial,update)
                                 3 -> ShapePanel(draft.geometry) { update(draft.copy(geometry=it)) }
                                 else -> {
                                     Percent(stringResource(R.string.shade),draft.shade) { update(draft.copy(shade=it)) }
@@ -117,12 +117,12 @@ internal fun Choice(labels: Array<String>, index: Int, change: (Int)->Unit) {
 }
 
 @Composable
-private fun ColorsPanel(style: Appearance, update: (Appearance)->Unit) {
+private fun ColorsPanel(style: Appearance, dial: Dial, update: (Appearance)->Unit) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     val labels = stringArrayResource(R.array.pigments)
     Choice(arrayOf(stringResource(R.string.icon_color)) + labels,index) { index=it }
     if (index == 0) {
-        val preview = style.screenPreview().infoCard()
+        val preview = style.seasonal(dial).screenPreview().infoCard()
         val rgb = preview.emblemColor()
         val auto = style.iconTint == null
         fun set(color: Int?) = update(style.copy(iconTint=color))
@@ -158,7 +158,7 @@ private fun ColorsPanel(style: Appearance, update: (Appearance)->Unit) {
 }
 
 @Composable
-private fun GradientPanel(style: Appearance, update: (Appearance)->Unit) {
+private fun GradientPanel(style: Appearance, dial: Dial, update: (Appearance)->Unit) {
     var ring by rememberSaveable { mutableIntStateOf(0) }
     var selected by rememberSaveable { mutableIntStateOf(0) }
     Choice(stringArrayResource(R.array.rings),ring) { ring=it; selected=0 }
@@ -166,19 +166,26 @@ private fun GradientPanel(style: Appearance, update: (Appearance)->Unit) {
         Toggle(stringResource(R.string.follow),style.autoHour) { update(style.copy(autoHour=it)) }
         if (style.autoHour) return
     }
-    val g = style.gradients[ring]
+    val g = if (ring==0 && style.annualMode==AnnualMode.ORIGINAL) style.seasonal(dial).gradients[0] else style.gradients[ring]
     fun change(value: Gradient) {
         update(style.copy(gradients=style.gradients.toMutableList().apply { set(ring,value) }))
+    }
+    if (ring==0) {
+        Choice(stringArrayResource(R.array.annual_modes),style.annualMode.ordinal) {
+            selected=0
+            update(style.selectYear(AnnualMode.entries[it]))
+        }
     }
     val last = g.stops.lastIndex
     val i = selected.coerceIn(0,if (g.loop) last-1 else last)
     val stop = g.stops[i]
-    val brush = Brush.horizontalGradient(*g.visible.map { it.position/100f to Color(it.rgb) }.toTypedArray())
+    val brush = Brush.horizontalGradient(*g.visible.map { it.percent/100f to Color(it.rgb) }.toTypedArray())
     Box(Modifier.fillMaxWidth().padding(vertical=8.dp).height(18.dp).clip(CircleShape).background(brush))
+    if (ring==0 && style.annualMode!=AnnualMode.CUSTOM) return
     Row(verticalAlignment=Alignment.CenterVertically) {
         Row(Modifier.weight(1f).horizontalScroll(rememberScrollState())) {
             g.stops.take(if (g.loop) last else last+1).forEachIndexed { n,s ->
-                val label = stringResource(R.string.stop,n+1,s.position)
+                val label = stringResource(R.string.stop,n+1,s.coordinate)
                 IconButton({ selected=n },Modifier.semantics { contentDescription=label; this.selected=n==i }) {
                     Box(Modifier.size(38.dp).border(if (n==i) 2.dp else 1.dp,
                         if (n==i) Color.White else Color.Gray,CircleShape).padding(4.dp).background(Color(s.rgb),CircleShape))
@@ -196,9 +203,12 @@ private fun GradientPanel(style: Appearance, update: (Appearance)->Unit) {
         },enabled=i in 1 until last) { Icon(Icons.Default.Delete,stringResource(R.string.remove)) }
     }
     if (i in 1 until last) {
-        Percent(stringResource(R.string.position),stop.position,g.stops[i-1].position+1,g.stops[i+1].position-1) {
-            change(g.change(i,stop.copy(position=it)))
-        }
+        val title = stringResource(R.string.position)
+        val min = g.stops[i-1].position+1f
+        val max = g.stops[i+1].position-.5f
+        Text("$title · ${stop.coordinate} %",Modifier.padding(top=8.dp))
+        Slider(stop.percent,{ change(g.change(i,stop.copy(percent=(it*2).roundToInt()/2f))) },
+            Modifier.semantics { contentDescription=title },valueRange=min..max)
     }
     Picker(stop.rgb) { change(g.change(i,stop.copy(rgb=it))) }
     if (ring!=4) Toggle(stringResource(R.string.cycle),g.loop) {

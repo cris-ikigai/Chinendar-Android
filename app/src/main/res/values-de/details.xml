@@ -82,6 +82,7 @@
         <item>Metall</item>
     </string-array>
     <string name="detail_branch">Erdzweig %1$d</string>
+    <string name="detail_double">Doppelstunden</string>
     <string name="detail_traditional">traditionell</string>
     <string name="detail_satellite">Erdtrabant</string>
     <string-array name="planet_literals">

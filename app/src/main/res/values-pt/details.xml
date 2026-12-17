@@ -82,6 +82,7 @@
         <item>Metal</item>
     </string-array>
     <string name="detail_branch">Ramo terrestre %1$d</string>
+    <string name="detail_double">horas duplas</string>
     <string name="detail_traditional">tradicional</string>
     <string name="detail_satellite">Satélite da Terra</string>
     <string-array name="planet_literals">

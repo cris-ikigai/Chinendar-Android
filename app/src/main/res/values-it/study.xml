@@ -1,0 +1,6 @@
+<resources>
+    <string name="study_mode">Modalità MTC</string>
+    <string name="study_help">Attiva gli strumenti specializzati per lo studio e la cronoagopuntura.</string>
+    <string name="study_dial">Quadrante</string>
+    <string name="study_cycle">Ciclo 60</string>
+</resources>

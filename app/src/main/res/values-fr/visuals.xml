@@ -2,11 +2,6 @@
     <string name="gallery">Galerie</string>
     <string name="base_theme">Thème de base</string>
     <string name="present_style">Actuel</string>
-    <string name="solar_theme">Changer au crépuscule</string>
-    <string name="solar_info">Choisissez un thème de nuit. Le thème de base revient au lever du Soleil.</string>
-    <string name="needs_sun">Activez la localisation dans les paramètres. Sinon, le thème de base reste actif.</string>
-    <string name="show_day">Aperçu du thème de base</string>
-    <string name="show_night">Aperçu du thème de nuit</string>
     <string name="dial_font">Caractères du cadran</string>
     <string name="glyph_size">Taille · %1$d %%</string>
     <string name="simplified">Chinois simplifié</string>
@@ -17,7 +12,7 @@
     <string name="face_widget">Widget du cadran</string>
     <string name="face_help">Cadran Chinendar avec l’heure actuelle et votre thème. Touchez pour ouvrir le calendrier.</string>
     <string name="live_dial">Fond d’écran animé</string>
-    <string name="no_wallpaper">Recherchez Chinendar 2.0 dans les fonds d’écran animés de votre appareil.</string>
+    <string name="no_wallpaper">Recherchez Chinendar 3.0 dans les fonds d’écran animés de votre appareil.</string>
     <string-array name="palettes">
         <item>Classique</item>
         <item>Jade</item>
@@ -25,6 +20,7 @@
         <item>Pivoine</item>
         <item>Ambre</item>
         <item>Brume</item>
+        <item>Gānlù 甘露</item>
     </string-array>
     <string-array name="fonts">
         <item>Original</item>
@@ -33,4 +29,5 @@
     </string-array>
     <string name="screen_mode">Fond de l’application</string>
     <string-array name="screen_modes"><item>Clair</item><item>Sombre</item><item>Automatique</item></string-array>
+    <string-array name="annual_modes"><item>Original</item><item>Saisonnier</item><item>Personnalisé</item></string-array>
 </resources>

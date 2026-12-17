@@ -246,6 +246,8 @@ class ChineseCalendar(val config: CalendarConfig, private val sky: Ephemeris = d
         return candidates.filter { it.instant>after && it.instant<=MAX }.minByOrNull { it.instant }
     }
 
+    private fun Ring.withOrigin() = if (ticks.firstOrNull()==0f) this else copy(ticks=listOf(0f)+ticks)
+
     fun dial(input: Instant): Dial {
         val r = at(input)
         val t = r.instant
@@ -271,31 +273,62 @@ class ChineseCalendar(val config: CalendarConfig, private val sky: Ephemeris = d
             SolarSystem.illumination(t),full<nextMoon)
         val month = if (config.globalMonth) Scale(moon,nextMoon) else Scale(r.monthStart,r.nextMonthStart)
         val firstDay = startOfDay(month.from)
+        val nextFirstDay = if (config.globalMonth) startOfDay(month.until) else month.until
         val dayLabels = mutableListOf<Pair<Instant,String>>()
         var date = firstDay
         while (date < month.until) {
-            val day = days(firstDay,date)+1
+            val day = if (date == nextFirstDay) 1 else days(firstDay,date)+1
             dayLabels += date to if (day > 30) "一" else ChineseText.number(day)
             date = startOfDay(date.plusSeconds(129600))
         }
         dayLabels += month.until to ""
         val day = Scale(r.startOfDay,r.nextDay)
         val hour = Scale(r.startOfHour,r.endOfHour)
-        val hours = mutableListOf<Pair<Instant,String>>()
-        var h = r.startOfDay
-        while (h < r.nextDay) {
-            val clock = clockAt(h.plusSeconds(1),r.startOfDay,r.nextDay)
-            val branch = "子丑寅卯辰巳午未申酉戌亥"[((clock.time.hour+1)/2)%12]
-            hours += h to branch.toString()
-            h = clock.end
+        // Use the same elapsed-hour sequence as clockAt, including DST and solar rounding.
+        val hours = mutableListOf<Mark>()
+        val divisions = mutableListOf<Float>()
+        val names = mutableMapOf<Instant,String>()
+        val step = if (longitude == null) 3600.0 else
+            (r.nextDay.referenceSeconds()-r.startOfDay.referenceSeconds())/24
+        var position = r.startOfDay.referenceSeconds()-2*step
+        var previous = -1
+        var previousName = ""
+        val branches = "子丑寅卯辰巳午未申酉戌亥"
+        for (i in -2..28) {
+            val tick = fromReference(position)
+            position += step
+            val h = if (longitude == null) tick.atZone(config.zone).hour else Math.floorMod(i,24)
+            val group = h/2
+            val name = if (config.largeHour) branches[group].toString()
+                else branches[((h+1)/2)%12].toString() + if (h%2==0) "正" else "初"
+            if (name != previousName) {
+                if (day.inside(tick)) divisions += day.position(tick)
+                if (hour.inside(tick)) names[tick] = name
+            }
+            if (group != previous && day.inside(tick)) {
+                val range = clockAt(tick.plusSeconds(1),r.startOfDay,r.nextDay)
+                hours += Mark(day.position(tick),branches[group].toString(),range.start,range.end)
+            }
+            previous = group
+            previousName = name
         }
-        hours += r.nextDay to ""
         fun grid(step: Long) = generateSequence(r.startOfDay.minusSeconds(5184)) { it.plusSeconds(step) }
             .takeWhile { it < maxOf(r.nextDay,r.endOfHour) }.toList()
         val quarters = grid(864)
-        val ticks = listOf(r.startOfHour) + quarters.filter {
+        val ticks = (names.keys + quarters.filter {
             it > r.startOfHour.plusSeconds(16) && it < r.endOfHour.minusSeconds(16)
-        } + r.endOfHour
+        }).sorted()
+        val fractions = mutableListOf<Mark>()
+        var count = 1
+        for ((i,x) in ticks.withIndex()) {
+            val end = ticks.getOrNull(i+1) ?: hour.until
+            val label = names[x]?.also { count=1 } ?: run {
+                val number = ChineseText.number(count++)
+                val gap = min(hour.position(x)-hour.position(ticks.getOrNull(i-1) ?: hour.from),hour.position(end)-hour.position(x))
+                number.takeIf { gap > .03f }
+            }
+            if (label != null) fractions += Mark(hour.position(x),label,x,end)
+        }
         val monthRing = month.ring(t,dayLabels,emptyList(),events)
         val daysWithPhase = monthRing.labels.map { mark ->
             val midpoint = mark.midpoint
@@ -304,10 +337,12 @@ class ChineseCalendar(val config: CalendarConfig, private val sky: Ephemeris = d
             mark.copy(nextFull=next,waxing=next!=null && (new==null || next<new))
         }
         return Dial(r,annual.marks(terms),listOf(
-            annual.ring(t,edges,phases.filter { it.second=="望" }.map { it.first }),
-            monthRing.copy(labels=daysWithPhase),
-            day.ring(t,hours,quarters,events),
-            hour.ring(t,ticks.mapIndexed { i,x -> x to ChineseText.number(i) },grid(144),events)
+            annual.ring(t,edges,phases.filter { it.second=="望" }.map { it.first }).withOrigin(),
+            monthRing.copy(labels=daysWithPhase).withOrigin(),
+            Ring(day.position(t),divisions,hours,quarters.filter(day::inside).map(day::position),day.marks(events),day.from,day.until),
+            Ring(hour.position(t),ticks.map(hour::position),fractions,
+                grid(144).filter { hour.inside(it) && it !in ticks }.map(hour::position),
+                hour.marks(events),hour.from,hour.until)
         ),Scale(moon,nextMoon).position(t),skyCalculator.calculate(r,annual),lunar)
     }
 }

@@ -160,6 +160,22 @@ class CalendarTest {
         }
     }
 
+    @Test fun swiftRingBoundaries() {
+        val zone=ZoneId.of("Europe/Madrid")
+        val t=Instant.parse("2026-12-17T18:00:00Z")
+        for (large in listOf(false,true)) {
+            val d=ChineseCalendar(CalendarConfig(zone,globalMonth=true,largeHour=large)).dial(t)
+            assertEquals(0f,d.rings[0].ticks.first())
+            assertEquals(0f,d.rings[1].ticks.first())
+            assertEquals("一",d.rings[1].labels.last().label)
+            assertEquals("子丑寅卯辰巳午未申酉戌亥",d.rings[2].labels.joinToString("") { it.label })
+            assertEquals(if(large) 12 else 24,d.rings[2].ticks.size)
+            val marks=d.rings[3].labels
+            assertEquals(if(large) "酉一二三四五六七八" else "戌初一二三四戌正一二三四",marks.joinToString("") { it.label })
+            if (!large) assertEquals(.5f,marks[5].fraction)
+        }
+    }
+
     @Test fun dialPositions() {
         for (global in listOf(false,true)) for (apparent in listOf(false,true)) {
             val engine = ChineseCalendar(calendar.config.copy(globalMonth=global,apparentTime=apparent))

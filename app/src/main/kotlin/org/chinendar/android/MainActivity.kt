@@ -35,6 +35,11 @@ import kotlinx.coroutines.launch
 
 private val accent:Color @Composable get() = MaterialTheme.colorScheme.primary
 private val background:Color @Composable get() = MaterialTheme.colorScheme.background
+private val interfaceType = Typography().let { base ->
+    val heading = base.titleLarge.copy(fontFamily=FontFamily.SansSerif,
+        fontWeight=FontWeight.Medium,letterSpacing=.15.sp,fontSize=22.sp)
+    base.copy(titleLarge=heading,headlineSmall=heading)
+}
 private val dayColors = lightColorScheme(
     primary=Color(0xFF913C25), onPrimary=Color.White,
     background=Color.White, onBackground=Color(0xFF231F28),
@@ -82,7 +87,7 @@ class MainActivity : ComponentActivity() {
                 bars.isAppearanceLightNavigationBars = !dark
                 onDispose { }
             }
-            MaterialTheme(colorScheme = if (dark) nightColors else dayColors) {
+            MaterialTheme(colorScheme = if (dark) nightColors else dayColors, typography=interfaceType) {
                 val screen by model.state.collectAsStateWithLifecycle()
                 val style by model.appearance.collectAsStateWithLifecycle()
                 CompositionLocalProvider(LocalVisuals provides visuals) {
@@ -114,6 +119,14 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
     var showSky by rememberSaveable { mutableStateOf(false) }
     var themes by rememberSaveable { mutableStateOf(false) }
     var editor by rememberSaveable { mutableStateOf(false) }
+    val contextMtc=LocalContext.current
+    val prefsMtc=remember(contextMtc){ contextMtc.getSharedPreferences("study",0) }
+    var mtc by remember { mutableStateOf(prefsMtc.getBoolean("mtc",false)) }
+    var cycle by rememberSaveable { mutableStateOf(false) }
+    if(mtc && cycle){
+        CycleScreen(dark) { cycle=false }
+        return
+    }
     var settings by rememberSaveable { mutableStateOf(false) }
     if (showSky) SkyPanel(s,style,pending,failed,{
         if(query!=null && !pending) scope.launch {
@@ -128,7 +141,12 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
             } finally { pending=false }
         }
     },{ showSky=false }) { showSky=false; settings=true }
-    if (settings) Settings(s.options,s.fix,model::refreshLocation,{ settings=false }) { model.save(it); settings=false }
+    if (settings) Settings(s.options,s.fix,model::refreshLocation,{ settings=false },mtc) { options,enabled ->
+        prefsMtc.edit().putBoolean("mtc",enabled).apply()
+        mtc=enabled
+        model.save(options)
+        settings=false
+    }
     val r = s.dial.reading
     val desc = stringResource(R.string.dial,r.date.month,if (r.date.leap) stringResource(R.string.leap) else "",
         r.date.day,r.timeString,r.dateString)
@@ -193,7 +211,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
         }
         val controls = @Composable {
             Column(horizontalAlignment=Alignment.CenterHorizontally) {
-                Header({ gallery=true },{ editor=true }) { settings=true }
+                Header(mtc,{cycle=true},{ gallery=true },{ editor=true }) { settings=true }
                 DateBar(s,model)
                 if (pillarsOpen) PillarPanel(values,style,r.dateString) { pillarsOpen=false }
                 else if (!wide) Box(
@@ -258,21 +276,26 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
 }
 
 @Composable
-private fun Header(themes: () -> Unit, edit: () -> Unit, open: () -> Unit) {
+private fun Header(mtc:Boolean,cycle:()->Unit,themes: () -> Unit, edit: () -> Unit, open: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start=12.dp),verticalAlignment=Alignment.CenterVertically) {
         if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp<300)
             Spacer(Modifier.weight(1f))
         else BoxWithConstraints(Modifier.weight(1f)) {
             val size = (maxWidth.value / (5.1f * androidx.compose.ui.platform.LocalDensity.current.fontScale))
-                .coerceIn(14f, 25f)
-            Text(stringResource(R.string.app_name),fontFamily=FontFamily.SansSerif,
-                fontWeight=FontWeight.Medium,fontSize=size.sp,letterSpacing=.15.sp,color=MaterialTheme.colorScheme.onBackground)
+                .coerceIn(14f, 22f)
+            Text(stringResource(R.string.app_name),style=MaterialTheme.typography.titleLarge,
+                fontSize=size.sp,color=MaterialTheme.colorScheme.onBackground)
         }
-        TextButton(themes) { Text(stringResource(R.string.themes)) }
-        IconButton(onClick=edit) {
-            Icon(Icons.Default.Edit,stringResource(R.string.appearance),tint=accent)
+        if(mtc) CyclePicker(false,cycle)
+        Box {
+            var expanded by remember { mutableStateOf(false) }
+            IconButton(onClick={expanded=true}) { Icon(Icons.Default.Settings,stringResource(R.string.settings),tint=accent) }
+            DropdownMenu(expanded,{expanded=false}) {
+                for((id,action) in listOf(R.string.themes to themes,R.string.appearance to edit,R.string.settings to open)){
+                    DropdownMenuItem(text={Text(stringResource(id))},onClick={expanded=false;action()})
+                }
+            }
         }
-        IconButton(onClick=open) { Icon(Icons.Default.Settings,stringResource(R.string.settings),tint=accent) }
     }
 }
 

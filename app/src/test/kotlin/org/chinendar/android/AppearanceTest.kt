@@ -4,6 +4,21 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AppearanceTest {
+    @Test fun annualModesPreserveEachPaletteAndCustomEdits() {
+        for (base in palettes) {
+            val seasonal = base.selectYear(AnnualMode.SEASONAL)
+            assertEquals(annualColors(true),seasonal.gradients.first())
+            assertEquals(base.gradients.drop(1),seasonal.gradients.drop(1))
+            assertEquals(base,Appearance.decode(seasonal.encode()).selectYear(AnnualMode.ORIGINAL))
+            val custom = seasonal.selectYear(AnnualMode.CUSTOM).copy(iconTint=-123)
+            val edited = custom.copy(gradients=listOf(custom.gradients.first().insert().first)+custom.gradients.drop(1))
+            val restored = Appearance.decode(edited.selectYear(AnnualMode.ORIGINAL).encode())
+            assertEquals(base.gradients,restored.gradients)
+            val exported = ThemeJson.parse(ThemeJson.export(restored.selectYear(AnnualMode.SEASONAL)))
+            assertEquals(edited,exported.selectYear(AnnualMode.CUSTOM))
+        }
+    }
+
     @Test fun sharedIconColorSurvivesExport() {
         val base = Appearance()
         assertNull(Appearance.decode(base.encode()).iconTint)

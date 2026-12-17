@@ -1,5 +1,5 @@
 <resources>
-    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="launcher_name">Chinendar 3.0</string>
     <string name="app_name">Chinendar</string>
     <string name="settings">Configurações</string>
     <string name="now">Agora</string>
@@ -18,7 +18,7 @@
     <string name="global">Mês global</string>
     <string name="global_hint">Atribuir os termos solares com base no instante exato da lua nova.</string>
     <string name="large">Horas duplas</string>
-    <string name="large_hint">Dividir o dia em doze períodos de duas horas.</string>
+    <string name="large_hint">No mostrador, 子 passa das 23:00–01:00 para as 00:00–02:00. Os quatro pilares mantêm o horário tradicional.</string>
     <string name="save">Salvar</string>
     <string name="cancel">Cancelar</string>
     <string name="dial">Mês lunar %1$d%2$s, dia %3$d. Hora tradicional %4$s. %5$s</string>
@@ -37,7 +37,7 @@
     <string name="hex">Cor hexadecimal</string>
     <string name="apply_color">Aplicar</string>
     <string name="failed">Não foi possível salvar as cores. Tente novamente.</string>
-    <string name="stop">Cor %1$d a %2$d por cento</string>
+    <string name="stop">Cor %1$d a %2$s por cento</string>
     <string-array name="categories">
         <item>Anéis</item>
         <item>Cores</item>

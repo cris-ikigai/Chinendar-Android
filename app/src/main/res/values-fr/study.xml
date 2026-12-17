@@ -1,0 +1,6 @@
+<resources>
+    <string name="study_mode">Mode MTC</string>
+    <string name="study_help">Active les outils spécialisés pour l’étude et la chronoacupuncture.</string>
+    <string name="study_dial">Cadran</string>
+    <string name="study_cycle">Cycle 60</string>
+</resources>

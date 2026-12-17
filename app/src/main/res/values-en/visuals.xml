@@ -2,11 +2,6 @@
     <string name="gallery">Gallery</string>
     <string name="base_theme">Base theme</string>
     <string name="present_style">Current</string>
-    <string name="solar_theme">Switch at dusk</string>
-    <string name="solar_info">Choose a night theme. The base theme returns at sunrise.</string>
-    <string name="needs_sun">Enable location in Settings. Without it, the base theme stays active.</string>
-    <string name="show_day">Preview base theme</string>
-    <string name="show_night">Preview night theme</string>
     <string name="dial_font">Dial characters</string>
     <string name="glyph_size">Size · %1$d %%</string>
     <string name="simplified">Simplified Chinese</string>
@@ -17,7 +12,7 @@
     <string name="face_widget">Dial widget</string>
     <string name="face_help">Chinendar dial with the current time and your theme. Tap to open the calendar.</string>
     <string name="live_dial">Live wallpaper</string>
-    <string name="no_wallpaper">Look for Chinendar 2.0 in the live wallpapers on your device.</string>
+    <string name="no_wallpaper">Look for Chinendar 3.0 in the live wallpapers on your device.</string>
     <string-array name="palettes">
         <item>Classic</item>
         <item>Jade</item>
@@ -25,6 +20,7 @@
         <item>Peony</item>
         <item>Amber</item>
         <item>Mist</item>
+        <item>Gānlù 甘露</item>
     </string-array>
     <string-array name="fonts">
         <item>Original</item>
@@ -33,4 +29,5 @@
     </string-array>
     <string name="screen_mode">App background</string>
     <string-array name="screen_modes"><item>Light</item><item>Dark</item><item>Automatic</item></string-array>
+    <string-array name="annual_modes"><item>Original</item><item>Seasonal</item><item>Custom</item></string-array>
 </resources>

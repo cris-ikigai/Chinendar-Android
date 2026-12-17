@@ -1,0 +1,6 @@
+<resources>
+    <string name="study_mode">中醫模式</string>
+    <string name="study_help">啟用專業學習和時間針灸工具。</string>
+    <string name="study_dial">錶盤</string>
+    <string name="study_cycle">六十甲子</string>
+</resources>

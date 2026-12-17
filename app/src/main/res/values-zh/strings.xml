@@ -1,5 +1,5 @@
 <resources>
-    <string name="launcher_name">Chinendar 2.0</string>
+    <string name="launcher_name">Chinendar 3.0</string>
     <string name="app_name">Chinendar</string>
     <string name="settings">设置</string>
     <string name="now">现在</string>
@@ -18,7 +18,7 @@
     <string name="global">全球月</string>
     <string name="global_hint">根据朔的准确时刻确定节气所属月份。</string>
     <string name="large">时辰</string>
-    <string name="large_hint">将一天分为十二个时辰，每个时辰两小时。</string>
+    <string name="large_hint">表盘上的子时从 23:00–01:00 改为 00:00–02:00。四柱仍按传统时辰计算。</string>
     <string name="save">保存</string>
     <string name="cancel">取消</string>
     <string name="dial">农历%2$s%1$d月%3$d日，传统时间%4$s。%5$s</string>
@@ -37,7 +37,7 @@
     <string name="hex">十六进制颜色</string>
     <string name="apply_color">应用</string>
     <string name="failed">无法保存颜色，请重试。</string>
-    <string name="stop">第%1$d种颜色，位置为百分之%2$d</string>
+    <string name="stop">第%1$d种颜色，位置为百分之%2$s</string>
     <string-array name="categories">
         <item>圆环</item>
         <item>颜色</item>

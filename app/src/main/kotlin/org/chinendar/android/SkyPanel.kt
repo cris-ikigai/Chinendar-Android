@@ -73,7 +73,7 @@ private fun SkyRow(label: String, value: String, color: Int) {
         verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
         Dot(color)
         Text(label,Modifier.weight(1f))
-        Text(value,fontFamily=FontFamily.Monospace)
+        Text(value,fontFamily=FontFamily.SansSerif)
     }
 }
 

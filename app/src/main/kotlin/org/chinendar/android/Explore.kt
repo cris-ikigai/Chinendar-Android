@@ -24,14 +24,15 @@ internal fun android.content.res.Resources.detailText() = DetailText(
     getStringArray(R.array.planet_literals).toList(),::getString
 )
 
-internal fun branchDetail(symbol:String,t:DetailText):Detail {
+internal fun branchDetail(symbol:String,t:DetailText,large:Boolean=false):Detail {
     val n=branches.indexOf(symbol)
     val movement=t.movements[listOf(0,1,2,2,1,3,3,1,4,4,1,0)[n]]
     fun hour(h:Int)=(h%24).toString().padStart(2,'0')+":00"
+    val start=2*n+if (large) 0 else 23
     return Detail("$symbol · ${readings[n]}",t.animals[n],listOf(
         t.format(R.string.detail_branch,n+1),
         movement+" · "+t.text(if(n%2==0) R.string.detail_yang else R.string.detail_yin),
-        hour(2*n+23)+" – "+hour(2*n+1)+" · "+t.text(R.string.detail_traditional)),n)
+        hour(start)+" – "+hour(start+2)+" · "+t.text(if (large) R.string.detail_double else R.string.detail_traditional)),n)
 }
 
 private val planetSymbols="月 水星 金星 火星 木星 土星".split(' ')
@@ -82,8 +83,10 @@ internal fun Screen.describeMark(i:Int,m:Mark,t:DetailText):Detail {
                 "$phase · ${(light*100).roundToInt()} %",
                 t.text(R.string.detail_next_full), (m.nextFull?.format("dd/MM HH:mm") ?: "—")))
         }
-        2 -> branchDetail(s,t)
-        else -> Detail(s,t.format(R.string.detail_fraction,numeral(s)),listOf(m.start.format("HH:mm:ss")+" – "+m.end.format("HH:mm:ss"),zone.id))
+        2 -> branchDetail(s,t,dial.reading.largeHour)
+        3 -> if (s.first() in branches) branchDetail(s.take(1),t,dial.reading.largeHour)
+             else Detail(s,t.format(R.string.detail_fraction,numeral(s)),listOf(m.start.format("HH:mm:ss")+" – "+m.end.format("HH:mm:ss"),zone.id))
+        else -> error("Unknown ring $i")
     }
 }
 
@@ -107,7 +110,7 @@ internal class DialTouch(val g:Geometry,width:Float,height:Float) {
         val center=origin+Offset(bounds.first/2+u*g.centerX/1000,bounds.second/2+u*g.centerY/1000)
         val rel=(p-center)/core
         if(abs(rel.x)<.16f && rel.y in -.044f.. .107f) {
-            if(rel.y>.03f) return branchDetail(d.reading.timeString.take(1),t)
+            if(rel.y>.03f) return branchDetail(d.reading.timeString.take(1),t,d.reading.largeHour)
             return Detail(d.reading.dateString,t.format(R.string.detail_lunar_day,d.reading.date.day),listOf(
                 s.dateTime.format(DateTimeFormatter.ofPattern("dd/MM/yyyy · HH:mm")),
                 t.phases[phaseIndex(d.moon.illumination,d.moon.waxing)]+" · ${(d.moon.illumination*100).roundToInt()} %",

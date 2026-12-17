@@ -67,28 +67,30 @@ internal fun Appearance.emblemColor(): Int {
 internal fun drawEmblem(canvas:Canvas, path:Path, animal:Boolean, color:Int, paper:Int, scale:Float) {
     val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color=color
-        style=if(animal) Paint.Style.FILL else Paint.Style.STROKE
+        style=if(animal && Color.luminance(paper) >= .5f) Paint.Style.FILL else Paint.Style.STROKE
         strokeWidth=max(EMBLEM_RING,1.25f/scale)
         strokeJoin=Paint.Join.ROUND
         strokeCap=Paint.Cap.ROUND
     }
     canvas.drawCircle(236f,236f,224.65f,paint)
-    if(animal) paint.color=paper else paint.strokeWidth=PLANET_STROKE
+    if (animal) {
+        if (paint.style == Paint.Style.FILL) paint.color=paper
+        paint.style=Paint.Style.FILL
+    } else paint.strokeWidth=PLANET_STROKE
     canvas.drawPath(path,paint)
 }
 
 internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,simple:Boolean, emblem:Path? = null) {
     val u=min(w,h)
     val p=Paint(Paint.ANTI_ALIAS_FLAG)
-    p.color=style[Pigment.BACK]
     val radius=u*style.geometry.rounding/200
-    c.drawRoundRect(0f,0f,w,h,radius,radius,p)
     val ink=style.cardInk()
-    p.color=style.detailTint()
-    val tint=p.color
-    p.style=Paint.Style.STROKE
-    p.strokeWidth=u*.003f
-    val edge=u*.01f
+    val tint=style.detailTint()
+    // 3 px at the approved 340 px reference width. Paint inward to avoid a halo.
+    val edge=u*3f/340f
+    p.color=tint
+    c.drawRoundRect(0f,0f,w,h,radius,radius,p)
+    p.color=style[Pigment.BACK]
     c.drawRoundRect(edge,edge,w-edge,h-edge,max(0f,radius-edge),max(0f,radius-edge),p)
     c.translate(w/2,h/2)
     p.style=Paint.Style.FILL
@@ -114,7 +116,7 @@ internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,si
         val symbol = card.symbol.substringBefore(" · ")
         line(if(simple) simplifiedLabel(symbol) else symbol,y,.089f,.52f,tint)
         line(card.reading(),y+.084f,.061f,.75f,ink)
-        p.typeface = Typeface.SERIF
+        p.typeface = Typeface.create("sans-serif-medium",Typeface.NORMAL)
         line(card.title,y+.179f,.086f,.82f,ink)
         p.typeface = Typeface.DEFAULT
         if (animal) {
@@ -133,7 +135,7 @@ internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,si
     }
     line(if(simple) simplifiedLabel(card.symbol) else card.symbol,if(art) -.111f else -.25f,
         if(art) .074f else .143f,.68f,tint)
-    p.typeface=Typeface.SERIF
+    p.typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
     line(card.title,if(art) -.003f else -.06f,.091f,.88f,ink)
     p.typeface=Typeface.DEFAULT
     card.lines.forEachIndexed { i,s ->

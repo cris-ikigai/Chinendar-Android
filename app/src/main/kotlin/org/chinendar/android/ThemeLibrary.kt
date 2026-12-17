@@ -134,7 +134,7 @@ fun ThemeLibrary(dial: Dial, current: Appearance, model: CalendarModel, close: (
             text={
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                     horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(10.dp)) {
-                    Face(dial,source,preview.screenPreview(),Modifier.size(112.dp,137.dp))
+                    Face(dial,source,preview.seasonal(dial).screenPreview(),Modifier.size(112.dp,137.dp))
                     if (editable) {
                         OutlinedTextField(name,{ if (it.length<=60) name=it },singleLine=true,
                             label={ Text(stringResource(R.string.theme_name)) },isError=name.isNotBlank() && !valid)
@@ -184,7 +184,7 @@ private fun ThemeCard(dial: Dial,item: NamedTheme,menu: List<Action>,primary: Ac
     var open by remember { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp),verticalAlignment=Alignment.CenterVertically) {
-            Face(dial,item.name,item.style.screenPreview(),Modifier.size(82.dp,100.dp))
+            Face(dial,item.name,item.style.seasonal(dial).screenPreview(),Modifier.size(82.dp,100.dp))
             Column(Modifier.weight(1f).padding(start=12.dp)) {
                 Text(item.name,style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=TextOverflow.Ellipsis)
                 TextButton({ onAction(primary,item) }) { Text(stringResource(primary.title)) }

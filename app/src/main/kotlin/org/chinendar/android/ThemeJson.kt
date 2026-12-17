@@ -55,13 +55,13 @@ object ThemeJson {
             for ((name,index) in ramps) {
                 val gradient = style.gradients[index]
                 val stops = if (index==4) gradient.visible else gradient.visible.reversed().map {
-                    Stop(100-it.position,it.rgb)
+                    Stop(100-it.percent,it.rgb)
                 }
                 // Swift appends the first color at 1 for circular gradients.
                 val trimmed = if (gradient.loop && stops.size>2) stops.dropLast(1) else stops
                 put(name,buildJsonObject {
                     put("isLoop",trimmed.size<stops.size)
-                    put("locations",buildJsonArray { trimmed.forEach { add(it.position/100.0) } })
+                    put("locations",buildJsonArray { trimmed.forEach { add(it.percent/100.0) } })
                     put("colors",buildJsonArray { trimmed.forEach { add(rgb(it.rgb)) } })
                 })
             }
@@ -118,13 +118,14 @@ object ThemeJson {
         for (i in colors.indices) {
             val x = locations[i].number()
             require(x in 0.0..1.0)
-            points[(100*x).roundToInt()] = colors[i].color()
+            points[(200*x).roundToInt()] = colors[i].color()
         }
         points[0] = points.getValue(points.firstKey())
-        points[100] = if (loop) points.getValue(0) else points.getValue(points.lastKey())
-        val ordered = points.map { (x,c) -> Stop(if (reverse) 100-x else x,c) }
+        points[200] = if (loop) points.getValue(0) else points.getValue(points.lastKey())
+        val ordered = points.map { (x,c) -> Stop((if (reverse) 200-x else x)/2f,c) }
             .let { if (reverse) it.reversed() else it }
-        val samples = if (ordered.size<=12) ordered else List(12) { ordered[(it*ordered.lastIndex/11.0).roundToInt()] }
+        val distinct = ordered.filter { it.percent==0f || it.percent>=1f }.associateBy { it.position }.values.toList()
+        val samples = if (distinct.size<=12) distinct else List(12) { distinct[(it*distinct.lastIndex/11.0).roundToInt()] }
         return Gradient(samples,loop)
     }
 

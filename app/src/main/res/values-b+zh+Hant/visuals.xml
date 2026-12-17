@@ -2,11 +2,6 @@
     <string name="gallery">外觀圖庫</string>
     <string name="base_theme">基礎主題</string>
     <string name="present_style">當前</string>
-    <string name="solar_theme">日落時切換</string>
-    <string name="solar_info">選擇夜間主題。日出時恢復基礎主題。</string>
-    <string name="needs_sun">請在設定中啓用定位，否則將繼續使用基礎主題。</string>
-    <string name="show_day">預覽基礎主題</string>
-    <string name="show_night">預覽夜間主題</string>
     <string name="dial_font">錶盤文字</string>
     <string name="glyph_size">大小 · %1$d %%</string>
     <string name="simplified">簡體中文</string>
@@ -17,7 +12,7 @@
     <string name="face_widget">錶盤小工具</string>
     <string name="face_help">以所選主題顯示當前時間。點擊打開日曆。</string>
     <string name="live_dial">動態壁紙</string>
-    <string name="no_wallpaper">請在裝置的動態壁紙中查找 Chinendar 2.0。</string>
+    <string name="no_wallpaper">請在裝置的動態壁紙中查找 Chinendar 3.0。</string>
     <string-array name="palettes">
         <item>經典</item>
         <item>翡翠</item>
@@ -25,6 +20,7 @@
         <item>牡丹</item>
         <item>琥珀</item>
         <item>薄霧</item>
+        <item>Gānlù 甘露</item>
     </string-array>
     <string-array name="fonts">
         <item>原始</item>
@@ -33,4 +29,5 @@
     </string-array>
     <string name="screen_mode">應用程式背景</string>
     <string-array name="screen_modes"><item>淺色</item><item>深色</item><item>跟隨系統</item></string-array>
+    <string-array name="annual_modes"><item>原始</item><item>四季</item><item>自訂</item></string-array>
 </resources>

@@ -12,7 +12,6 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.*
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.*
 import androidx.core.view.*
 import kotlinx.coroutines.launch
@@ -22,21 +21,19 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode
     BackHandler(onBack=close)
     val current=LocalVisuals.current
     var selected by rememberSaveable { mutableIntStateOf(-1) }
-    var night by rememberSaveable { mutableIntStateOf(current.night) }
     var size by rememberSaveable { mutableIntStateOf(current.size) }
     var font by rememberSaveable { mutableIntStateOf(current.font.ordinal) }
     var simple by rememberSaveable { mutableStateOf(current.simplified) }
     var motion by rememberSaveable { mutableStateOf(current.animate) }
-    var previewNight by rememberSaveable { mutableStateOf(false) }
     var mode by rememberSaveable { mutableStateOf(current.mode) }
     DisposableEffect(mode) {
         previewMode(mode)
         onDispose { previewMode(null) }
     }
-    val draft=Visuals(Lettering.entries[font],size,simple,night,motion,mode)
+    val draft=Visuals(Lettering.entries[font],size,simple,motion,mode)
     val dark=mode.dark(isSystemInDarkTheme())
-    val dayStyle=palettes.getOrNull(selected)?.copy(geometry=base.geometry,iconTint=base.iconTint)
-    val preview=if(previewNight && night>=0) palettes[night].copy(geometry=base.geometry,iconTint=base.iconTint) else dayStyle ?: base
+    val selectedStyle=palettes.getOrNull(selected)?.copy(geometry=base.geometry,iconTint=base.iconTint)
+    val preview=selectedStyle ?: base
     val names=stringArrayResource(R.array.palettes)
     val scope=rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
@@ -45,11 +42,11 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal=16.dp)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
             TextButton(close) { Text(stringResource(R.string.cancel)) }
-            Text(stringResource(R.string.gallery),Modifier.weight(1f),fontFamily=FontFamily.Serif,fontSize=22.sp)
+            Text(stringResource(R.string.gallery),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
             Button({
                 saving=true
                 scope.launch {
-                    try { model.applyVisuals(draft,dayStyle); close() }
+                    try { model.applyVisuals(draft,selectedStyle); close() }
                     catch (_:java.io.IOException) { failed=true; saving=false }
                 }
             },enabled=!saving) { Text(stringResource(R.string.save)) }
@@ -60,7 +57,7 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode
                 val wide=maxWidth>maxHeight
                 val faceSize=if(wide) minOf(maxWidth*.39f,maxHeight*.8f) else minOf(232.dp,maxHeight*.32f)
                 val sample=@Composable {
-                    Face(s.dial,s.dial.reading.dateString,preview.onScreen(dark),Modifier.size(faceSize,faceSize*484/396))
+                    Face(s.dial,s.dial.reading.dateString,preview.seasonal(s.dial).onScreen(dark),Modifier.size(faceSize,faceSize*484/396))
                 }
                 val panel=@Composable {
                     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
@@ -79,27 +76,16 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode
                         Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                             for (i in -1..palettes.lastIndex) {
                                 val name=if(i<0) stringResource(R.string.present_style) else names[i]
-                                val style=(palettes.getOrNull(i) ?: base).onScreen(dark)
+                                val style=(palettes.getOrNull(i) ?: base).seasonal(s.dial).onScreen(dark)
                                 val shape=RoundedCornerShape(15.dp)
-                                Column(Modifier.width(90.dp).background(Color(style[Pigment.BACK]),shape)
+                                Column(Modifier.width(maxOf(90.dp,90.dp*androidx.compose.ui.platform.LocalDensity.current.fontScale)).background(Color(style[Pigment.BACK]),shape)
                                     .border(if(selected==i) 2.dp else 1.dp,if(selected==i) accent else MaterialTheme.colorScheme.outlineVariant,shape)
-                                    .clickable { selected=i; previewNight=false }.padding(6.dp),
+                                    .clickable { selected=i }.padding(6.dp),
                                     horizontalAlignment=Alignment.CenterHorizontally) {
                                     Face(s.dial,name,style.copy(geometry=base.geometry,iconTint=base.iconTint),Modifier.size(68.dp,82.dp))
-                                    Text(name,fontSize=12.sp,color=Color(style.cardInk()))
+                                    Text(name,style=MaterialTheme.typography.bodySmall,maxLines=1,softWrap=false,
+                                        letterSpacing=0.sp,color=Color(style.cardInk()))
                                 }
-                            }
-                        }
-                        ToggleLine(R.string.solar_theme,night>=0) {
-                            night=if(it) 2 else -1
-                            previewNight=it
-                        }
-                        if(night>=0) {
-                            Text(stringResource(if(s.site==null) R.string.needs_sun else R.string.solar_info),
-                                style=MaterialTheme.typography.bodySmall)
-                            Chips(names,night) { night=it; previewNight=true }
-                            TextButton({ previewNight=!previewNight }) {
-                                Text(stringResource(if(previewNight) R.string.show_day else R.string.show_night))
                             }
                         }
                         HorizontalDivider()

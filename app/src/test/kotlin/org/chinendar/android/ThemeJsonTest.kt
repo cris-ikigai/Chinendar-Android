@@ -11,6 +11,7 @@ class ThemeJsonTest {
     @Test fun appleDefault() {
         val style = ThemeJson.parse(apple)
         assertEquals(Geometry(),style.geometry)
+        assertEquals(annualColors(false),style.gradients.first())
         assertEquals(25,style.shade)
         assertEquals(6,style.gradients[0].visible.size)
         assertTrue(style.gradients[0].loop)

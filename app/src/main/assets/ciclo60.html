@@ -1,0 +1,219 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo 60 | Chinendar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203e40;font:15px/1.45 Roboto,system-ui,sans-serif;--pine:#225b58;--brass:#996025;--line:#dce4df}
+main{max-width:1070px;margin:auto;padding:20px}header,.row,nav,.step{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:0 2px 18px}h1,h2,p{margin:0}h1{font:500 22px Roboto,system-ui,sans-serif}h2{font-size:18px}small,.sub,aside{color:#516c6b;font-size:13px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase;color:var(--brass)}article{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}section{background:white;border:1px solid var(--line);border-radius:24px;padding:20px;min-width:0}button,select{font:inherit;color:var(--pine);cursor:pointer;border:none;background:#eef4f1;border-radius:12px;padding:10px 12px;min-height:42px}button:hover{background:#e2ebe6}button[aria-pressed=true]{background:var(--pine);color:white}button:focus-visible,select:focus-visible{outline:3px solid #ca9238}nav{background:#f1f4f1;border-radius:16px;padding:4px;gap:3px}nav button{flex:1;background:none;font-weight:500;padding:7px 4px;font-size:14px}svg{display:block;width:100%;margin:7px auto;max-width:550px}svg g[data-i]{cursor:pointer}svg g[data-i]:hover path{stroke:#295e56;stroke-width:1.6}svg text{pointer-events:none;fill:#1e4141;font-family:Roboto,system-ui,sans-serif}svg .han{font-family:inherit}svg .light{fill:white}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;font-size:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}aside{margin-top:10px;text-align:center}.stack{display:grid;gap:14px;min-width:0}.step select{width:0;flex:1;font-size:15px;background:#fafbf9;border:1px solid var(--line);text-overflow:ellipsis;padding:8px}.step button{font-size:22px;line-height:1;width:40px;padding:5px}.lab{display:block;font-weight:500;margin:13px 0 5px}.card{padding:16px;background:#edf5f2;border-radius:16px;margin-top:16px}#summary{margin-top:8px;font-size:16px}#summary p+p,details p+p{margin-top:7px}b{color:#164a45}details{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:500}details p,details table{margin-top:9px}table{width:100%;text-align:left;border-collapse:collapse;font-size:13px}td,th{padding:6px 3px;border-bottom:1px solid var(--line)}.warn{color:#804015;background:#fff0d6;border-radius:10px;padding:10px;margin-top:10px}.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.links button{font-size:13px;padding:6px 10px;min-height:36px}a{color:#245e58}footer{margin:18px 3px;font-size:13px;color:#516c6b}#layout{margin-top:10px}#layout button{width:100%;margin-top:6px;text-align:left}#layout .row{padding:10px;background:#f6f5f3;margin:6px 0;border-radius:12px}.full article{grid-template-columns:1fr;max-width:690px;margin:auto}.full #wheel{padding:6px}.full svg{max-width:640px}.full #hint{display:none}.full .placement{display:none}#place{margin:11px 0}#place button{font-size:13px}#where{font-size:14px}#return{display:none}.full #return{display:block}#whereBtn{font-size:13px}header button{background:#fff;border:1px solid var(--line)}.full #whereBtn{display:none}
+@media(max-width:750px){article{display:flex;flex-direction:column;gap:10px}section,.stack{width:100%}main{padding:10px}header{padding:6px 4px 12px}h1{font-size:24px}.eyebrow{letter-spacing:1px;font-size:10px}section{padding:14px}#wheel{padding:8px 4px 11px}aside{padding:0 8px}.legend{gap:6px;font-size:11px}.step{gap:4px}.step select{font-size:14px}.step button{width:32px}.stack{gap:10px}header button{max-width:116px;padding:6px}#controls{padding-top:6px}#controls>h2{display:none}}
+@media(max-width:395px){.step select{font-size:13px;padding:5px}.step button{width:29px}#controls{padding:10px}h1{font-size:22px}}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid var(--line);padding:10px 12px;flex-wrap:wrap}
+header nav{width:218px}header h1{font:600 19px system-ui;color:#262334}header nav button{border:0}
+main{padding-top:0}#home{margin:auto;max-width:415px;background:white;padding:0 12px;border-radius:0 0 20px 20px}#home .shot{aspect-ratio:1080/2090;overflow:hidden}
+.shot img{display:block;width:100%;margin-top:-21.5%}
+#home p{padding:10px 2px;text-align:center;font-size:13px;color:#516c6b}
+body:not(.study) main{max-width:455px}body:not(.study) footer{display:none}
+#live{margin:12px auto;max-width:680px;display:flex;align-items:center;justify-content:center;gap:14px}
+#live nav{min-width:172px}#time{font-size:14px}#time small{display:block}#tabs{background:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:0}#tabs button{border-radius:0;color:#516c6b;background:none;border-bottom:3px solid transparent}#tabs button[aria-pressed=true]{border-color:#b7833d;color:#865318}
+@media(max-width:750px){header{padding:6px 0}main{background:white}header nav{width:55%}header nav button{font-size:13px;min-height:36px}header h1{font-size:17px}#live{margin:7px 0;gap:6px;justify-content:space-between}#live nav{min-width:142px}#live button{min-height:35px;font-size:13px}#time,#time small{font-size:12px}#home{padding:0}#wheel{padding-top:0}#controls{padding-top:0}#hint{font-size:12px}#dial{max-width:min(100%,52vh)}}
+#view,#clockMode{padding:7px 12px;min-height:40px;font-weight:500;min-width:112px}#view{background:#225b58;color:white}#clockMode{background:#eef4f1}#live{justify-content:space-between;margin:9px auto}#time{font-variant-numeric:tabular-nums}#summary{font-size:15px}#toggle{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:14px;text-align:left;background:#edf5f2;padding:12px 14px;font-size:15px;font-weight:500}#toggle[aria-expanded=true]{border-radius:14px 14px 0 0;padding-bottom:4px}#inline{margin:0;border-radius:0 0 14px 14px;padding:4px 14px 12px}#panel{border:0;border-radius:22px;padding:20px;max-width:480px;width:100%;background:#f5fbf9;color:#203e40;max-height:80dvh}#panel::backdrop{background:#102a2980}#panel h2{display:block}#panel .row{margin-bottom:10px}#panel button{padding:6px 12px;background:#dfeee9}#panel #summary{font-size:16px}#controls #panel h2{display:block}#controls .lab{margin:8px 0 3px}#controls{padding-top:8px}#kind{font-weight:500}#legend{padding-bottom:4px}
+@media(max-width:750px){#panel{margin:auto auto 0;border-radius:22px 22px 0 0;padding-bottom:26px}#wheel{border:0}header{padding:4px 0}#dial{max-width:min(100%,46dvh)}#summary{font-size:14px}#live{margin:6px auto}#time{font-size:13px}#toggle{margin-top:10px}}
+#view,#clockMode,.step select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23225149' stroke-width='1.8'/%3E%3C/svg%3E");background-position:right 13px center;background-repeat:no-repeat;padding-right:32px;color:#204e47}
+#view{background-color:#c5e4d6}#slot{display:grid;grid-template-columns:minmax(0,1fr)}#slot>*{grid-area:1/1;min-width:0}#inline[hidden]{display:block!important;visibility:hidden}#inline{display:grid;align-content:center;border-radius:14px 14px 0 0;padding:5px 12px;background:#edf5f2}#summary p{margin:4px 0;line-height:1.35}#toggle,#toggle[aria-expanded=true]{padding:10px 14px;margin-top:8px}#toggle[aria-expanded=true]{margin-top:0;border-radius:0 0 14px 14px;border-top:1px solid #c5dbd2;padding-top:18px}#arrow{font-size:19px}
+@media(max-width:750px){#dial{max-width:min(100%,max(238px,calc(100dvh - 420px)))}.step select{font-size:13px;padding-left:5px;padding-right:23px;background-position:right 7px center}}
+@media(max-width:279px),(shape:round){main{display:none!important}body:before{content:"Disponible en móvil y tableta"}}
+#view option,#clockMode option{font:inherit}
+#gear svg{margin:0;width:23px;height:23px}header h1{margin-right:auto}#gear{background:transparent;color:#9b4029;width:44px;height:44px;padding:10px;display:grid;place-items:center}#gear{border:none;padding:0;align-self:center}#gear[aria-expanded=true]{background:#f6eeea}
+#tribute{font:italic 11px/1.5 Roboto,system-ui,sans-serif;color:#67726f;text-align:center;margin:10px 0 0}
+#prefs{position:absolute;right:2px;top:calc(100% - 2px);width:188px;padding:4px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px #132f3426;max-height:70dvh;overflow:auto}
+#prefs button{max-width:none;border:0;white-space:nowrap;display:block;width:100%;text-align:left;background:white;padding:11px 14px;min-height:44px;font-weight:500}
+#prefs button:hover,#prefs button:focus-visible{background:#edf5f2}
+#sheet{border:0;border-radius:26px;padding:22px;width:min(92vw,390px);background:#faf6fa;color:#29252c;font:14px/1.45 system-ui}
+#sheet::backdrop{background:#0005}#heading{font:23px system-ui;margin-bottom:18px}
+#sheet label{display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:500;cursor:pointer;margin:14px 0}
+#sheet small{grid-column:1/-1;color:#544f56;font-weight:400;font-size:13px;margin-top:5px}
+#sheet input{appearance:none;cursor:pointer;width:49px;height:29px;border:2px solid #827781;border-radius:20px;background:#e8e1e6;margin:0}
+#sheet input:before{content:"";display:block;width:17px;height:17px;background:#827781;border-radius:50%;margin:4px}
+#sheet input:checked{background:#973f26;border-color:#973f26}
+#sheet input:checked:before{background:white;transform:translateX(20px)}
+#sheet form{text-align:right}#sheet button{background:transparent;color:#943d24;font-weight:500}
+#sheet .sample{border:1px solid #aaa1aa;border-radius:22px;padding:10px;text-align:center;margin:8px 0 15px;color:#913d24}
+#sheet .inside{max-height:58dvh;overflow:auto;padding-right:4px}
+#tribute{font:italic 11px/1.5 Roboto,system-ui,sans-serif;color:#67726f;text-align:center;margin:10px 0 0}
+#prefs{position:absolute;right:2px;top:calc(100% - 2px);width:188px;padding:4px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px #132f3426;max-height:70dvh;overflow:auto}
+#prefs button{max-width:none;border:0;white-space:nowrap;display:block;width:100%;text-align:left;background:white;padding:11px 14px;min-height:44px;font-weight:500}
+#prefs button:hover,#prefs button:focus-visible{background:#edf5f2}
+#sheet{border:none;border-radius:20px;padding:18px;width:min(92vw,390px);color:#203e40}
+body.study #gear,body.preview main{display:none!important}
+#preview{max-width:420px;margin:auto;background:white;text-align:center;padding:0 0 12px}
+#preview img{display:block;width:100%;max-height:92dvh;object-fit:contain;cursor:pointer}
+#preview button{margin:6px}#preview small{display:block}
+#sheet::backdrop{background:#122c3033}#sheet form{display:flex;align-items:center;justify-content:space-between}#sheet p{padding:10px 0;border-top:1px solid var(--line)}
+footer a{display:block;padding:7px 0}
+@media(max-width:325px){header{gap:3px}header h1{font-size:15px}#view{min-width:100px}}
+
+body main,body:not(.study) main{max-width:415px;padding:0 10px 12px;background:white;min-height:100dvh}
+header{padding:4px 0;min-height:53px}header h1{font-size:17px}
+#home{padding:0}article{display:flex;flex-direction:column;gap:8px}
+#live{margin:5px auto;max-width:none;gap:5px}#time,#time small{font-size:13px}
+#wheel,.stack{width:100%}#wheel{padding:0;border:0}
+#dial{width:100%;max-width:none;margin:4px auto}
+#tabs button{white-space:nowrap;min-width:0;padding:6px 1px}
+#legend{gap:6px;font-size:11px}
+#controls{padding:4px 10px 10px}#controls>h2{display:none}
+.step select{font-size:13px;padding:5px 24px 5px 5px;background-position:right 7px center;min-width:0}
+#summary{font-size:14px}.step{gap:4px}.step button{width:32px}
+@media(max-width:340px){#time,#time small{font-size:12px}#controls{padding:3px 5px 6px}.step button{width:28px}.step select{font-size:12px}#legend{gap:4px}}
+@media(min-width:600px){
+body.tablet main,body.tablet:not(.study) main{max-width:680px;padding:0 18px 16px}
+.tablet #home{max-width:510px}.tablet #dial{max-width:540px}
+.tablet #legend{font-size:14px;gap:12px}.tablet #controls{padding:10px 16px 16px}
+.tablet #tabs button,.tablet .step select{font-size:16px}
+}
+@media(min-width:850px) and (orientation:landscape){
+body.tablet main,body.tablet:not(.study) main{max-width:1120px}
+.tablet article{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:22px}
+.tablet #dial{max-width:min(100%,max(400px,calc(100dvh - 218px)))}
+.tablet #controls>h2{display:block}.tablet #controls{margin-top:42px}
+.tablet .step select{font-size:14px}
+}
+
+#study.lockWheel #dial g[data-i]{pointer-events:none;cursor:default}
+#inputs .step{gap:3px}
+#inputs .step button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;touch-action:manipulation}
+#inputs .step button svg{margin:0;width:20px;height:20px}
+#inputs .step select{border-radius:999px;height:44px;padding:0 28px 0 10px;background-position:right 10px center}
+#inputs .step :disabled{opacity:1;color:#526664;-webkit-text-fill-color:#526664;cursor:default;background-color:#f5f6f6}
+#inputs .step select:disabled{background-image:none;padding-right:6px}
+#inputs button:disabled svg{opacity:.52}
+@media(max-width:370px){#inputs .step{gap:0}#inputs .step select{font-size:12px;padding:0 18px 0 5px;letter-spacing:-.15px;background-position:right 5px center}#inputs button{background:transparent}}
+html.dark body,html.dark main,html.dark section{background:#12141d;color:#eef6f4}
+html.dark #inputs label,html.dark #time small,html.dark footer,html.dark footer a,html.dark #tribute,html.dark #tabs button{color:#c1dfce}
+html.dark #tabs button[aria-pressed=true]{color:#ffcb98}
+html.dark #inline,html.dark #toggle,html.dark #math,html.dark #hoursPanel{color:#203e40;background:#edf5f2}
+html.dark #legend,html.dark #time{color:#eef6f4}
+button,select,option{font-family:inherit}
+</style>
+<main><div id="study" hidden><div id="live"><select id="clockMode" aria-label="Modo de consulta" onchange="follow(this.value==='now')"><option value="now">Ahora</option><option value="manual">Manual</option></select><div id="time"></div></div>
+<article><section id="wheel"><nav id="tabs"><button>Día</button><button>Nà Yīn</button><button>Llaves</button></nav>
+<svg id="dial" viewBox="-250 -250 500 500" aria-label="Sesenta posiciones de día y doce horas dobles"></svg>
+<div class="legend" id="legend"></div>
+
+</section>
+<div class="stack"><section id="controls"><h2>Día y hora</h2>
+<div id="slot"><div id="inputs"><label class="lab" for="days">Día del ciclo · Pilar del día</label><div class="step"><button aria-label="Día anterior" onclick="choose(d-1,h)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="days"></select><button aria-label="Día siguiente" onclick="choose(d+1,h)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<label class="lab" for="hours">Hora doble · Pilar de la hora</label><div class="step"><button aria-label="Franja anterior" onclick="choose(d,h-1)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="hours"></select><button aria-label="Franja siguiente" onclick="choose(d,h+1)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div><div id="inline" class="card"><div id="summary" aria-live="polite"></div></div></div><button id="toggle" aria-controls="inline" aria-expanded="true" onclick="expand($('inline').hidden)"><span id="kind"></span><span id="arrow" aria-hidden="true">⌃</span></button>
+<details id="math"><summary>Cómo se obtiene la llave</summary><div id="formula"></div></details>
+<details id="hoursPanel"><summary>Las doce horas del día elegido</summary><table><thead><tr><th>Hora</th><th>Rama</th><th>Pilar</th><th>N.º</th></tr></thead><tbody id="grid"></tbody></table></details>
+
+
+</section>
+</div></article><p id="tribute">En reconocimiento al trabajo del Dr. Hailiang Saebe</p></div><footer><details><summary>Fuentes públicas</summary>
+
+
+
+
+<p><a href="https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm">Observatorio de Hong Kong</a><a href="https://zhizhou.app/method/nayin-table">Tabla de Nà Yīn · ZhiZhou</a><a href="https://www.tjwsrc.com/doc/003/002/086/00300208619_2fb8c9c3.pdf#page=112">Manual de técnicas de medicina china · 2026 (PDF)</a><a href="https://jiaofengshuigo.com/linggui-bafa/">Calculadora de Líng Guī Bā Fǎ</a></p></details></footer></main>
+<script>
+
+function calc(d,h){
+ const terms=[[10,9,7,8,7][d%5],[7,10,8,8,10,7,7,10,9,9,10,7][d%12],[9,8,7,6,5][(2*d+h)%5],[9,8,7,6,5,4][h%6]]
+ const total=terms.reduce((x,y)=>x+y),div=d%2?6:9
+ return {terms,total,div,num:total%div||div,pending:(d===51&&h===0)||(d===53&&h===1)}
+}
+const $=id=>document.getElementById(id)
+const st='甲乙丙丁戊己庚辛壬癸',br='子丑寅卯辰巳午未申酉戌亥',animals='Rata Vaca Tigre Liebre Dragón Serpiente Caballo Cabra Mono Gallo Perro Cerdo'.split(' '),elem='Madera Fuego Tierra Metal Agua'.split(' '),colors=['#c1dfce','#f1c7c3','#efdcbb','#d8dfe0','#bfd5e6']
+const sp='Jiǎ Yǐ Bǐng Dīng Wù Jǐ Gēng Xīn Rén Guǐ'.split(' '),bp='Zǐ Chǒu Yín Mǎo Chén Sì Wǔ Wèi Shēn Yǒu Xū Hài'.split(' ')
+const gz=i=>st[i%10]+br[i%12],nameOf=i=>elem[Math.floor(i%10/2)]+' '+(i%2?'Yin':'Yang'),pin=i=>sp[i%10]+' '+bp[i%12]
+const clock=i=>String((i+24)%24).padStart(2,'0')+':00',span=i=>clock(i*2-1)+'–'+clock(i*2+1)
+const ny='海中金 炉中火 大林木 路旁土 剑锋金 山头火 涧下水 城头土 白蜡金 杨柳木 泉中水 屋上土 霹雳火 松柏木 长流水 沙中金 山下火 平地木 壁上土 金箔金 覆灯火 天河水 大驿土 钗钏金 桑柘木 大溪水 沙中土 天上火 石榴木 大海水'.split(' ')
+const np='Hǎi zhōng jīn|Lú zhōng huǒ|Dà lín mù|Lù páng tǔ|Jiàn fēng jīn|Shān tóu huǒ|Jiàn xià shuǐ|Chéng tóu tǔ|Bái là jīn|Yáng liǔ mù|Quán zhōng shuǐ|Wū shàng tǔ|Pī lì huǒ|Sōng bǎi mù|Cháng liú shuǐ|Shā zhōng jīn|Shān xià huǒ|Píng dì mù|Bì shàng tǔ|Jīn bó jīn|Fù dēng huǒ|Tiān hé shuǐ|Dà yì tǔ|Chāi chuàn jīn|Sāng zhè mù|Dà xī shuǐ|Shā zhōng tǔ|Tiān shàng huǒ|Shí liú mù|Dà hǎi shuǐ'.split('|')
+const es='Metal en el mar|Fuego del horno|Madera del gran bosque|Tierra del camino|Metal del filo de la espada|Fuego de la cima|Agua del barranco|Tierra de la muralla|Metal de cera blanca|Madera de sauce|Agua del manantial|Tierra del tejado|Fuego del rayo|Madera de pino y ciprés|Agua de curso largo|Metal en la arena|Fuego al pie del monte|Madera de la llanura|Tierra de la pared|Metal en láminas|Fuego de lámpara|Agua del río celeste|Tierra de la gran posta|Metal de joyas|Madera de morera y maclura|Agua del gran arroyo|Tierra en la arena|Fuego del cielo|Madera de granado|Agua del océano'.split('|')
+const keys=['','V.62 · Shēnmài','R.6 · Zhàohǎi','SJ.5 · Wàiguān','VB.41 · Zúlínqì','R.6 · Zhàohǎi','B.4 · Gōngsūn','ID.3 · Hòuxī','PC.6 · Nèiguān','P.7 · Lièquē'],pairs=[0,7,9,4,3,9,8,1,6,2]
+let d=0,h=0,mode=0,live=true
+function jump(id){$(id).scrollIntoView({block:'start'})}
+function point(a,r){let t=a*Math.PI/180;return [r*Math.sin(t),-r*Math.cos(t)]}
+function arc(a,b,r,R){return 'M'+point(a,r)+'L'+point(a,R)+'A'+R+' '+R+' 0 0 1 '+point(b,R)+'L'+point(b,r)+'A'+r+' '+r+' 0 0 0 '+point(b,r)+'Z'}
+function txt(x,y,text,size,cls='',weight=500){return '<text class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="middle" dominant-baseline="central">'+text+'</text>'}
+function ring(count,selected,r,R){
+ let result=''
+ for(let i=0;i<count;i++){
+ const outer=count===60,a=(i+(outer ? .5 : 0))*360/count,sel=i===selected,half=180/count-(outer ? .12 : .65)
+ const color=sel?'#c99136':outer?colors[Math.floor((i%10)/2)]:'#dceae7'
+ const action=outer?'choose('+i+',h)':'choose(d,'+i+')'
+ result+='<g data-i="'+i+'" onclick="'+action+'"><title>'+(outer?(i+1)+' · '+gz(i)+' · '+nameOf(i)+' · '+animals[i%12]:span(i)+' · '+animals[i])+'</title><path d="'+arc(a-half,a+half,r,R)+'" fill="'+color+'" stroke="'+(sel?'#845015':'white')+'" stroke-width="'+(sel?1.8:.6)+'"/>'
+ if(outer){
+  const [x,y]=point(a,231)
+  result+=txt(x,y,i+1,12,'',sel?800:600)
+  const [u,v]=point(a,197)
+  result+='<g transform="translate('+u+' '+v+') rotate('+(a>90&&a<270?a-180:a)+')">'+txt(0,-9,st[i%10],15,'han')+txt(0,9,br[i%12],15,'han')+'</g>'
+ }else{
+ const [x,y]=point(a,139);result+=txt(x,y-7,br[i],22,'han',600)+txt(x,y+14,animals[i],10.7)
+ }
+ result+='</g>'
+ }
+ return result
+}
+function draw(){
+ const i=d*12+h,n=Math.floor(d/2),c=calc(d,h),conflict=c.pending
+ let center=mode===0?['Día '+(d+1)+' / 60',gz(d),pin(d),nameOf(d),animals[d%12]]:mode===1?['纳音 · Nà Yīn',ny[n],np[n],es[n],'Días '+(2*n+1)+' y '+(2*n+2)]:['灵龟八法 · Llaves',gz(d)+' · '+br[h],span(h),conflict?'Pendiente':'Clave '+c.num,conflict?'de validar':keys[c.num]]
+ $('dial').innerHTML=ring(60,d,175,246)+ring(12,h,110,169)+'<circle r="103" stroke="#be934b" fill="white"/>'+txt(0,-66,center[0],14)+txt(0,-24,center[1],mode===0?44:32,'han')+txt(0,12,center[2],16)+txt(0,40,center[3],Math.min(16,162/center[3].length*1.8),'',650)+txt(0,65,center[4],14)
+ $('days').selectedIndex=d;$('hours').selectedIndex=h
+ $('kind').textContent=['Resumen del día','Nà Yīn · Sonido asociado','Llaves · Líng Guī Bā Fǎ'][mode]
+ const desc='<p><b>'+gz(d)+' · '+pin(d)+'</b>　'+nameOf(d)+' · '+animals[d%12]+'</p>'
+ const hour='<p><b>'+gz(i)+' · '+pin(i)+'</b>　'+nameOf(i)+' · '+animals[h]+'<br>'+span(h)+' h'+(h===0?' · Cruza la medianoche':'')+'</p>'
+
+ $('summary').innerHTML=mode===0?'<p>Tronco celeste <b>'+st[d%10]+' '+sp[d%10]+' · '+nameOf(d)+'</b><br>Rama terrestre <b>'+br[d%12]+' '+bp[d%12]+' · '+animals[d%12]+'</b></p><hr style="border:0;border-top:1px solid #d2e1da"><small>Pilar de la hora</small>'+hour:mode===1?desc+'<p><b>'+ny[n]+' · '+np[n]+'</b><br>'+es[n]+'</p><p class="sub">El Nà Yīn corresponde a la pareja de días '+(n*2+1)+' y '+(n*2+2)+'. Puede diferir del movimiento del tronco.</p>':conflict?desc+hour+'<p>Clave pendiente de validar.</p>':desc+hour+'<p>Clave calculada <b>'+c.num+' · '+keys[c.num]+'</b><br>Acoplado <b>'+keys[pairs[c.num]]+'</b></p>'
+ $('formula').innerHTML='<p>Día '+gz(d)+' y hora '+gz(i)+'. En orden, tronco y rama del día y de la hora.</p><p><b>'+c.terms.join(' + ')+' = '+c.total+'</b></p><p>Día '+(d%2?'Yin':'Yang')+'. Al dividir entre '+c.div+', el resto es '+(c.total%c.div)+'. '+(c.total%c.div?'':'Si el resto es cero, se usa el divisor.')+'</p>'
+ $('grid').innerHTML=animals.map((a,k)=>{let r=calc(d,k);return '<tr class="'+(!r.pending?'':'warn')+'"><td>'+span(k)+'</td><td>'+a+'</td><td>'+gz(d*12+k)+'</td><td>'+(!r.pending?r.num:'—')+'</td></tr>'}).join('')
+ $('math').hidden=mode!==2||conflict;$('hoursPanel').hidden=mode!==2
+
+ mark('tabs',mode)
+}
+function current(t){
+ const days=(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(2026,1,10))/86400000
+ return [((days+51)%60+60)%60,Math.floor((t.getHours()+1)/2)%12]
+}
+function update(force=false){
+ if(!live||$('study').hidden)return
+ const now=new Date(), [day,hour]=current(now)
+ $('time').innerHTML='<b>'+now.toLocaleString('es-ES',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+'</b>'
+ if(force||day!==d||hour!==h){d=day;h=hour;draw()}
+}
+function follow(on){
+ $('study').classList.toggle('lockWheel',on)
+ $('dial').setAttribute('aria-disabled',String(on))
+ for(const el of document.querySelectorAll('#inputs button,#inputs select'))el.disabled=on
+ live=on;$('clockMode').value=live?'now':'manual'
+ if(on)update(true)
+ else $('time').innerHTML='<b>Práctica libre</b>'
+}
+function choose(day,hour){if(live)return;d=(day+60)%60;h=(hour+12)%12;draw()}
+document.addEventListener('visibilitychange',()=>update(true))
+setInterval(()=>update(),1000)
+
+function mark(id,i){Array.from($(id).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+$('days').innerHTML=Array.from({length:60},(_,i)=>'<option>'+(i+1)+' · '+gz(i)+' · '+nameOf(i)+' · '+animals[i%12]+'</option>').join('')
+$('hours').innerHTML=animals.map((a,i)=>'<option>'+span(i)+' · '+br[i]+' '+a+'</option>').join('')
+$('legend').innerHTML=elem.map((e,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+e+'</span>').join('')
+$('days').onchange=$('hours').onchange=()=>choose($('days').selectedIndex,$('hours').selectedIndex)
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>{mode=i;draw()})
+const compactDays=matchMedia('(max-width:355px)')
+function compactLabels(){
+ Array.from($('days').options).forEach((opt,i)=>{
+ opt.textContent=compactDays.matches?(i+1)+' '+gz(i)+' '+nameOf(i)+' · '+animals[i%12]:(i+1)+' · '+gz(i)+' · '+nameOf(i)+' · '+animals[i%12]
+ })
+}
+compactDays.addEventListener('change',compactLabels)
+compactLabels()
+function expand(on){
+ $('inline').hidden=!on
+ $('inputs').style.visibility=on?'hidden':'visible'
+ $('toggle').setAttribute('aria-expanded',String(on))
+ $('arrow').textContent=on?'⌄':'⌃'
+}
+expand(false)
+document.body.classList.add('study','tablet')
+$('study').hidden=false
+follow(true)
+</script></html>

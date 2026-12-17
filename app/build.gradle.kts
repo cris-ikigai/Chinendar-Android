@@ -8,11 +8,11 @@ android {
     compileSdk = 36
     bundle { language { enableSplit = false } }
     defaultConfig {
-        applicationId = if (providers.gradleProperty("playUpdate").orNull == "true") "es.losnuevecielos.chinendar" else "org.chinendar.android.v2"
+        applicationId = if (providers.gradleProperty("playUpdate").orNull == "true") "es.losnuevecielos.chinendar" else "org.chinendar.android.v3"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "2.0.2"
+        versionCode = 8
+        versionName = "3.0.0"
     }
     buildTypes {
         getByName("release") {
