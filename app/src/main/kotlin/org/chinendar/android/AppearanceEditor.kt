@@ -113,7 +113,7 @@ internal fun Choice(labels: Array<String>, index: Int, change: (Int)->Unit) {
             Text(labels[index],Modifier.weight(1f))
             Icon(Icons.Default.ArrowDropDown,null)
         }
-        DropdownMenu(open,{open=false}) {
+        DropdownMenu(open,{ open=false },shape=androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) {
             labels.forEachIndexed { i,title ->
                 DropdownMenuItem(text={Text(title)},onClick={ change(i); open=false })
             }

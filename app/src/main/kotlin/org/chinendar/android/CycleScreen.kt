@@ -22,7 +22,7 @@ internal fun CyclePicker(inStudy:Boolean, change:()->Unit) {
             Text(stringResource(if(inStudy) R.string.study_cycle else R.string.study_dial))
             Icon(Icons.Default.ArrowDropDown,null)
         }
-        DropdownMenu(menu,{menu=false}){
+        DropdownMenu(menu,{ menu=false },shape=androidx.compose.foundation.shape.RoundedCornerShape(18.dp)){
             listOf(stringResource(R.string.study_dial),stringResource(R.string.study_cycle)).forEachIndexed { index,title ->
                 DropdownMenuItem(text={Text(title)},onClick={menu=false;if((index==1)!=inStudy)change()})
             }
@@ -32,7 +32,14 @@ internal fun CyclePicker(inStudy:Boolean, change:()->Unit) {
 
 @Composable
 internal fun CycleScreen(dark:Boolean,close:()->Unit) {
-    BackHandler(onBack=close)
+    var wheel by remember { mutableStateOf<WebView?>(null) }
+    BackHandler {
+        val view = wheel
+        if (view == null) close()
+        else view.evaluateJavascript("document.querySelector('dialog[open]') ? (document.querySelector('dialog[open]').close(),true) : false") {
+            if (it != "true") close()
+        }
+    }
     Column(Modifier.fillMaxSize().safeDrawingPadding()){
         Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),verticalAlignment=Alignment.CenterVertically){
             PanelTitle(stringResource(R.string.app_name),Modifier.weight(1f))
@@ -40,6 +47,7 @@ internal fun CycleScreen(dark:Boolean,close:()->Unit) {
         }
         AndroidView(modifier=Modifier.fillMaxWidth().weight(1f),factory={context->
             WebView(context).apply {
+                wheel=this
                 settings.allowFileAccess=false
                 settings.allowContentAccess=false
                 settings.blockNetworkLoads=true
@@ -59,6 +67,6 @@ internal fun CycleScreen(dark:Boolean,close:()->Unit) {
                 val html=context.assets.open("ciclo60.html").bufferedReader().use { it.readText() }
                 loadDataWithBaseURL("https://appassets.androidplatform.net/",if(dark) html.replace("<html lang=", "<html class=dark lang=") else html,"text/html","UTF-8",null)
             }
-        },onRelease={it.destroy()})
+        },onRelease={wheel=null;it.destroy()})
     }
 }

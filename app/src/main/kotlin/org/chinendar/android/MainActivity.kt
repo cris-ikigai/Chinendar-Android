@@ -250,7 +250,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
                     var menu by remember { mutableStateOf(false) }
                     Box {
                         TextButton({ menu=true }) { Text(stringResource(R.string.desktop)) }
-                        DropdownMenu(menu,{ menu=false }) {
+                        DropdownMenu(menu,{ menu=false },shape=androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) {
                             DropdownMenuItem({ Text(stringResource(R.string.face_widget)) },{ menu=false; FaceWidget.pin(context,s.dial,style,visuals) })
                             DropdownMenuItem({ Text(stringResource(R.string.widget_name)) },{ menu=false; EventWidget.pin(context) })
                             DropdownMenuItem({ Text(stringResource(R.string.live_dial)) },{ menu=false; openWallpaper(context) })
@@ -295,7 +295,7 @@ private fun Header(mtc:Boolean,cycle:()->Unit,themes: () -> Unit, edit: () -> Un
         Box {
             var expanded by remember { mutableStateOf(false) }
             IconButton(onClick={expanded=true}) { Icon(Icons.Default.Settings,stringResource(R.string.settings),tint=accent) }
-            DropdownMenu(expanded,{expanded=false}) {
+            DropdownMenu(expanded,{ expanded=false },shape=androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) {
                 for((id,action) in listOf(R.string.themes to themes,R.string.appearance to edit,R.string.settings to open)){
                     DropdownMenuItem(text={Text(stringResource(id))},onClick={expanded=false;action()})
                 }
