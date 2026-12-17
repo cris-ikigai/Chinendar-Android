@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="lunar_open">Enlarge Moon</string>
     <string name="lunar_close">Back to clock</string>
     <string name="lunar_light">%1$d %%</string>
@@ -14,7 +14,8 @@
     <string name="lunar_minutes">%1$d min</string>
     <string name="moon_location">Location required</string>
     <string name="moon_times">Rise %1$s. Set %2$s</string>
-    <string name="lunar_details">%1$s. %2$d percent illuminated. %3$s. Next full moon on %4$s.</string>
+    <!-- The value is a percentage. -->
+    <string tools:ignore="PluralsCandidate" name="lunar_details">%1$s. %2$d percent illuminated. %3$s. Next full moon on %4$s.</string>
     <string-array name="moon_phases">
         <item>New moon</item>
         <item>Waxing crescent</item>

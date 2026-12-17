@@ -1,4 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ghy3l4T8RCmqgkwRxQvhvwaIsItWiJExQ6n9v7mLe3k='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Ciclo 60 | Chinendar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203e40;font:15px/1.45 Roboto,system-ui,sans-serif;--pine:#225b58;--brass:#996025;--line:#dce4df}
@@ -93,16 +94,16 @@ html.dark #inline,html.dark #toggle,html.dark #math,html.dark #hoursPanel{color:
 html.dark #legend,html.dark #time{color:#eef6f4}
 button,select,option{font-family:inherit}
 </style>
-<main><div id="study" hidden><div id="live"><select id="clockMode" aria-label="Modo de consulta" onchange="follow(this.value==='now')"><option value="now">Ahora</option><option value="manual">Manual</option></select><div id="time"></div></div>
+<main><div id="study" hidden><div id="live"><select id="clockMode" aria-label="Modo de consulta"><option value="now">Ahora</option><option value="manual">Manual</option></select><div id="time"></div></div>
 <article><section id="wheel"><nav id="tabs"><button>Día</button><button>Nà Yīn</button><button>Llaves</button></nav>
 <svg id="dial" viewBox="-250 -250 500 500" aria-label="Sesenta posiciones de día y doce horas dobles"></svg>
 <div class="legend" id="legend"></div>
 
 </section>
 <div class="stack"><section id="controls"><h2>Día y hora</h2>
-<div id="slot"><div id="inputs"><label class="lab" for="days">Día del ciclo · Pilar del día</label><div class="step"><button aria-label="Día anterior" onclick="choose(d-1,h)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="days"></select><button aria-label="Día siguiente" onclick="choose(d+1,h)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<label class="lab" for="hours">Hora doble · Pilar de la hora</label><div class="step"><button aria-label="Franja anterior" onclick="choose(d,h-1)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="hours"></select><button aria-label="Franja siguiente" onclick="choose(d,h+1)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-</div><div id="inline" class="card"><div id="summary" aria-live="polite"></div></div></div><button id="toggle" aria-controls="inline" aria-expanded="true" onclick="expand($('inline').hidden)"><span id="kind"></span><span id="arrow" aria-hidden="true">⌃</span></button>
+<div id="slot"><div id="inputs"><label class="lab" for="days">Día del ciclo · Pilar del día</label><div class="step"><button aria-label="Día anterior"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="days"></select><button aria-label="Día siguiente"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<label class="lab" for="hours">Hora doble · Pilar de la hora</label><div class="step"><button aria-label="Franja anterior"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="hours"></select><button aria-label="Franja siguiente"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div><div id="inline" class="card"><div id="summary" aria-live="polite"></div></div></div><button id="toggle" aria-controls="inline" aria-expanded="true"><span id="kind"></span><span id="arrow" aria-hidden="true">⌃</span></button>
 <details id="math"><summary>Cómo se obtiene la llave</summary><div id="formula"></div></details>
 <details id="hoursPanel"><summary>Las doce horas del día elegido</summary><table><thead><tr><th>Hora</th><th>Rama</th><th>Pilar</th><th>N.º</th></tr></thead><tbody id="grid"></tbody></table></details>
 
@@ -115,6 +116,18 @@ button,select,option{font-family:inherit}
 
 <p><a href="https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm">Observatorio de Hong Kong</a><a href="https://zhizhou.app/method/nayin-table">Tabla de Nà Yīn · ZhiZhou</a><a href="https://www.tjwsrc.com/doc/003/002/086/00300208619_2fb8c9c3.pdf#page=112">Manual de técnicas de medicina china · 2026 (PDF)</a><a href="https://jiaofengshuigo.com/linggui-bafa/">Calculadora de Líng Guī Bā Fǎ</a></p></details></footer></main>
 <script>
+document.getElementById('clockMode').onchange=e=>follow(e.target.value==='now')
+document.getElementById('toggle').onclick=()=>expand($('inline').hidden)
+document.querySelectorAll('.step button').forEach((button,i)=>{
+ button.onclick=()=>choose(d+[-1,1,0,0][i],h+[0,0,-1,1][i])
+})
+document.addEventListener('click',event=>{
+ const sector=event.target.closest('g[data-ring]')
+ if(!sector)return
+ const i=Number(sector.dataset.i)
+ if(sector.dataset.ring==='day')choose(i,h)
+ else choose(d,i)
+})
 
 function calc(d,h){
  const terms=[[10,9,7,8,7][d%5],[7,10,8,8,10,7,7,10,9,9,10,7][d%12],[9,8,7,6,5][(2*d+h)%5],[9,8,7,6,5,4][h%6]]
@@ -140,8 +153,7 @@ function ring(count,selected,r,R){
  for(let i=0;i<count;i++){
  const outer=count===60,a=(i+(outer ? .5 : 0))*360/count,sel=i===selected,half=180/count-(outer ? .12 : .65)
  const color=sel?'#c99136':outer?colors[Math.floor((i%10)/2)]:'#dceae7'
- const action=outer?'choose('+i+',h)':'choose(d,'+i+')'
- result+='<g data-i="'+i+'" onclick="'+action+'"><title>'+(outer?(i+1)+' · '+gz(i)+' · '+nameOf(i)+' · '+animals[i%12]:span(i)+' · '+animals[i])+'</title><path d="'+arc(a-half,a+half,r,R)+'" fill="'+color+'" stroke="'+(sel?'#845015':'white')+'" stroke-width="'+(sel?1.8:.6)+'"/>'
+ result+='<g data-i="'+i+'" data-ring="'+(outer?'day':'hour')+'"><title>'+(outer?(i+1)+' · '+gz(i)+' · '+nameOf(i)+' · '+animals[i%12]:span(i)+' · '+animals[i])+'</title><path d="'+arc(a-half,a+half,r,R)+'" fill="'+color+'" stroke="'+(sel?'#845015':'white')+'" stroke-width="'+(sel?1.8:.6)+'"/>'
  if(outer){
   const [x,y]=point(a,231)
   result+=txt(x,y,i+1,12,'',sel?800:600)

@@ -1,6 +1,8 @@
 package org.chinendar.android
 
 import android.app.Activity
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -41,8 +43,10 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode
     val accent=MaterialTheme.colorScheme.primary
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal=16.dp)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            TextButton(close) { Text(stringResource(R.string.cancel)) }
-            Text(stringResource(R.string.gallery),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
+            if (windowWidthDp() / androidx.compose.ui.platform.LocalDensity.current.fontScale < 360f) {
+                IconButton(close,enabled=!saving) { Icon(Icons.Default.Close,stringResource(R.string.cancel)) }
+            } else TextButton(close,enabled=!saving) { Text(stringResource(R.string.cancel)) }
+            PanelTitle(stringResource(R.string.gallery),Modifier.weight(1f))
             Button({
                 saving=true
                 scope.launch {
@@ -92,7 +96,7 @@ fun Gallery(s:Screen,base:Appearance,model:CalendarModel,previewMode:(ScreenMode
                         Text(stringResource(R.string.dial_font),color=accent)
                         Chips(stringArrayResource(R.array.fonts),font) { font=it }
                         Text(stringResource(R.string.glyph_size,size))
-                        Slider(size.toFloat(),{ size=it.toInt() },valueRange=85f..115f,steps=5)
+                        EditorSlider(size.toFloat(),{ size=it.toInt() },valueRange=85f..115f,steps=5)
                         ToggleLine(R.string.simplified,simple) { simple=it }
                         ToggleLine(R.string.motion,motion) { motion=it }
                         Spacer(Modifier.height(20.dp))

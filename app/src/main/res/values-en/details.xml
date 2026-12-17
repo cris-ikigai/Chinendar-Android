@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="alert_delete">Delete alert?</string>
     <string name="notify_off">Notifications are off. Alerts will be saved as paused.</string>
     <string name="notify_on">Enable notifications</string>
@@ -27,7 +27,8 @@
     <string name="alerts">Alerts</string>
     <string name="civil_time">Civil time · %1$s</string>
     <string name="next_alert">Next alert · %1$s</string>
-    <string name="days_before">%1$d days before</string>
+    <!-- One day has a separate label. -->
+    <string tools:ignore="PluralsCandidate" name="days_before">%1$d days before</string>
     <string name="alert_time">Time · %1$02d:%2$02d</string>
     <string name="alert_lunar">Lunar</string>
     <string name="alert_date">Month %1$d%2$s · day %3$d</string>
@@ -98,7 +99,8 @@
     <string name="detail_first_month">First month</string>
     <string name="detail_lunar_month">Lunar month %1$d</string>
     <string name="detail_leap_month">Leap</string>
-    <string name="detail_days">%1$d days</string>
+    <!-- Lunar months always span multiple days. -->
+    <string tools:ignore="PluralsCandidate" name="detail_days">%1$d days</string>
     <string name="detail_lunar_day">Lunar day %1$d</string>
     <string name="detail_next_full">Next full moon</string>
     <string name="detail_fraction">Fraction %1$d</string>

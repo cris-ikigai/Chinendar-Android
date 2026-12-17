@@ -1,5 +1,8 @@
 package org.chinendar.android
 
+import androidx.core.graphics.withSave
+import androidx.core.graphics.withTranslation
+
 import android.graphics.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.*
@@ -23,10 +26,10 @@ internal fun Face(dial: Dial, description: String, style: Appearance, modifier: 
         val (width,height) = style.geometry.fit(size.width,size.height)
         drawIntoCanvas {
             val canvas = it.nativeCanvas
-            canvas.save()
-            canvas.translate((size.width-width)/2,(size.height-height)/2)
-            drawFace(canvas,width,height,dial,style,visuals,expansion,labels,surface)
-            canvas.restore()
+            canvas.withSave {
+                canvas.translate((size.width-width)/2,(size.height-height)/2)
+                drawFace(canvas,width,height,dial,style,visuals,expansion,labels,surface)
+            }
         }
     }
 }
@@ -76,11 +79,11 @@ internal class Track(
     }
     fun at(c: Canvas,f: Float,block: (Boolean)->Unit) {
         measure.getPosTan(orientation.position(f)*measure.length,point,tangent)
-        c.save()
-        c.translate(point[0],point[1])
-        c.rotate(Math.toDegrees(atan2(tangent[1],tangent[0]).toDouble()).toFloat())
-        block(tangent[0]<0)
-        c.restore()
+        c.withSave {
+            c.translate(point[0],point[1])
+            c.rotate(Math.toDegrees(atan2(tangent[1],tangent[0]).toDouble()).toFloat())
+            block(tangent[0]<0)
+        }
     }
 }
 
@@ -307,43 +310,42 @@ private fun drawMoonData(c:Canvas,u:Float,cx:Float,cy:Float,style:Appearance,l:L
     val p=Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign=Paint.Align.CENTER }
     val text=style.cardInk()
     val accent=style.detailTint()
-    c.save()
-    c.translate(cx,cy+u*.026f*(1-fade))
-    fun label(value:String,x:Float,y:Float,size:Float,width:Float,color:Int) {
-        p.color=color
-        p.alpha=(255*fade).roundToInt().coerceIn(0,255)
-        p.style=Paint.Style.FILL
-        p.typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
-        p.textSize=size
-        p.textSize*=min(1f,width/p.measureText(value))
-        c.drawText(value,x,y-(p.ascent()+p.descent())/2,p)
+    c.withTranslation(cx,cy+u*.026f*(1-fade)) {
+        fun label(value:String,x:Float,y:Float,size:Float,width:Float,color:Int) {
+            p.color=color
+            p.alpha=(255*fade).roundToInt().coerceIn(0,255)
+            p.style=Paint.Style.FILL
+            p.typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
+            p.textSize=size
+            p.textSize*=min(1f,width/p.measureText(value))
+            c.drawText(value,x,y-(p.ascent()+p.descent())/2,p)
+        }
+        // Draw text in physical pixels so small-font hinting remains accurate.
+        label(l.phase,0f,.011f*u,.078f*u,.87f*u,text)
+        label(l.light,0f,.113f*u,.092f*u,.52f*u,accent)
+        fun horizon(x:Float,up:Boolean,value:String) {
+            c.withSave {
+                c.translate((x-.106f)*u,.226f*u)
+                c.scale(u,u)
+                p.color=accent
+                p.alpha=(255*fade).roundToInt().coerceIn(0,255)
+                p.style=Paint.Style.STROKE
+                p.strokeCap=Paint.Cap.ROUND
+                p.strokeWidth=.005f
+                c.drawLine(-.036f,.026f,.036f,.026f,p)
+                c.drawArc(-.023f,.003f,.023f,.049f,180f,180f,false,p)
+                val top=if(up) -.039f else -.008f
+                val bottom=if(up) -.008f else -.039f
+                c.drawLine(0f,top,0f,bottom,p)
+                for(sign in listOf(-1,1)) c.drawLine(0f,top,sign*.012f,top+(bottom-top)*.39f,p)
+            }
+            label(value,(x+.046f)*u,.226f*u,.075f*u,.213f*u,text)
+        }
+        if(l.missing!=null) label(l.missing,0f,.226f*u,.061f*u,.76f*u,text)
+        else {
+            horizon(-.181f,true,l.rise)
+            horizon(.181f,false,l.set)
+        }
+        label(l.remaining,0f,.339f*u,.064f*u,.606f*u,accent)
     }
-    // Draw text in physical pixels so small-font hinting remains accurate.
-    label(l.phase,0f,.011f*u,.078f*u,.87f*u,text)
-    label(l.light,0f,.113f*u,.092f*u,.52f*u,accent)
-    fun horizon(x:Float,up:Boolean,value:String) {
-        c.save()
-        c.translate((x-.106f)*u,.226f*u)
-        c.scale(u,u)
-        p.color=accent
-        p.alpha=(255*fade).roundToInt().coerceIn(0,255)
-        p.style=Paint.Style.STROKE
-        p.strokeCap=Paint.Cap.ROUND
-        p.strokeWidth=.005f
-        c.drawLine(-.036f,.026f,.036f,.026f,p)
-        c.drawArc(-.023f,.003f,.023f,.049f,180f,180f,false,p)
-        val top=if(up) -.039f else -.008f
-        val bottom=if(up) -.008f else -.039f
-        c.drawLine(0f,top,0f,bottom,p)
-        for(sign in listOf(-1,1)) c.drawLine(0f,top,sign*.012f,top+(bottom-top)*.39f,p)
-        c.restore()
-        label(value,(x+.046f)*u,.226f*u,.075f*u,.213f*u,text)
-    }
-    if(l.missing!=null) label(l.missing,0f,.226f*u,.061f*u,.76f*u,text)
-    else {
-        horizon(-.181f,true,l.rise)
-        horizon(.181f,false,l.set)
-    }
-    label(l.remaining,0f,.339f*u,.064f*u,.606f*u,accent)
-    c.restore()
 }

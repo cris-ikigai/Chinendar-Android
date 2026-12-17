@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.graphics.withSave
+
 import androidx.compose.ui.graphics.toArgb
 
 import androidx.activity.compose.BackHandler
@@ -43,7 +45,7 @@ internal fun PillarButton(values:Pillars,style:Appearance,showingPillars:Boolean
                 return@Row
             }
             Text(stringResource(R.string.pillar_title),Modifier.weight(1f),color=MaterialTheme.colorScheme.primary)
-            if (LocalDensity.current.fontScale<=1.2f && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp>=340) {
+            if (LocalDensity.current.fontScale<=1.2f && windowWidthDp()>=340) {
                 val tint=style.legible(style.detailTint(),background=MaterialTheme.colorScheme.surfaceContainer.toArgb())
                 Text(values.columns().joinToString("  "),fontSize=14.sp,color=Color(tint))
             }
@@ -55,7 +57,7 @@ internal fun PillarButton(values:Pillars,style:Appearance,showingPillars:Boolean
 @Composable
 internal fun PillarPanel(values:Pillars,style:Appearance,lunar:String,compact:Boolean=false,close:()->Unit) {
     val context=LocalContext.current
-    val resources=context.resources
+    val resources=androidx.compose.ui.platform.LocalResources.current
     val t=remember(androidx.compose.ui.platform.LocalConfiguration.current) { resources.detailText() }
     val names=stringArrayResource(R.array.rings)
     val entries=values.columns()
@@ -100,10 +102,10 @@ internal fun PillarPanel(values:Pillars,style:Appearance,lunar:String,compact:Bo
                         if(path!=null) Canvas(Modifier.padding(vertical=6.dp).size(if(small && !single) 46.dp else 54.dp)) {
                             val canvas=drawContext.canvas.nativeCanvas
                             val factor=size.minDimension/472f
-                            canvas.save()
-                            canvas.scale(factor,factor)
-                            drawEmblem(canvas,path,true,emblem,panelStyle[Pigment.BACK],factor)
-                            canvas.restore()
+                            canvas.withSave {
+                                canvas.scale(factor,factor)
+                                drawEmblem(canvas,path,true,emblem,panelStyle[Pigment.BACK],factor)
+                            }
                         }
                         else Text((if(LocalVisuals.current.simplified) "鼠牛虎兔龙蛇马羊猴鸡狗猪" else "鼠牛虎兔龍蛇馬羊猴雞狗豬")[pillar.branch].toString(),
                             fontSize=30.sp,color=tint)

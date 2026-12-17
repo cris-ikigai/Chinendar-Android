@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.content.edit
+
 import android.app.*
 import android.appwidget.*
 import android.content.*
@@ -17,6 +19,15 @@ import java.util.Locale
 
 class EventWidget : AppWidgetProvider() {
     override fun onReceive(context:Context,intent:Intent) {
+        when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_MY_PACKAGE_REPLACED, AppWidgetManager.ACTION_APPWIDGET_UPDATE,
+            AppWidgetManager.ACTION_APPWIDGET_OPTIONS_CHANGED, AppWidgetManager.ACTION_APPWIDGET_ENABLED,
+            AppWidgetManager.ACTION_APPWIDGET_DELETED, AppWidgetManager.ACTION_APPWIDGET_RESTORED,
+            AppWidgetManager.ACTION_APPWIDGET_DISABLED, SWITCH,
+            null -> Unit // Explicit, immutable refresh alarm with no action.
+            else -> return
+        }
         val result=goAsync()
         scope.launch {
             try { render(context.applicationContext,intent) }
@@ -68,7 +79,7 @@ class EventWidget : AppWidgetProvider() {
             val prefs=c.getSharedPreferences("widget_groups",Context.MODE_PRIVATE)
             if (intent.action==AppWidgetManager.ACTION_APPWIDGET_DELETED) {
                 val removed=intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,-1)
-                prefs.edit().remove(removed.toString()).apply()
+                prefs.edit { remove(removed.toString()) }
             }
             val alarm=c.getSystemService(AlarmManager::class.java)!!
             val update=PendingIntent.getBroadcast(c,0,Intent(c,EventWidget::class.java),PendingIntent.FLAG_IMMUTABLE)
@@ -92,7 +103,7 @@ class EventWidget : AppWidgetProvider() {
                 var index=prefs.getInt(key,0)
                 if (intent.action==SWITCH && intent.getIntExtra("widget",-1)==id) {
                     index=(index+1)%EventGroup.entries.size
-                    prefs.edit().putInt(key,index).apply()
+                    prefs.edit { putInt(key,index) }
                 }
                 val group=EventGroup.entries[index]
                 val event=results.getOrPut(group) { calendar.upcoming(group,now) }

@@ -1,14 +1,15 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
     <string name="lunar_open">Ampliar la Luna</string>
     <string name="lunar_close">Volver al reloj</string>
     <string name="lunar_light">%1$d %%</string>
     <string name="lunar_remaining">Luna llena en %1$s</string>
-    <plurals name="moon_days"><item quantity="one">%d día</item><item quantity="other">%d días</item></plurals>
-    <plurals name="moon_hours"><item quantity="one">%d hora</item><item quantity="other">%d horas</item></plurals>
+    <plurals name="moon_days"><item quantity="one">%d día</item><item quantity="many">%d días</item><item quantity="other">%d días</item></plurals>
+    <plurals name="moon_hours"><item quantity="one">%d hora</item><item quantity="many">%d horas</item><item quantity="other">%d horas</item></plurals>
     <string name="lunar_minutes">%1$d min</string>
     <string name="moon_location">Ubicación necesaria</string>
     <string name="moon_times">Salida %1$s. Puesta %2$s</string>
-    <string name="lunar_details">%1$s. Iluminación del %2$d por ciento. %3$s. Próxima luna llena el %4$s.</string>
+    <!-- The value is a percentage. -->
+    <string tools:ignore="PluralsCandidate" name="lunar_details">%1$s. Iluminación del %2$d por ciento. %3$s. Próxima luna llena el %4$s.</string>
     <string-array name="moon_phases">
         <item>Luna nueva</item><item>Luna creciente</item><item>Cuarto creciente</item><item>Gibosa creciente</item>
         <item>Luna llena</item><item>Gibosa menguante</item><item>Cuarto menguante</item><item>Luna menguante</item>

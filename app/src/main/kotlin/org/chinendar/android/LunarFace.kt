@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.graphics.withSave
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.pointerInput
@@ -40,7 +42,7 @@ internal fun LunarFace(screen:Screen,description:String,style:Appearance,modifie
     BackHandler(enabled=open || detail!=null) { open=false; detail=null }
     val motion=LocalVisuals.current.animate
     val amount by animateFloatAsState(if(open) 1f else 0f,tween(if(motion) 620 else 0),label="Luna")
-    val resources=androidx.compose.ui.platform.LocalContext.current.resources
+    val resources=androidx.compose.ui.platform.LocalResources.current
     val detailText=remember(androidx.compose.ui.platform.LocalConfiguration.current) { resources.detailText() }
     val dial=screen.dial
     val moon=dial.moon
@@ -130,10 +132,10 @@ internal fun DetailFace(card:Detail,style:Appearance,modifier:Modifier,close:()-
         }.clickable(onClickLabel=stringResource(R.string.theme_back)) { close() }) {
             drawIntoCanvas {
                 val c=it.nativeCanvas
-                c.save()
-                c.translate((size.width-w)/2,(size.height-h)/2)
-                drawDetail(c,w,h,style.infoCard(),card,simple,emblem)
-                c.restore()
+                c.withSave {
+                    c.translate((size.width-w)/2,(size.height-h)/2)
+                    drawDetail(c,w,h,style.infoCard(),card,simple,emblem)
+                }
             }
         }
     }

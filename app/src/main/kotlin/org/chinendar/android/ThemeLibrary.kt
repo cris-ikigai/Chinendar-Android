@@ -31,6 +31,7 @@ private enum class Action(val title: Int) {
 @Composable
 fun ThemeLibrary(dial: Dial, current: Appearance, model: CalendarModel, close: ()->Unit) {
     val context = LocalContext.current
+    val resources=androidx.compose.ui.platform.LocalResources.current
     val resolver = context.contentResolver
     val scope = rememberCoroutineScope()
     val themes by model.themes.collectAsStateWithLifecycle()
@@ -52,7 +53,7 @@ fun ThemeLibrary(dial: Dial, current: Appearance, model: CalendarModel, close: (
     fun message(id: Int) {
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            snackbar.showSnackbar(context.getString(id))
+            snackbar.showSnackbar(resources.getString(id))
         }
     }
     fun start(task: Action, item: NamedTheme) {
@@ -102,7 +103,7 @@ fun ThemeLibrary(dial: Dial, current: Appearance, model: CalendarModel, close: (
                 IconButton(close,enabled=!busy) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack,stringResource(R.string.theme_back))
                 }
-                Text(stringResource(R.string.themes),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
+                PanelTitle(stringResource(R.string.themes),Modifier.weight(1f))
                 TextButton({ importer.launch(arrayOf("application/json","text/plain","application/octet-stream")) },
                     enabled=!busy) { Text(stringResource(R.string.theme_import)) }
             }

@@ -8,4 +8,5 @@
         </inset>
     </background>
     <foreground android:drawable="@android:color/transparent" />
+    <monochrome android:drawable="@drawable/chinendar_mono"/>
 </adaptive-icon>

@@ -35,7 +35,7 @@ internal fun CycleScreen(dark:Boolean,close:()->Unit) {
     BackHandler(onBack=close)
     Column(Modifier.fillMaxSize().safeDrawingPadding()){
         Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),verticalAlignment=Alignment.CenterVertically){
-            Text(stringResource(R.string.app_name),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
+            PanelTitle(stringResource(R.string.app_name),Modifier.weight(1f))
             CyclePicker(true,close)
         }
         AndroidView(modifier=Modifier.fillMaxWidth().weight(1f),factory={context->
@@ -43,6 +43,8 @@ internal fun CycleScreen(dark:Boolean,close:()->Unit) {
                 settings.allowFileAccess=false
                 settings.allowContentAccess=false
                 settings.blockNetworkLoads=true
+                // Only the packaged wheel runs here. CSP blocks external scripts and data access.
+                @android.annotation.SuppressLint("SetJavaScriptEnabled")
                 settings.javaScriptEnabled=true
                 webViewClient=object:WebViewClient(){
                     override fun shouldOverrideUrlLoading(view:WebView,request:WebResourceRequest):Boolean {

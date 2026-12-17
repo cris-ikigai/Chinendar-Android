@@ -64,7 +64,7 @@ internal object LunarSurface {
 
 @Composable
 internal fun moonImage(illumination:Double,waxing:Boolean):Bitmap? {
-    val resources=LocalContext.current.resources
+    val resources=androidx.compose.ui.platform.LocalResources.current
     val light=(illumination*10000).roundToInt()
     val image by produceState<Bitmap?>(null,light,waxing) {
         value=withContext(Dispatchers.Default) {

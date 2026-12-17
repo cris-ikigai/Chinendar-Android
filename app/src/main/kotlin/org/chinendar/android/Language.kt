@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.content.edit
+
 import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
@@ -37,7 +39,7 @@ internal fun Context.changeLanguage(tag:String) {
     if (Build.VERSION.SDK_INT >= 33) {
         getSystemService(LocaleManager::class.java)!!.applicationLocales = LocaleList.forLanguageTags(tag)
     } else {
-        languagePrefs().edit().putString("locale",tag).apply()
+        languagePrefs().edit { putString("locale",tag) }
         val activity = generateSequence(this) { (it as? ContextWrapper)?.baseContext }
             .filterIsInstance<Activity>().firstOrNull()
         activity?.recreate()

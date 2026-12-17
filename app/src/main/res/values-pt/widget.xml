@@ -3,7 +3,6 @@
     <string name="widget_description">Toque na categoria para alternar entre termos solares, fases, festividades, Sol e Lua.</string>
     <string name="widget_terms">Termos solares  ›</string>
     <string name="widget_preview">冬至 · Solstício de inverno</string>
-    <string name="widget_pin">Adicionar widget</string>
     <string name="widget_help">Toque e segure a tela inicial e escolha Widgets → Chinendar.</string>
     <string name="widget_switch">%1$s. Mudar categoria</string>
     <string name="widget_location">Definir localização</string>

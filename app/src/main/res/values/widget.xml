@@ -1,9 +1,8 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
     <string name="widget_name">Próximo evento</string>
     <string name="widget_description">Toca la categoría para alternar entre términos solares, fases, fiestas, Sol y Luna.</string>
     <string name="widget_terms">Términos  ›</string>
     <string name="widget_preview">冬至 · Solsticio de invierno</string>
-    <string name="widget_pin">Añadir widget</string>
     <string name="widget_help">Mantén pulsado el escritorio y elige Widgets → Chinendar.</string>
     <string name="widget_switch">%1$s. Cambiar categoría</string>
     <string name="widget_location">Configura la ubicación</string>
@@ -16,5 +15,6 @@
     </string-array>
     <string name="widget_today">Hoy</string>
     <string name="widget_tomorrow">Mañana</string>
-    <string name="widget_days">En %1$d días</string>
+    <!-- Tomorrow has a separate label. -->
+    <string tools:ignore="PluralsCandidate" name="widget_days">En %1$d días</string>
 </resources>

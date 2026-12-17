@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.net.toUri
+
 import android.Manifest.permission.*
 import android.content.Intent
 import android.net.Uri
@@ -83,7 +85,7 @@ fun Settings(initial: Options, fix: DeviceFix, refresh: ()->Unit, close: () -> U
                             TextButton({ request() }) { Text(stringResource(R.string.grant_location)) }
                             TextButton({
                                 context.startActivity(Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                    Uri.parse("package:"+context.packageName)))
+                                    ("package:"+context.packageName).toUri()))
                             }) { Text(stringResource(R.string.app_permissions)) }
                         }
                         !initial.automatic -> Text(stringResource(R.string.auto_pending))

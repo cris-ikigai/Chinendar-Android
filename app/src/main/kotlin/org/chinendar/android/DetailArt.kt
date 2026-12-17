@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.graphics.withSave
+
 import android.graphics.*
 import kotlin.math.*
 
@@ -20,7 +22,7 @@ internal fun emblemPath(assets: android.content.res.AssetManager, art: Int): Pat
         transform(Matrix().apply { setRotate(-19f,236f,236f) })
     }
     if (art in 13..17) {
-        return androidx.core.graphics.PathParser.createPathFromPathData(planetPaths[art-13])?.apply {
+        return androidx.core.graphics.PathParser.createPathFromPathData(planetPaths[art-13]).apply {
             // Scale only the path around the emblem center, preserving the stroke width.
             transform(Matrix().apply { setScale(.88f, .88f, 236f, 236f) })
         }
@@ -30,7 +32,7 @@ internal fun emblemPath(assets: android.content.res.AssetManager, art: Int): Pat
         assets.open("zodiac-private/$art.txt").bufferedReader().use { reader ->
             val x = reader.readLine().toFloat()
             val y = reader.readLine().toFloat()
-            androidx.core.graphics.PathParser.createPathFromPathData(reader.readLine())?.apply { offset(x,y) }
+            androidx.core.graphics.PathParser.createPathFromPathData(reader.readLine()).apply { offset(x,y) }
         }
     } catch (_: java.io.IOException) { null }
 }
@@ -106,11 +108,11 @@ internal fun drawDetail(c:Canvas,w:Float,h:Float,style:Appearance,card:Detail,si
         val top = if (animal) -.305f else -.245f
         val diameter = .31f
         val scale = u * diameter / 472f
-        c.save()
-        c.translate(-236f*scale, u*top-236f*scale)
-        c.scale(scale,scale)
-        drawEmblem(c,emblem,animal,style.emblemColor(),style[Pigment.BACK],scale)
-        c.restore()
+        c.withSave {
+            c.translate(-236f*scale, u*top-236f*scale)
+            c.scale(scale,scale)
+            drawEmblem(c,emblem,animal,style.emblemColor(),style[Pigment.BACK],scale)
+        }
         p.style = Paint.Style.FILL
         val y = if (animal) -.098f else -.022f
         val symbol = card.symbol.substringBefore(" · ")

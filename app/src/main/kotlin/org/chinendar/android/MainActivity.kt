@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.content.edit
+
 import android.app.DatePickerDialog
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -142,7 +144,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
         }
     },{ showSky=false }) { showSky=false; settings=true }
     if (settings) Settings(s.options,s.fix,model::refreshLocation,{ settings=false },mtc) { options,enabled ->
-        prefsMtc.edit().putBoolean("mtc",enabled).apply()
+        prefsMtc.edit { putBoolean("mtc",enabled) }
         mtc=enabled
         model.save(options)
         settings=false
@@ -166,7 +168,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
         AppearanceEditor(s.dial,desc,base,model) { editor=false }
         return
     }
-    BoxWithConstraints(Modifier.safeDrawingPadding().padding(horizontal=if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 8.dp else 14.dp)) {
+    BoxWithConstraints(Modifier.safeDrawingPadding().padding(horizontal=if (windowWidthDp() < 360) 8.dp else 14.dp)) {
         val wide = maxWidth > maxHeight && maxWidth > 530.dp
         val split = wide && maxWidth >= 840.dp && maxHeight >= 480.dp
         var selected by remember(split, s.live, if (s.live) null else s.dateTime, s.options) {
@@ -179,8 +181,11 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
         androidx.activity.compose.BackHandler(enabled=selected!=null) { selected=null }
         val width = if (wide) minOf(maxWidth*.53f,maxHeight*396/484) else minOf(maxWidth,510.dp,maxOf(260.dp,maxHeight * .52f))
         // Reserve room for the first action when it would otherwise be cut in half.
-        val fitPillars = !wide && maxHeight >= 550.dp && maxHeight - width*484/396 < 270.dp
-        val dialWidth = if (fitPillars) minOf(width,(maxHeight-236.dp)*396/484) else width
+        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val reserve = 232.dp + 48.dp * (fontScale - 1f).coerceIn(0f, .5f)
+        // Keep the first action visible without shrinking the dial below 210 dp.
+        val fitPillars = !wide && maxHeight >= reserve + 257.dp && maxHeight - width*484/396 < reserve + 34.dp
+        val dialWidth = if (fitPillars) minOf(width,(maxHeight-reserve)*396/484) else width
         val height = dialWidth*484/396
         val pageScope = rememberCoroutineScope()
         val shortPage = !wide && maxHeight < height + 200.dp
@@ -220,7 +225,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
                 ) {
                     face()
                     // Use the empty corner outside the dial, leaving the rings draggable.
-                    if (shortPage && pageScroll.canScrollForward) {
+                    if (pageScroll.canScrollForward) {
                         IconButton(
                             onClick={ pageScope.launch { pageScroll.animateScrollTo(pageScroll.maxValue) } },
                             modifier=Modifier.align(Alignment.BottomEnd)
@@ -278,7 +283,7 @@ private fun CalendarPage(local: Screen, model: CalendarModel, base: Appearance, 
 @Composable
 private fun Header(mtc:Boolean,cycle:()->Unit,themes: () -> Unit, edit: () -> Unit, open: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start=12.dp),verticalAlignment=Alignment.CenterVertically) {
-        if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp<300)
+        if (windowWidthDp()<300)
             Spacer(Modifier.weight(1f))
         else BoxWithConstraints(Modifier.weight(1f)) {
             val size = (maxWidth.value / (5.1f * androidx.compose.ui.platform.LocalDensity.current.fontScale))
@@ -304,7 +309,7 @@ private fun DateBar(s: Screen,model: CalendarModel) {
     val context = LocalContext.current
     val dt = s.dateTime
     val date = dt.toLocalDate()
-    val narrow = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360
+    val narrow = windowWidthDp() < 360
     val label = date.format(DateTimeFormatter.ofLocalizedDate(if (narrow) java.time.format.FormatStyle.MEDIUM else java.time.format.FormatStyle.LONG)
         .withLocale(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]))
     val min = ChineseCalendar.MIN.atZone(s.zone).toLocalDate()
@@ -356,4 +361,17 @@ private fun Footer(s: Screen,model: CalendarModel,compact:Boolean) {
         }
         Spacer(Modifier.width(6.dp))
     }
+}
+
+@Composable
+internal fun windowWidthDp(): Float {
+    val width = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width
+    return width / androidx.compose.ui.platform.LocalDensity.current.density
+}
+
+@Composable
+internal fun PanelTitle(title:String, modifier:Modifier) {
+    Text(title, modifier, style=MaterialTheme.typography.titleLarge, maxLines=1,
+        autoSize=androidx.compose.foundation.text.TextAutoSize.StepBased(14.sp,22.sp,1.sp),
+        overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
 }

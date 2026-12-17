@@ -17,6 +17,7 @@ import androidx.compose.ui.res.*
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import chinendar.Dial
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -33,7 +34,7 @@ fun AppearanceEditor(dial: Dial, description: String, original: Appearance, mode
     Column(Modifier.fillMaxSize().safeDrawingPadding(),horizontalAlignment=Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically) {
             IconButton(close,enabled=!saving) { Icon(Icons.Default.Close,stringResource(R.string.cancel)) }
-            Text(stringResource(R.string.appearance),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
+            PanelTitle(stringResource(R.string.appearance),Modifier.weight(1f))
             TextButton({
                 saving=true
                 scope.launch {
@@ -56,12 +57,16 @@ fun AppearanceEditor(dial: Dial, description: String, original: Appearance, mode
             }
             val panel = @Composable {
                 Column(Modifier.widthIn(max=530.dp).fillMaxHeight().padding(horizontal=14.dp)) {
-                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                    val scrollTabs = windowWidthDp() / androidx.compose.ui.platform.LocalDensity.current.fontScale < 225f
+                    Row(if (scrollTabs) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth(),
+                        horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                         stringArrayResource(R.array.categories).forEachIndexed { index,title ->
-                            Tab(selected=tab==index,onClick={ tab=index },modifier=Modifier.weight(1f),
+                            Tab(selected=tab==index,onClick={ tab=index },modifier=if(scrollTabs) Modifier.widthIn(min=76.dp) else Modifier.weight(1f),
                                 selectedContentColor=MaterialTheme.colorScheme.primary,
                                 unselectedContentColor=MaterialTheme.colorScheme.onSurfaceVariant) {
-                                Text(title,Modifier.padding(vertical=14.dp),style=MaterialTheme.typography.labelLarge)
+                                Text(title,Modifier.padding(vertical=14.dp),style=MaterialTheme.typography.labelLarge,
+                                    autoSize=androidx.compose.foundation.text.TextAutoSize.StepBased(11.sp,14.sp,0.5.sp),
+                                    maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                 HorizontalDivider(color=if (tab==index) MaterialTheme.colorScheme.primary else Color.Transparent)
                             }
                         }
@@ -148,7 +153,7 @@ private fun ColorsPanel(style: Appearance, dial: Dial, update: (Appearance)->Uni
                 }
             }
         }
-        if (!auto) Picker(style.iconTint ?: rgb) { set(it) }
+        if (!auto) Picker(style.iconTint) { set(it) }
         return
     }
     val pigment = index-1
@@ -207,7 +212,7 @@ private fun GradientPanel(style: Appearance, dial: Dial, update: (Appearance)->U
         val min = g.stops[i-1].position+1f
         val max = g.stops[i+1].position-.5f
         Text("$title · ${stop.coordinate} %",Modifier.padding(top=8.dp))
-        Slider(stop.percent,{ change(g.change(i,stop.copy(percent=(it*2).roundToInt()/2f))) },
+        EditorSlider(stop.percent,{ change(g.change(i,stop.copy(percent=(it*2).roundToInt()/2f))) },
             Modifier.semantics { contentDescription=title },valueRange=min..max)
     }
     Picker(stop.rgb) { change(g.change(i,stop.copy(rgb=it))) }
@@ -228,7 +233,7 @@ private fun Toggle(title: String, value: Boolean, change: (Boolean)->Unit) {
 @Composable
 private fun Percent(title: String,value: Int,min: Int=0,max: Int=100,change: (Int)->Unit) {
     Text("$title · $value %",Modifier.padding(top=8.dp))
-    if (min<max) Slider(value.toFloat(),{ change(it.roundToInt()) },
+    if (min<max) EditorSlider(value.toFloat(),{ change(it.roundToInt()) },
         Modifier.semantics { contentDescription=title },valueRange=min.toFloat()..max.toFloat())
 }
 
@@ -249,7 +254,7 @@ private fun Picker(rgb: Int, change: (Int)->Unit) {
         val component = (rgb ushr shift) and 255
         Row(verticalAlignment=Alignment.CenterVertically) {
             Text(name,Modifier.widthIn(min=56.dp))
-            Slider(component.toFloat(),{ value ->
+            EditorSlider(component.toFloat(),{ value ->
                 change((rgb and (255 shl shift).inv()) or (value.roundToInt() shl shift))
             },Modifier.weight(1f).semantics { contentDescription=name },valueRange=0f..255f,
                 colors=SliderDefaults.colors(activeTrackColor=listOf(Color(0xffff7278),Color(0xff76db9d),Color(0xff81aaff))[index]))
@@ -328,6 +333,17 @@ private fun ShapePanel(g: Geometry, change: (Geometry)->Unit) {
 private fun Measure(label: Int,value: Int,range: IntRange,unit: String="",change: (Int)->Unit) {
     val title = stringResource(label)
     Text("$title · $value$unit",Modifier.padding(top=6.dp))
-    Slider(value.toFloat(),{ change(it.roundToInt()) },Modifier.semantics { contentDescription=title },
+    EditorSlider(value.toFloat(),{ change(it.roundToInt()) },Modifier.semantics { contentDescription=title },
         valueRange=range.first.toFloat()..range.last.toFloat())
+}
+
+@Composable
+internal fun EditorSlider(
+    value: Float, change: (Float) -> Unit, modifier: Modifier = Modifier,
+    valueRange: ClosedFloatingPointRange<Float>, steps: Int = 0,
+    colors: SliderColors = SliderDefaults.colors()
+) {
+    val state = remember(valueRange, steps) { SliderState(value, steps, valueRange) }
+    androidx.compose.runtime.SideEffect { if (state.value != value) state.value = value }
+    Slider(state, change, modifier, colors = colors)
 }

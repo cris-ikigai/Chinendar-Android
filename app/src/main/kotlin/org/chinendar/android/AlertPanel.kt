@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.net.toUri
+
 import android.Manifest
 import android.app.TimePickerDialog
 import android.content.Intent
@@ -23,6 +25,7 @@ import java.time.*
 @Composable
 fun AlertPanel(s:Screen, close:()->Unit) {
     val c = LocalContext.current
+    val resources=androidx.compose.ui.platform.LocalResources.current
     val entries by remember(c) { Alerts.entries(c) }.collectAsStateWithLifecycle(emptyList())
     var allowed by remember { mutableStateOf(Alerts.allowed(c)) }
     var exact by remember { mutableStateOf(Alerts.exact(c)) }
@@ -52,32 +55,39 @@ fun AlertPanel(s:Screen, close:()->Unit) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     if (deleting!=null) {
         val id=deleting
-        AlertDialog({ deleting=null },title={ Text(c.getString(R.string.alert_delete)) },confirmButton={
+        AlertDialog({ deleting=null },title={ Text(resources.getString(R.string.alert_delete)) },confirmButton={
             TextButton({
                 Alerts.refresh(c) { list -> list.filterNot { it.id==id } }
                 deleting=null
-            }) { Text(c.getString(R.string.theme_delete)) }
-        },dismissButton={ TextButton({ deleting=null }) { Text(c.getString(R.string.cancel)) } })
+            }) { Text(resources.getString(R.string.theme_delete)) }
+        },dismissButton={ TextButton({ deleting=null }) { Text(resources.getString(R.string.cancel)) } })
         return
     }
-    AlertDialog(close,title={ Text(c.getString(R.string.alerts)) },text={
+    AlertDialog(close,title={ Text(resources.getString(R.string.alerts)) },text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Text(c.getString(R.string.civil_time,s.zone.id),color=MaterialTheme.colorScheme.primary)
+            Text(resources.getString(R.string.civil_time,s.zone.id),color=MaterialTheme.colorScheme.primary)
             if (!allowed) {
-                Text(c.getString(R.string.notify_off))
+                Text(resources.getString(R.string.notify_off))
                 TextButton({
                     if (Build.VERSION.SDK_INT>=33 && !asked) {
                         asked=true
                         request.launch(Manifest.permission.POST_NOTIFICATIONS)
                     } else c.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,c.packageName))
-                }) { Text(c.getString(R.string.notify_on)) }
+                }) { Text(resources.getString(R.string.notify_on)) }
             } else if (!exact && Build.VERSION.SDK_INT>=31) {
-                Text(c.getString(R.string.alarm_warning))
-                val intent=Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:${c.packageName}"))
-                if (intent.resolveActivity(c.packageManager)!=null)
-                    TextButton({ c.startActivity(intent) }) { Text(c.getString(R.string.alarm_setup)) }
+                Text(resources.getString(R.string.alarm_warning))
+                val intent=Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,("package:${c.packageName}").toUri())
+                TextButton({
+                    try {
+                        c.startActivity(intent)
+                    } catch (e: RuntimeException) {
+                        if (e !is android.content.ActivityNotFoundException && e !is SecurityException) throw e
+                        runCatching { c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,intent.data)) }
+                            .onFailure { android.widget.Toast.makeText(c,R.string.alarm_warning,android.widget.Toast.LENGTH_LONG).show() }
+                    }
+                }) { Text(resources.getString(R.string.alarm_setup)) }
             }
-            if (entries.isEmpty()) Text(c.getString(R.string.alert_hint))
+            if (entries.isEmpty()) Text(resources.getString(R.string.alert_hint))
             for (a in entries.sortedBy { it.due }) {
                 HorizontalDivider()
                 Row(verticalAlignment=Alignment.CenterVertically) {
@@ -88,20 +98,21 @@ fun AlertPanel(s:Screen, close:()->Unit) {
                 }
                 Text(a.label(c))
                 if (a.due>0) Text(alertFormat.format(Instant.ofEpochMilli(a.due).atZone(s.zone)),color=MaterialTheme.colorScheme.primary)
-                else Text(if(a.enabled) c.getString(R.string.alert_none) else c.getString(R.string.paused))
+                else Text(if(a.enabled) resources.getString(R.string.alert_none) else resources.getString(R.string.paused))
                 Row {
-                    TextButton({ editing=a.id }) { Text(c.getString(R.string.edit_alert_short)) }
-                    TextButton({ deleting=a.id }) { Text(c.getString(R.string.theme_delete)) }
+                    TextButton({ editing=a.id }) { Text(resources.getString(R.string.edit_alert_short)) }
+                    TextButton({ deleting=a.id }) { Text(resources.getString(R.string.theme_delete)) }
                 }
             }
         }
-    },confirmButton={ Button({ editing="" }) { Text(c.getString(R.string.alert_add)) } },
-        dismissButton={ TextButton(close) { Text(c.getString(R.string.sky_done)) } })
+    },confirmButton={ Button({ editing="" }) { Text(resources.getString(R.string.alert_add)) } },
+        dismissButton={ TextButton(close) { Text(resources.getString(R.string.sky_done)) } })
 }
 
 @Composable
 private fun AlertEditor(s:Screen, old:Alert?, close:()->Unit, save:(Alert)->Unit) {
     val c=LocalContext.current
+    val resources=androidx.compose.ui.platform.LocalResources.current
     val initial=old?.date ?: s.dial.reading.date
     val month=rememberSaveable { initial.month }
     val day=rememberSaveable { initial.day }
@@ -117,14 +128,14 @@ private fun AlertEditor(s:Screen, old:Alert?, close:()->Unit, save:(Alert)->Unit
         ChineseCalendar(CalendarConfig(s.zone,globalMonth=s.options.global))
             .nextAlert(Instant.now(),date,term,minute,advance)?.atZone(s.zone)
     }
-    AlertDialog(close,title={ Text(if(old==null) c.getString(R.string.alert_new) else c.getString(R.string.alert_edit)) },text={
+    AlertDialog(close,title={ Text(if(old==null) resources.getString(R.string.alert_new) else resources.getString(R.string.alert_edit)) },text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(name,{ name=it.take(80) },label={ Text(c.getString(R.string.alert_name)) },singleLine=true)
-            Text(c.getString(R.string.annual))
+            OutlinedTextField(name,{ name=it.take(80) },label={ Text(resources.getString(R.string.alert_name)) },singleLine=true)
+            Text(resources.getString(R.string.annual))
             Box {
                 OutlinedButton({ expanded=true },Modifier.fillMaxWidth()) { Text(draft.label(c)+" ▾") }
                 DropdownMenu(expanded,{ expanded=false }) {
-                    DropdownMenuItem({ Text(c.getString(R.string.alert_lunar)+" · "+draft.copy(term=-1).label(c)) },{ term=-1; expanded=false })
+                    DropdownMenuItem({ Text(resources.getString(R.string.alert_lunar)+" · "+draft.copy(term=-1).label(c)) },{ term=-1; expanded=false })
                     chinendar.termNames.indices.forEach { i ->
                         val label=c.solarName(i)
                         DropdownMenuItem({ Text(label) },{ term=i; expanded=false })
@@ -133,19 +144,19 @@ private fun AlertEditor(s:Screen, old:Alert?, close:()->Unit, save:(Alert)->Unit
             }
             if (term<0) {
                 OutlinedButton({ TimePickerDialog(c,{ _,h,m -> minute=h*60+m },minute/60,minute%60,true).show() }) {
-                    Text(c.getString(R.string.alert_time).format(minute/60,minute%60))
+                    Text(resources.getString(R.string.alert_time).format(minute/60,minute%60))
                 }
-                if (day==30) Text(c.getString(R.string.short_month))
-                if (leap) Text(c.getString(R.string.leap_only))
-            } else Text(c.getString(R.string.at_term))
+                if (day==30) Text(resources.getString(R.string.short_month))
+                if (leap) Text(resources.getString(R.string.leap_only))
+            } else Text(resources.getString(R.string.at_term))
             Row(verticalAlignment=Alignment.CenterVertically) {
                 TextButton({ advance-- },enabled=advance>0) { Text("−") }
-                Text(when(advance) { 0 -> c.getString(R.string.same_day); 1 -> c.getString(R.string.day_before); else -> c.getString(R.string.days_before,advance) },Modifier.weight(1f))
+                Text(when(advance) { 0 -> resources.getString(R.string.same_day); 1 -> resources.getString(R.string.day_before); else -> resources.getString(R.string.days_before,advance) },Modifier.weight(1f))
                 TextButton({ advance++ },enabled=advance<30) { Text("+") }
             }
-            Text(c.getString(R.string.next_alert,s.zone.id))
-            Text(next?.format(alertFormat) ?: c.getString(R.string.alert_none),color=MaterialTheme.colorScheme.primary)
+            Text(resources.getString(R.string.next_alert,s.zone.id))
+            Text(next?.format(alertFormat) ?: resources.getString(R.string.alert_none),color=MaterialTheme.colorScheme.primary)
         }
-    },confirmButton={ Button({ save(draft) },enabled=next!=null && name.isNotBlank()) { Text(c.getString(R.string.save)) } },
-        dismissButton={ TextButton(close) { Text(c.getString(R.string.cancel)) } })
+    },confirmButton={ Button({ save(draft) },enabled=next!=null && name.isNotBlank()) { Text(resources.getString(R.string.save)) } },
+        dismissButton={ TextButton(close) { Text(resources.getString(R.string.cancel)) } })
 }

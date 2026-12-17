@@ -1,5 +1,7 @@
 package org.chinendar.android
 
+import androidx.core.graphics.createBitmap
+
 import android.app.*
 import android.appwidget.*
 import android.content.*
@@ -24,7 +26,7 @@ private class DesktopFrame(c:Context,p:Preferences,fix:DeviceFix,now:Instant) {
     fun bitmap(edge:Int):Bitmap {
         val geometry=style.geometry
         val scale=edge.toFloat()/max(geometry.width,geometry.height)
-        val image=Bitmap.createBitmap((geometry.width*scale).roundToInt(),(geometry.height*scale).roundToInt(),Bitmap.Config.ARGB_8888)
+        val image=createBitmap((geometry.width*scale).roundToInt(),(geometry.height*scale).roundToInt(),Bitmap.Config.ARGB_8888)
         drawFace(Canvas(image),image.width.toFloat(),image.height.toFloat(),dial,style,visuals)
         return image
     }
@@ -32,6 +34,15 @@ private class DesktopFrame(c:Context,p:Preferences,fix:DeviceFix,now:Instant) {
 
 class FaceWidget: AppWidgetProvider() {
     override fun onReceive(context:Context,intent:Intent) {
+        when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_MY_PACKAGE_REPLACED, AppWidgetManager.ACTION_APPWIDGET_UPDATE,
+            AppWidgetManager.ACTION_APPWIDGET_OPTIONS_CHANGED, AppWidgetManager.ACTION_APPWIDGET_ENABLED,
+            AppWidgetManager.ACTION_APPWIDGET_DELETED, AppWidgetManager.ACTION_APPWIDGET_RESTORED,
+            AppWidgetManager.ACTION_APPWIDGET_DISABLED,
+            null -> Unit // Explicit, immutable refresh alarm with no action.
+            else -> return
+        }
         val result=goAsync()
         worker.launch {
             try { update(context.applicationContext) }
@@ -45,7 +56,7 @@ class FaceWidget: AppWidgetProvider() {
         private fun component(c:Context)=ComponentName(c,FaceWidget::class.java)
         fun pin(c:Context,dial:Dial,style:Appearance,v:Visuals) {
             val manager=AppWidgetManager.getInstance(c)
-            val image=Bitmap.createBitmap(style.geometry.width,style.geometry.height,Bitmap.Config.ARGB_8888)
+            val image=createBitmap(style.geometry.width,style.geometry.height,Bitmap.Config.ARGB_8888)
             drawFace(Canvas(image),image.width.toFloat(),image.height.toFloat(),dial,style,v)
             val preview=RemoteViews(c.packageName,R.layout.face_widget).apply { setImageViewBitmap(R.id.dial_image,image) }
             val extras=Bundle().apply { putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,preview) }

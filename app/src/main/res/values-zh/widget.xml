@@ -3,7 +3,6 @@
     <string name="widget_description">点击类别可切换节气、月相、节日、太阳和月球。</string>
     <string name="widget_terms">节气  ›</string>
     <string name="widget_preview">冬至</string>
-    <string name="widget_pin">添加小部件</string>
     <string name="widget_help">长按桌面，选择小部件 → Chinendar。</string>
     <string name="widget_switch">%1$s。切换类别</string>
     <string name="widget_location">设置位置</string>
