@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UNFoyRF8Tmphzm38I/ds+23qe8E5tn97atEqGL/l6ZU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PoUv/7tI1MtIgsYHt3UoIp8cxvQGZOMw74w2zV99wtU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Ciclo 60 | Chinendar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203e40;font:15px/1.45 Roboto,system-ui,sans-serif;--pine:#225b58;--brass:#996025;--line:#dce4df}
@@ -186,7 +186,7 @@ function draw(){
  const desc='<p><b>'+gz(d)+' · '+pin(d)+'</b>　'+nameOf(d)+' · '+animals[d%12]+'</p>'
  const hour='<p><b>'+gz(i)+' · '+pin(i)+'</b>　'+nameOf(i)+' · '+animals[h]+'<br>'+span(h)+' h'+(h===0?' · Cruza la medianoche':'')+'</p>'
 
- $('summary').innerHTML=mode===0?'<p>Tronco celeste <b>'+st[d%10]+' '+sp[d%10]+' · '+nameOf(d)+'</b><br>Rama terrestre <b>'+br[d%12]+' '+bp[d%12]+' · '+animals[d%12]+'</b></p><hr style="border:0;border-top:1px solid #d2e1da"><small>Pilar de la hora</small>'+hour:mode===1?desc+'<p><b>'+ny[n]+' · '+np[n]+'</b><br>'+es[n]+'</p>':conflict?desc+hour+'<p>Clave pendiente de validar.</p>':desc+hour+'<p><b>'+c.num+' · '+keys[c.num]+'</b><br><b>'+keys[pairs[c.num]]+'</b></p>'
+ $('summary').innerHTML=mode===0?'<p>Tronco celeste <b>'+st[d%10]+' '+sp[d%10]+' · '+nameOf(d)+'</b><br>Rama terrestre <b>'+br[d%12]+' '+bp[d%12]+' · '+animals[d%12]+'</b></p><hr style="border:0;border-top:1px solid #d2e1da"><small>Pilar de la hora</small>'+hour:mode===1?desc+'<p><b>'+ny[n]+' · '+np[n]+'</b><br>'+es[n]+'</p>':conflict?desc+hour+'<p>Clave pendiente de validar.</p>':desc+hour+'<p><b>'+keys[c.num]+'</b><br><b>'+keys[pairs[c.num]]+'</b></p>'
 
  mark('tabs',mode)
 }
